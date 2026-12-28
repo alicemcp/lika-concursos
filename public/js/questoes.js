@@ -1593,6 +1593,463 @@ export const BANK = {
       "explicacao": "Ela reduziu o lucro, mas não tirou dinheiro do caixa. Por isso volta na conta.",
       "fonte": "NBC TG 03"
     },
+    {
+      "id": "rf-107",
+      "disciplina": "Administração",
+      "enunciado": "Na burocracia descrita por Max Weber, a escolha das pessoas para os cargos se baseia em:",
+      "alternativas": [
+        "laços de família.",
+        "competência técnica e regras impessoais.",
+        "lealdade pessoal ao chefe.",
+        "carisma do candidato.",
+        "indicação política."
+      ],
+      "gabarito": 1,
+      "explicacao": "Weber via a impessoalidade e o mérito como resposta ao favorecimento. A rigidez exagerada é a disfunção, não o modelo.",
+      "fonte": "Teoria da burocracia"
+    },
+    {
+      "id": "rf-108",
+      "disciplina": "Administração",
+      "enunciado": "Uma equipe produz mais depois que a chefia passa a ouvir as pessoas e a cuidar do convívio no grupo. Essa explicação é típica da abordagem:",
+      "alternativas": [
+        "clássica.",
+        "burocrática.",
+        "contingencial.",
+        "das relações humanas.",
+        "patrimonial."
+      ],
+      "gabarito": 3,
+      "explicacao": "A abordagem clássica olha para a tarefa e a estrutura. A das relações humanas olha para o grupo e a motivação.",
+      "fonte": "Teorias da administração"
+    },
+    {
+      "id": "rf-109",
+      "disciplina": "Administração",
+      "enunciado": "“Não existe um único jeito certo de organizar; depende do ambiente e da tecnologia.” A frase resume a abordagem:",
+      "alternativas": [
+        "clássica.",
+        "burocrática.",
+        "contingencial.",
+        "das relações humanas.",
+        "científica."
+      ],
+      "gabarito": 2,
+      "explicacao": "A palavra que denuncia a contingencial é “depende”.",
+      "fonte": "Teorias da administração"
+    },
+    {
+      "id": "rf-110",
+      "disciplina": "Administração",
+      "enunciado": "Definir a direção da organização como um todo, para prazo longo, é papel do planejamento:",
+      "alternativas": [
+        "estratégico.",
+        "tático.",
+        "operacional.",
+        "de rotina.",
+        "setorial."
+      ],
+      "gabarito": 0,
+      "explicacao": "O tático traduz a estratégia para cada área. O operacional detalha as tarefas do dia a dia.",
+      "fonte": "Níveis de planejamento"
+    },
+    {
+      "id": "rf-111",
+      "disciplina": "Administração",
+      "enunciado": "Comparar o resultado obtido com o esperado e corrigir os desvios é a função de:",
+      "alternativas": [
+        "planejamento.",
+        "organização.",
+        "direção.",
+        "coordenação de pessoal.",
+        "controle."
+      ],
+      "gabarito": 4,
+      "explicacao": "Planejar define o alvo, organizar distribui recursos, dirigir conduz as pessoas e controlar compara e corrige.",
+      "fonte": "Funções da administração"
+    },
+    {
+      "id": "rf-112",
+      "disciplina": "Administração",
+      "enunciado": "Uma campanha de vacinação aplicou todas as doses previstas, gastando mais que o necessário, e a doença caiu. A campanha foi:",
+      "alternativas": [
+        "eficiente, mas não eficaz.",
+        "eficaz e efetiva, mas não eficiente.",
+        "eficiente e efetiva, mas não eficaz.",
+        "apenas eficiente.",
+        "nem eficaz nem efetiva."
+      ],
+      "gabarito": 1,
+      "explicacao": "Eficácia é cumprir a meta. Efetividade é mudar a realidade. Eficiência é usar bem os recursos, e foi ela que faltou.",
+      "fonte": "Indicadores de desempenho"
+    },
+    {
+      "id": "rf-113",
+      "disciplina": "Administração",
+      "enunciado": "Na teoria de Herzberg, salário e condições de trabalho são fatores:",
+      "alternativas": [
+        "motivacionais, que geram satisfação.",
+        "de autorrealização.",
+        "de expectativa.",
+        "higiênicos, cuja falta gera insatisfação.",
+        "sem relação com o trabalho."
+      ],
+      "gabarito": 3,
+      "explicacao": "Fatores higiênicos evitam a insatisfação, mas não motivam sozinhos. Quem motiva é o conteúdo do trabalho, como reconhecimento e crescimento.",
+      "fonte": "Teorias da motivação"
+    },
+    {
+      "id": "rf-114",
+      "disciplina": "Administração",
+      "enunciado": "Representar um processo como ele funciona hoje, antes de propor melhorias, é modelar o estado:",
+      "alternativas": [
+        "futuro, ou “to be”.",
+        "ideal.",
+        "atual, ou “as is”.",
+        "crítico.",
+        "final."
+      ],
+      "gabarito": 2,
+      "explicacao": "Primeiro entende-se o que existe. Depois desenha-se o que se quer.",
+      "fonte": "Gestão de processos"
+    },
+    {
+      "id": "rf-115",
+      "disciplina": "Administração",
+      "enunciado": "Uma repartição contrata seguro para passar a outro o prejuízo de um possível incêndio. A resposta ao risco foi:",
+      "alternativas": [
+        "compartilhar ou transferir.",
+        "evitar.",
+        "aceitar.",
+        "identificar.",
+        "monitorar."
+      ],
+      "gabarito": 0,
+      "explicacao": "Evitar seria abandonar a atividade. Aceitar seria não agir. O seguro transfere o efeito financeiro.",
+      "fonte": "Gestão de riscos"
+    },
+    {
+      "id": "rf-116",
+      "disciplina": "Administração",
+      "enunciado": "No modelo patrimonial de administração pública, há confusão entre:",
+      "alternativas": [
+        "meta e indicador.",
+        "serviço e produto.",
+        "político e eleitor.",
+        "estratégia e operação.",
+        "o patrimônio público e o do governante."
+      ],
+      "gabarito": 4,
+      "explicacao": "O modelo burocrático surgiu para combater essa confusão. O gerencial depois deslocou a atenção para resultados.",
+      "fonte": "Evolução da administração pública"
+    },
+    {
+      "id": "rf-117",
+      "disciplina": "Administração",
+      "enunciado": "Na política federal de governança, os três mecanismos para exercer a governança pública são:",
+      "alternativas": [
+        "planejar, executar e corrigir.",
+        "liderança, estratégia e controle.",
+        "orçamento, pessoal e auditoria.",
+        "transparência, ética e punição.",
+        "agenda, formulação e avaliação."
+      ],
+      "gabarito": 1,
+      "explicacao": "Não confunda com as funções da governança: avaliar, direcionar e monitorar.",
+      "fonte": "Decreto 9.203/2017, art. 5º"
+    },
+    {
+      "id": "rf-118",
+      "disciplina": "Administração",
+      "enunciado": "Quem define a direção, avalia e monitora exerce governança. Planejar, executar e controlar as ações dentro dessa direção é papel da:",
+      "alternativas": [
+        "auditoria externa.",
+        "agenda pública.",
+        "participação social.",
+        "gestão.",
+        "função alocativa."
+      ],
+      "gabarito": 3,
+      "explicacao": "A governança direciona, e a gestão executa. As duas se completam.",
+      "fonte": "Governança e gestão públicas"
+    },
+    {
+      "id": "rf-119",
+      "disciplina": "Administração",
+      "enunciado": "Um problema social passa a receber atenção séria do governo, que começa a discutir o que fazer. No ciclo de políticas públicas, isso é:",
+      "alternativas": [
+        "formação da agenda.",
+        "formulação.",
+        "implementação.",
+        "monitoramento.",
+        "avaliação."
+      ],
+      "gabarito": 0,
+      "explicacao": "Primeiro o problema entra na pauta. Só depois vêm as alternativas, a decisão e a execução.",
+      "fonte": "Ciclo de políticas públicas"
+    },
+    {
+      "id": "rf-120",
+      "disciplina": "Administração",
+      "enunciado": "O governo oferece iluminação pública porque o mercado sozinho não a forneceria bem. A função econômica do Estado é a:",
+      "alternativas": [
+        "distributiva.",
+        "estabilizadora.",
+        "alocativa.",
+        "arrecadatória.",
+        "reguladora de câmbio."
+      ],
+      "gabarito": 2,
+      "explicacao": "Alocar é prover bens que o mercado não provê bem. Distribuir mexe na renda. Estabilizar cuida de emprego e preços.",
+      "fonte": "Finanças públicas"
+    },
+    {
+      "id": "rf-121",
+      "disciplina": "Administração",
+      "enunciado": "Dar mais peso ao imposto de quem ganha mais e transferir renda a famílias pobres são exemplos da função:",
+      "alternativas": [
+        "alocativa.",
+        "estabilizadora.",
+        "empresarial.",
+        "cambial.",
+        "distributiva."
+      ],
+      "gabarito": 4,
+      "explicacao": "O objetivo é corrigir a desigualdade de renda.",
+      "fonte": "Finanças públicas"
+    },
+    {
+      "id": "rf-122",
+      "disciplina": "Língua Inglesa",
+      "enunciado": "What did the office do when it launched the chat service?",
+      "alternativas": [
+        "It closed the phone lines.",
+        "It kept the phone lines and split the staff.",
+        "It hired younger staff.",
+        "It stopped answering older taxpayers.",
+        "It moved to another city."
+      ],
+      "gabarito": 1,
+      "explicacao": "O texto diz que não fechou as linhas e que metade da equipe foi para o chat.",
+      "fonte": "Texto autoral",
+      "texto": "A tax office in a coastal city used to answer most questions by phone. Callers waited forty minutes on average, and many gave up. Last year the office launched a chat service on its website. It did not close the phone lines; instead, it moved half of the staff to the chat and kept the rest for callers who could not, or would not, go online.\n\nWaiting times fell on both channels. Yet the manager is cautious. Satisfaction rose sharply among younger taxpayers but barely changed among those over seventy. “Speed is only part of the service,” she says. “Some people call because they need reassurance, not just an answer.”"
+    },
+    {
+      "id": "rf-123",
+      "disciplina": "Língua Inglesa",
+      "enunciado": "The manager is “cautious” because:",
+      "alternativas": [
+        "the chat service failed.",
+        "waiting times rose on the phone.",
+        "younger taxpayers complained.",
+        "older taxpayers’ satisfaction hardly changed.",
+        "the website was closed."
+      ],
+      "gabarito": 3,
+      "explicacao": "“Barely changed” é quase não mudou. O “yet” avisa que vem um contraste com a boa notícia.",
+      "fonte": "Texto autoral",
+      "texto": "A tax office in a coastal city used to answer most questions by phone. Callers waited forty minutes on average, and many gave up. Last year the office launched a chat service on its website. It did not close the phone lines; instead, it moved half of the staff to the chat and kept the rest for callers who could not, or would not, go online.\n\nWaiting times fell on both channels. Yet the manager is cautious. Satisfaction rose sharply among younger taxpayers but barely changed among those over seventy. “Speed is only part of the service,” she says. “Some people call because they need reassurance, not just an answer.”"
+    },
+    {
+      "id": "rf-124",
+      "disciplina": "Língua Inglesa",
+      "enunciado": "In “they need reassurance”, the word “reassurance” is closest in meaning to:",
+      "alternativas": [
+        "insurance.",
+        "a refund.",
+        "a fine.",
+        "speed.",
+        "comfort that all is well."
+      ],
+      "gabarito": 4,
+      "explicacao": "É tranquilização. Parece “insurance”, seguro, mas não é a mesma coisa.",
+      "fonte": "Texto autoral",
+      "texto": "A tax office in a coastal city used to answer most questions by phone. Callers waited forty minutes on average, and many gave up. Last year the office launched a chat service on its website. It did not close the phone lines; instead, it moved half of the staff to the chat and kept the rest for callers who could not, or would not, go online.\n\nWaiting times fell on both channels. Yet the manager is cautious. Satisfaction rose sharply among younger taxpayers but barely changed among those over seventy. “Speed is only part of the service,” she says. “Some people call because they need reassurance, not just an answer.”"
+    },
+    {
+      "id": "rf-125",
+      "disciplina": "Língua Inglesa",
+      "enunciado": "According to the text, risk analysis is used because:",
+      "alternativas": [
+        "officers cannot inspect every container.",
+        "traders refuse inspections.",
+        "containers are always safe.",
+        "software is cheaper than ships.",
+        "ports have no inspectors."
+      ],
+      "gabarito": 0,
+      "explicacao": "A primeira frase dá o motivo, e o “therefore” liga causa e consequência.",
+      "fonte": "Texto autoral",
+      "texto": "Customs officers cannot open every container. Most ports therefore rely on risk analysis: software compares each shipment with past cases and flags the unusual ones. Supporters claim that this lets honest traders move faster while inspectors focus on what matters.\n\nCritics do not reject the idea, but they warn that a model trained on old inspections may simply repeat old habits. If officers seldom checked a certain route, the system will have little evidence about it and may wrongly treat it as safe. For that reason, some ports still select a small share of containers at random."
+    },
+    {
+      "id": "rf-126",
+      "disciplina": "Língua Inglesa",
+      "enunciado": "The critics mentioned in the text:",
+      "alternativas": [
+        "reject risk analysis completely.",
+        "want every container opened.",
+        "accept the idea but point out a limitation.",
+        "say that the software is too slow.",
+        "defend old habits."
+      ],
+      "gabarito": 2,
+      "explicacao": "“Do not reject the idea, but they warn”: aceitam com ressalva.",
+      "fonte": "Texto autoral",
+      "texto": "Customs officers cannot open every container. Most ports therefore rely on risk analysis: software compares each shipment with past cases and flags the unusual ones. Supporters claim that this lets honest traders move faster while inspectors focus on what matters.\n\nCritics do not reject the idea, but they warn that a model trained on old inspections may simply repeat old habits. If officers seldom checked a certain route, the system will have little evidence about it and may wrongly treat it as safe. For that reason, some ports still select a small share of containers at random."
+    },
+    {
+      "id": "rf-127",
+      "disciplina": "Língua Inglesa",
+      "enunciado": "Why do some ports still select containers at random?",
+      "alternativas": [
+        "To make traders move faster.",
+        "Because the software is illegal.",
+        "To reduce the number of officers.",
+        "Because the system may miss routes that were rarely checked.",
+        "To repeat old inspections."
+      ],
+      "gabarito": 3,
+      "explicacao": "“For that reason” retoma a falha descrita antes: pouca verificação gera pouca evidência.",
+      "fonte": "Texto autoral",
+      "texto": "Customs officers cannot open every container. Most ports therefore rely on risk analysis: software compares each shipment with past cases and flags the unusual ones. Supporters claim that this lets honest traders move faster while inspectors focus on what matters.\n\nCritics do not reject the idea, but they warn that a model trained on old inspections may simply repeat old habits. If officers seldom checked a certain route, the system will have little evidence about it and may wrongly treat it as safe. For that reason, some ports still select a small share of containers at random."
+    },
+    {
+      "id": "rf-128",
+      "disciplina": "Língua Inglesa",
+      "enunciado": "In “If officers seldom checked a certain route”, “seldom” means:",
+      "alternativas": [
+        "always.",
+        "rarely.",
+        "recently.",
+        "carefully.",
+        "secretly."
+      ],
+      "gabarito": 1,
+      "explicacao": "É quase nunca. Funciona como negação, por isso muda o sentido da frase inteira.",
+      "fonte": "Texto autoral",
+      "texto": "Customs officers cannot open every container. Most ports therefore rely on risk analysis: software compares each shipment with past cases and flags the unusual ones. Supporters claim that this lets honest traders move faster while inspectors focus on what matters.\n\nCritics do not reject the idea, but they warn that a model trained on old inspections may simply repeat old habits. If officers seldom checked a certain route, the system will have little evidence about it and may wrongly treat it as safe. For that reason, some ports still select a small share of containers at random."
+    },
+    {
+      "id": "rf-129",
+      "disciplina": "Língua Portuguesa",
+      "enunciado": "Em qual frase a crase está correta?",
+      "alternativas": [
+        "Entregou o documento à ele.",
+        "Começou à trabalhar cedo.",
+        "Referiu-se à lei anterior.",
+        "Andou à cavalo.",
+        "Pagou à prazo."
+      ],
+      "gabarito": 2,
+      "explicacao": "“Referir-se a” mais “a lei” forma a crase. Ela não aparece antes de pronome “ele”, de verbo nem de palavra masculina nesses casos.",
+      "fonte": "Emprego do sinal de crase"
+    },
+    {
+      "id": "rf-130",
+      "disciplina": "Língua Portuguesa",
+      "enunciado": "Em “Embora o prazo fosse curto, a equipe entregou o relatório”, a oração iniciada por “embora” expressa:",
+      "alternativas": [
+        "causa.",
+        "condição.",
+        "consequência.",
+        "finalidade.",
+        "concessão."
+      ],
+      "gabarito": 4,
+      "explicacao": "Há um obstáculo que não impediu o resultado. “Ainda que” e “mesmo que” têm o mesmo valor.",
+      "fonte": "Relações de subordinação"
+    },
+    {
+      "id": "rf-131",
+      "disciplina": "Língua Portuguesa",
+      "enunciado": "Qual frase respeita a concordância verbal na norma-padrão?",
+      "alternativas": [
+        "Havia muitas dúvidas sobre o tema.",
+        "Haviam muitas dúvidas sobre o tema.",
+        "Fazem dois anos que ele saiu.",
+        "Devem haver soluções melhores.",
+        "Houveram atrasos no envio."
+      ],
+      "gabarito": 0,
+      "explicacao": "“Haver”, no sentido de existir, e “fazer”, para tempo, ficam no singular. O auxiliar também: “deve haver”.",
+      "fonte": "Concordância verbal"
+    },
+    {
+      "id": "rf-132",
+      "disciplina": "Língua Portuguesa",
+      "enunciado": "“Os servidores, que fizeram o curso, foram promovidos.” Com as vírgulas, entende-se que:",
+      "alternativas": [
+        "só alguns servidores fizeram o curso.",
+        "nenhum servidor foi promovido.",
+        "a promoção veio antes do curso.",
+        "todos os servidores de que se fala fizeram o curso.",
+        "o curso era obrigatório por lei."
+      ],
+      "gabarito": 3,
+      "explicacao": "Entre vírgulas, a oração explica e vale para todos. Sem vírgulas, ela restringe a uma parte.",
+      "fonte": "Efeitos de sentido da pontuação"
+    },
+    {
+      "id": "rf-133",
+      "disciplina": "Direito Previdenciário",
+      "enunciado": "Quem deixa de exercer atividade remunerada mantém a qualidade de segurado, em regra, por até:",
+      "alternativas": [
+        "3 meses.",
+        "12 meses.",
+        "36 meses.",
+        "5 anos.",
+        "10 anos."
+      ],
+      "gabarito": 1,
+      "explicacao": "É o período de graça. Ele pode crescer para quem tem mais de 120 contribuições ou comprova desemprego.",
+      "fonte": "Lei 8.213/1991, art. 15"
+    },
+    {
+      "id": "rf-134",
+      "disciplina": "Direito Previdenciário",
+      "enunciado": "O segurado facultativo que para de contribuir mantém a qualidade de segurado por até:",
+      "alternativas": [
+        "1 mês.",
+        "3 meses.",
+        "12 meses.",
+        "24 meses.",
+        "6 meses."
+      ],
+      "gabarito": 4,
+      "explicacao": "O prazo do facultativo é menor que a regra geral de doze meses.",
+      "fonte": "Lei 8.213/1991, art. 15, VI"
+    },
+    {
+      "id": "rf-135",
+      "disciplina": "Direito Previdenciário",
+      "enunciado": "O prazo para a Receita constituir créditos de contribuições previdenciárias é de:",
+      "alternativas": [
+        "cinco anos.",
+        "dez anos.",
+        "vinte anos.",
+        "trinta anos.",
+        "dois anos."
+      ],
+      "gabarito": 0,
+      "explicacao": "A lei falava em dez anos, mas o STF decidiu que prazo de decadência e prescrição tributária é tema de lei complementar. Vale o CTN.",
+      "fonte": "STF, Súmula Vinculante 8"
+    },
+    {
+      "id": "rf-136",
+      "disciplina": "Direito Previdenciário",
+      "enunciado": "Entre os dependentes do segurado, a dependência econômica é presumida para:",
+      "alternativas": [
+        "os pais.",
+        "o irmão menor de 21 anos.",
+        "o cônjuge e o filho menor de 21 anos.",
+        "o sobrinho.",
+        "qualquer pessoa que more com ele."
+      ],
+      "gabarito": 2,
+      "explicacao": "É a primeira classe. Pais e irmãos precisam comprovar a dependência.",
+      "fonte": "Lei 8.213/1991, art. 16"
+    },
   ],
   anpd: [
     {
