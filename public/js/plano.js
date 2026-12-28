@@ -13,7 +13,10 @@ export const meta = s => META[s.k] * s.h;
 // Matérias com mais pontos entram antes quando o resto empata.
 const ANTES = ['Legislação Tributária', 'Legislação Aduaneira', 'Contabilidade Geral', 'Direito Tributário', 'Direito Previdenciário', 'Proteção de Dados Pessoais'];
 
-export const ajustesPadrao = () => ({ folga: 0, divisao: 'pedida', receita: '2027-03-21', anpd: '2027-04-18', fora: false });
+export const ajustesPadrao = () => ({ folga: 0, divisao: 'pedida', receita: '2027-03-21', anpd: '2027-04-18', fora: false, sem: ['Língua Portuguesa', 'Língua Inglesa'] });
+export const MATERIAS = [...new Set(ASSUNTOS.map(a => a.d))];
+// Matérias que a pessoa já domina ficam fora do cronograma, das porcentagens e das questões novas do passeio.
+export const estuda = (cfg, d) => !cfg.sem.includes(d);
 
 // ---------- datas, sempre como AAAA-MM-DD ----------
 const num = d => Date.parse(`${d}T00:00:00Z`) / 864e5;
@@ -70,7 +73,7 @@ export function gerar(cfg, desde, antes = [], reg = {}, criticas = new Set()) {
   for (let d = desde < INICIO ? INICIO : desde; d < fim(cfg); d = somar(d, 1)) if (util(d, cfg)) dias.push(d);
   if (!dias.length) return [];
   const est = new Map(), G = {};
-  for (const a of [...ASSUNTOS, ...cfg.fora ? FORA : []]) est.set(a.id, { a, feita: 0, vezes: 0, ultimo: null, perdida: false, resta: 0 });
+  for (const a of [...ASSUNTOS.filter(a => estuda(cfg, a.d)), ...cfg.fora ? FORA : []]) est.set(a.id, { a, feita: 0, vezes: 0, ultimo: null, perdida: false, resta: 0 });
   const total = { comum: 0, receita: 0, anpd: 0 }, etapa = fase(dias[0], cfg) === 'so';
   // O que já foi feito conta; uma sessão de hoje ainda sem registro conta como se fosse acontecer.
   for (const s of [...antes].sort((x, y) => x.d < y.d ? -1 : 1)) {
@@ -142,7 +145,7 @@ const abrir = p => p.s.map(([d, u, k, h]) => ({ d, u, k, h }));
 const fechar = ss => ss.map(s => [s.d, s.u, s.k, s.h]);
 // f: quantas sessões passadas estavam sem registro quando o cronograma foi refeito.
 // base muda quando algo pede um cronograma novo: ajuste trocado ou sessão que não foi concluída.
-const base = (cfg, r) => JSON.stringify([cfg.folga, cfg.divisao, cfg.receita, cfg.anpd, !!cfg.fora, ...Object.values(r).filter(x => x.st && x.st !== 'c').map(x => `${idDe(x)}${x.st}${x.min}`).sort()]);
+const base = (cfg, r) => JSON.stringify([cfg.folga, cfg.divisao, cfg.receita, cfg.anpd, !!cfg.fora, [...cfg.sem].sort(), ...Object.values(r).filter(x => x.st && x.st !== 'c').map(x => `${idDe(x)}${x.st}${x.min}`).sort()]);
 
 export function novoPlano(hoje, cfg = ajustesPadrao()) {
   return { t: 1, cfg, rev: hoje, base: base(cfg, {}), f: 0, s: fechar(gerar(cfg, hoje)), r: {} };
@@ -158,10 +161,11 @@ export const pendentes = (ss, hoje) => ss.filter(s => s.r ? s.r.st !== 'c' : s.d
 
 // Refaz do dia seguinte em diante. Quando os ajustes mudam ou o dia virou, refaz também o que falta de hoje.
 export function atualizar(p, hoje, criticas, agora) {
+  if (!p.cfg.sem) p = { ...p, cfg: { ...ajustesPadrao(), ...p.cfg } };
   const b = base(p.cfg, p.r), virou = hoje > p.rev, ss = sessoes(p);
   const f = ss.filter(s => s.d < hoje && !s.r).length, perdeu = f !== p.f;
   if (b === p.base && !perdeu) return virou ? { ...p, rev: hoje } : p;
-  const ajuste = JSON.stringify(JSON.parse(b).slice(0, 5)) !== JSON.stringify(JSON.parse(p.base).slice(0, 5));
+  const ajuste = JSON.stringify(JSON.parse(b).slice(0, 6)) !== JSON.stringify(JSON.parse(p.base).slice(0, 6));
   const comHoje = ajuste || perdeu, desde = comHoje ? hoje : somar(hoje, 1);
   const antes = ss.filter(s => s.d < desde || s.r).map(s => ({ ...s, aberta: !s.r && s.d === hoje }));
   const novas = gerar(p.cfg, desde, antes, p.r, criticas);
@@ -200,12 +204,12 @@ export function painel(p, hoje, c, respostas) {
   }
   const avanco = u => { const f = vista.get(u) ?? 0; return f ? f / (f + (falta.get(u) ?? 0)) : 0; };
   const pct = itens => itens.length ? 100 * soma(itens, i => soma(i.assuntos, avanco) / i.assuntos.length) / itens.length : 0;
-  const folhas = ITENS.filter(i => i.folha), daClasse = f => folhas.filter(i => f(classeDoItem(i)));
+  const folhas = ITENS.filter(i => i.folha && i.assuntos.some(u => estuda(p.cfg, ASSUNTO.get(u).d))), daClasse = f => folhas.filter(i => f(classeDoItem(i)));
   const comum = k => k === 'integral' || k === 'parcial';
 
   const M = new Map();
   const linha = d => M.get(d) ?? M.set(d, { nome: d, a: 0, e: 0, prevista: 0, real: 0, n: 0, feito: 0 }).get(d);
-  for (const a of ASSUNTOS) if (!c || valeu(a, c)) { const l = linha(a.d), w = Math.max(1, a.itens); l.n += w; l.feito += w * avanco(a.id); }
+  for (const a of ASSUNTOS) if (estuda(p.cfg, a.d) && (!c || valeu(a, c))) { const l = linha(a.d), w = Math.max(1, a.itens); l.n += w; l.feito += w * avanco(a.id); }
   for (const s of ss) { const l = linha(s.a.d); l.prevista += s.h * v(s); l.real += real(s); if (s.r?.q) { l.a += s.r.a; l.e += s.r.q - s.r.a; } }
   for (const x of respostas) if ((!c || x.c === c) && x.r !== 'b') linha(materia(x.d))[x.r]++;
   const materias = [...M.values()].map(l => { const q = l.a + l.e; return { ...l, q, acerto: q ? Math.round(100 * l.a / q) : null, pct: l.n ? 100 * l.feito / l.n : 0 }; });
@@ -221,7 +225,7 @@ export function painel(p, hoje, c, respostas) {
     comuns: pct(daClasse(comum)), exclusivos: pct(daClasse(k => !comum(k))),
     questoes: q, acerto: q ? Math.round(100 * a / q) : null, materias, semanas: [...semanas.values()].sort((x, y) => x.d < y.d ? -1 : 1),
     criticos: materias.filter(l => l.q >= 5 && l.acerto < 60).sort((x, y) => x.acerto - y.acerto),
-    semEspaco: ASSUNTOS.filter(x => (!c || valeu(x, c)) && !marcados.has(x.id)),
+    semEspaco: ASSUNTOS.filter(x => estuda(p.cfg, x.d) && (!c || valeu(x, c)) && !marcados.has(x.id)),
     revisoes: ss.filter(s => s.k !== 't' && !s.r && s.d >= hoje).slice(0, 5), pendentes: pend,
   };
 }

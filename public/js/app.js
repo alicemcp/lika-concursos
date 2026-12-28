@@ -52,6 +52,12 @@ function emDia() {
   const novo = P.atualizar(E.plano, hoje(), P.criticasDe(respondidas(), E.plano), Date.now());
   if (novo !== E.plano) { E.plano = novo; guardar(); }
 }
+// Questão nova do passeio só vem de matéria que está no estudo. O que já foi respondido continua voltando para revisão.
+function bancoDoPasseio() {
+  const cfg = { ...P.ajustesPadrao(), ...E.plano?.cfg }, h = N.historico(E.respostas);
+  const qs = banco().filter(q => h.has(q.id) || P.estuda(cfg, materia(q.disciplina)));
+  return qs.length ? qs : banco();
+}
 const doBanco = s => ['receita', 'anpd'].filter(c => valeu(s.a, c)).sort((a, b) => valeu(s.a, b) - valeu(s.a, a))
   .map(c => [c, TODAS[c].filter(q => materia(q.disciplina) === s.a.d)]).find(x => x[1].length);
 const ctxPlano = () => ({ hoje: hoje(), estado: tela.plano, esc, respostas: respondidas(), temQuestoes: s => !!doBanco(s) });
@@ -206,7 +212,7 @@ function abrir(qs) {
   tela.v = 'questao';
 }
 const ACOES = {
-  comecar() { abrir(N.montarPasseio(banco(), E.respostas, N.TAMANHOS[aj().en][1], Date.now())); },
+  comecar() { abrir(N.montarPasseio(bancoDoPasseio(), E.respostas, N.TAMANHOS[aj().en][1], Date.now())); },
   refazer() { abrir(N.erradas(banco(), E.respostas).slice(0, BLOCO)); },
   proxima() {
     const p = E.passeio;
@@ -303,7 +309,7 @@ document.addEventListener('submit', ev => {
     const s = P.sessoes(E.plano).find(x => x.id === f.dataset.id);
     E.plano = P.registrar(E.plano, s, { min: +v.get('min'), q: +v.get('q'), a: +v.get('a'), obs: v.get('obs') }, Date.now());
   } else if (f.id === 'ajustes-plano') {
-    E.plano = { ...E.plano, cfg: { folga: +v.get('folga'), divisao: v.get('divisao'), receita: v.get('receita'), anpd: v.get('anpd'), fora: v.has('fora') } };
+    E.plano = { ...E.plano, cfg: { folga: +v.get('folga'), divisao: v.get('divisao'), receita: v.get('receita'), anpd: v.get('anpd'), fora: v.has('fora'), sem: P.MATERIAS.filter(m => !v.getAll('materia').includes(m)) } };
     tela.plano.sem = 0;
   } else return;
   ev.preventDefault();

@@ -5,6 +5,7 @@ import * as N from '../public/js/nucleo.js';
 import { ASSUNTOS, ASSUNTO, ITENS, classeDoItem, valeu } from '../public/js/matriz.js';
 
 const D0 = P.INICIO, nada = new Set();
+const ESTUDO = ASSUNTOS.filter(a => P.estuda(P.ajustesPadrao(), a.d));
 const horas = (ss, f = () => true) => ss.filter(f).reduce((n, s) => n + s.h, 0);
 const marcar = (p, f, st, t = 10, extra = {}) => P.sessoes(p).filter(f).reduce((q, s) => P.registrar(q, s, { st, ...extra }, t), p);
 
@@ -37,7 +38,7 @@ for (const divisao of Object.keys(P.DIVISOES)) test(`cronograma completo com a d
   const antes = ss.filter(s => s.d < cfg.receita), total = horas(antes);
   for (const [g, x] of Object.entries(P.DIVISOES[divisao].h)) assert.ok(Math.abs(horas(antes, s => P.grupoDe(s.a) === g) - x * total) <= 2, g);
   assert.equal(horas(ss, s => s.d > cfg.receita && s.a.classe === 'receita'), 0);
-  for (const a of ASSUNTOS) assert.ok(ss.some(s => s.u === a.id && s.k === 't' && (a.classe === 'anpd' || s.d < cfg.receita)), `${a.id} sem teoria`);
+  for (const a of ESTUDO) assert.ok(ss.some(s => s.u === a.id && s.k === 't' && (a.classe === 'anpd' || s.d < cfg.receita)), `${a.id} sem teoria`);
 });
 
 test('a teoria de um assunto vem antes das questões dele', () => {
@@ -74,7 +75,7 @@ test('o que ficou para trás volta, sem passar da prova nem de quatro horas por 
   p = P.atualizar(p, '2027-01-12', nada, 30); ss = P.sessoes(p);
   assert.ok(ss.every(s => s.d < P.fim(p.cfg)));
   for (let d = '2027-01-12'; d < P.fim(p.cfg); d = P.somar(d, 1)) assert.equal(horas(ss, s => s.d === d), P.util(d, p.cfg) ? 4 : 0, d);
-  for (const a of ASSUNTOS) assert.ok(ss.some(s => s.u === a.id && s.k === 't' && s.d >= '2027-01-12'), a.id);
+  for (const a of ESTUDO) assert.ok(ss.some(s => s.u === a.id && s.k === 't' && s.d >= '2027-01-12'), a.id);
   assert.ok(P.painel(p, '2027-01-12', null, []).pendentes.length > 20);
   assert.equal(P.atualizar(p, '2027-01-12', nada, 40), p, 'refaz uma vez só');
   // Marcar depois o que tinha sido feito devolve o tempo.
@@ -86,7 +87,7 @@ test('chegando perto da prova, avisa o que não coube', () => {
   const p = P.atualizar(P.novoPlano(D0), '2027-03-15', nada, 5), ss = P.sessoes(p);
   assert.ok(ss.every(s => s.d < P.fim(p.cfg)));
   const futuras = new Set(ss.filter(s => s.d >= '2027-03-15').map(s => s.u));
-  assert.ok(ASSUNTOS.some(a => a.classe === 'receita' && !futuras.has(a.id)));
+  assert.ok(ESTUDO.some(a => a.classe === 'receita' && !futuras.has(a.id)));
   assert.ok(P.painel(p, '2027-03-15', 'receita', []).semEspaco.length > 0);
 });
 
@@ -135,4 +136,18 @@ test('dois aparelhos somam os registros e ficam com o cronograma mais novo', () 
   assert.equal(P.juntarPlanos(null, undefined), null);
   assert.equal(P.juntarPlanos(p, undefined), p);
   assert.ok(JSON.stringify(marcar(p, () => true, 'c', 1, { obs: 'x'.repeat(60) })).length < 150000);
+});
+
+test('Português e Inglês ficam fora do estudo e podem voltar', () => {
+  let p = P.novoPlano(D0);
+  const fora = ['Língua Portuguesa', 'Língua Inglesa'], tem = () => new Set(P.sessoes(p).map(s => s.a.d));
+  assert.ok(fora.every(m => !tem().has(m)));
+  assert.ok(P.painel(p, D0, null, []).materias.every(m => !fora.includes(m.nome)));
+  p = P.atualizar({ ...p, cfg: { ...p.cfg, sem: [] } }, D0, nada, 9);
+  assert.ok(P.MATERIAS.every(m => tem().has(m)));
+  // Cronograma guardado antes desta opção existir.
+  const { sem, ...velho } = P.ajustesPadrao();
+  p = P.atualizar({ ...p, cfg: velho }, D0, nada, 10);
+  assert.ok(fora.every(m => !tem().has(m)));
+  assert.deepEqual(P.gerar({ ...P.ajustesPadrao(), sem: P.MATERIAS }, D0), []);
 });

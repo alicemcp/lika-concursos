@@ -55,6 +55,7 @@ function agenda(p, x) {
 <label>Divisão das horas até a primeira prova<select name="divisao">${Object.entries(P.DIVISOES).map(([k, v]) => `<option value="${k}" ${k === c.divisao ? 'selected' : ''}>${v.nome}</option>`).join('')}</select></label>
 <div class="dois"><label>Prova da ATRFB<input type="date" name="receita" required min="2027-01-04" max="2027-12-31" value="${c.receita}"></label><label>Prova da ANPD<input type="date" name="anpd" required min="2027-01-04" max="2027-12-31" value="${c.anpd}"></label></div>
 <label class="caixa"><input type="checkbox" name="fora" ${c.fora ? 'checked' : ''}><span>Incluir Civil, Empresarial, Processo Civil e Trabalho, que não têm programa próprio nos dois editais</span></label>
+<fieldset><legend>Matérias para estudar</legend>${P.MATERIAS.map(m => `<label class="caixa"><input type="checkbox" name="materia" value="${m}" ${P.estuda(c, m) ? 'checked' : ''}><span>${m}</span></label>`).join('')}</fieldset>
 <button class="go">Refazer o cronograma</button><small>O que já foi registrado continua guardado.</small></form></details>`;
 }
 
@@ -84,7 +85,7 @@ ${contagem(p, x.hoje)}
 <h3>Quanto do edital já foi visto</h3>
 ${c !== 'anpd' ? meta('Edital ATRFB', d.receita, 100, pc(d.receita)) : ''}${c !== 'receita' ? meta('Edital ANPD', d.anpd, 100, pc(d.anpd)) : ''}
 ${meta('Conteúdos comuns', d.comuns, 100, pc(d.comuns))}${meta('Conteúdos exclusivos', d.exclusivos, 100, pc(d.exclusivos))}
-<small>Conta os itens do edital cuja teoria foi estudada. ${c ? 'Comuns e exclusivos somam os dois editais.' : 'As horas comuns entram uma vez só. No filtro de cada concurso, aparece a parte que vale para ele.'}</small>
+${p.cfg.sem.length ? `<small>Fora da conta, porque não precisam de estudo: ${p.cfg.sem.join(', ')}.</small>` : ''}<small>Conta os itens do edital cuja teoria foi estudada. ${c ? 'Comuns e exclusivos somam os dois editais.' : 'As horas comuns entram uma vez só. No filtro de cada concurso, aparece a parte que vale para ele.'}</small>
 ${semanas(d.semanas, x.hoje)}
 <h3>Edital visto por matéria</h3>${[...M].filter(l => l.n).sort((a, b) => b.pct - a.pct || b.prevista - a.prevista).map(l => meta(l.nome, l.pct, 100, `${pc(l.pct)}, ${n(l.real)} de ${n(l.prevista)}`)).join('')}
 <h3>Acertos por matéria</h3>${M.some(l => l.q) ? M.filter(l => l.q).sort((a, b) => a.acerto - b.acerto).map(l => meta(l.nome, l.acerto, 100, `${pc(l.acerto)} de ${plu(l.q, 'questão', 'questões')}`, l.q >= 5 && l.acerto < 60 ? 'foco' : '')).join('') : '<p class="soft">Aparece quando houver questões respondidas.</p>'}
