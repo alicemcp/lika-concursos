@@ -1,8 +1,10 @@
 // Cronograma: gera as sessões, reprograma o que ficou para trás e calcula o painel. Sem tela e sem rede.
 import { ASSUNTOS, ASSUNTO, FORA, ITENS, classeDoItem, materia, valeu } from './matriz.js';
+import { valor } from './pesos.js';
 
 export const INICIO = '2026-12-28', HORAS_DIA = 4;
 export const DIVISOES = {
+  pesos: { nome: 'Pelos pontos e pelo que mais cai' },
   igual: { nome: 'Horas iguais para cada matéria' },
   pedida: { nome: '65% comuns, 20% ATRFB, 15% ANPD', h: { comum: 0.65, receita: 0.20, anpd: 0.15 } },
   pontos: { nome: '35% comuns, 55% ATRFB, 10% ANPD', h: { comum: 0.35, receita: 0.55, anpd: 0.10 } },
@@ -14,7 +16,7 @@ export const meta = s => META[s.k] * s.h;
 // Matérias com mais pontos entram antes quando o resto empata.
 const ANTES = ['Legislação Tributária', 'Legislação Aduaneira', 'Contabilidade Geral', 'Direito Tributário', 'Direito Previdenciário', 'Proteção de Dados Pessoais'];
 
-export const ajustesPadrao = () => ({ folga: 0, divisao: 'igual', receita: '2027-03-21', anpd: '2027-04-18', fora: false, sem: ['Língua Portuguesa', 'Língua Inglesa'] });
+export const ajustesPadrao = () => ({ folga: 0, divisao: 'pesos', receita: '2027-03-21', anpd: '2027-04-18', fora: false, sem: ['Língua Portuguesa', 'Língua Inglesa'] });
 export const MATERIAS = [...new Set(ASSUNTOS.map(a => a.d))];
 // Matérias que a pessoa já domina ficam fora do cronograma, das porcentagens e das questões novas do passeio.
 export const estuda = (cfg, d) => !cfg.sem.includes(d);
@@ -47,6 +49,11 @@ export function divisao(d, cfg, us) {
     const ms = new Set(us.filter(a => serve(a, d, cfg)).map(a => a.d));
     return Object.fromEntries([...ms].map(m => [m, 1 / ms.size]));
   }
+  if (cfg.divisao === 'pesos') {
+    const vs = us.filter(a => serve(a, d, cfg)), tudo = vs.reduce((s, a) => s + valor(a, d, cfg), 0), m = {};
+    for (const a of vs) m[a.d] = (m[a.d] ?? 0) + valor(a, d, cfg) / tudo;
+    return m;
+  }
   if (d > cfg.receita) return { comum: 0.3, receita: 0, anpd: 0.7 };
   if (d > cfg.anpd) return { comum: 0.3, receita: 0.7, anpd: 0 };
   return DIVISOES[cfg.divisao].h;
@@ -59,13 +66,14 @@ function pratica(d, depois, cfg) {
 }
 
 export const grupoDe = a => ['receita', 'anpd'].includes(a.classe) ? a.classe : 'comum';
-const peso = a => a.peso * Math.sqrt(Math.max(1, a.itens));
+const tamanho = a => a.peso * Math.sqrt(Math.max(1, a.itens));
 export const idDe = s => `${s.d}|${s.u}|${s.k}`;
 // Horas que contam como conteúdo visto: concluída vale o planejado; parcial, só o que foi feito.
 export const vistas = (s, r) => r?.st === 'c' ? s.h : r?.st === 'p' ? Math.min(s.h, r.min / 60) : 0;
 
+const soma1 = o => Object.values(o).reduce((s, x) => s + x, 0);
 // Divide n horas inteiras pelos pesos, com pelo menos uma para cada.
-function repartir(us, n) {
+function repartir(us, n, peso) {
   const sobra = Math.max(0, n - us.length), soma = us.reduce((s, a) => s + peso(a), 0);
   const q = us.map(a => ({ a, x: sobra * peso(a) / soma }));
   const m = new Map(q.map(({ a, x }) => [a.id, 1 + Math.floor(x)]));
@@ -81,7 +89,8 @@ export function gerar(cfg, desde, antes = [], reg = {}, criticas = new Set()) {
   if (!dias.length) return [];
   const est = new Map(), G = {};
   for (const a of [...ASSUNTOS.filter(a => estuda(cfg, a.d)), ...cfg.fora ? FORA : []]) est.set(a.id, { a, feita: 0, vezes: 0, ultimo: null, perdida: false, resta: 0 });
-  const us = [...est.values()].map(e => e.a), igual = cfg.divisao === 'igual', grupo = a => igual ? a.d : grupoDe(a);
+  const us = [...est.values()].map(e => e.a), porMateria = !DIVISOES[cfg.divisao].h, grupo = a => porMateria ? a.d : grupoDe(a);
+  const peso = cfg.divisao === 'pesos' ? a => valor(a, INICIO, cfg) : tamanho;
   const primeira = cfg.receita < cfg.anpd ? cfg.receita : cfg.anpd, ultima = cfg.receita > cfg.anpd ? 'receita' : 'anpd';
   const partes = [somar(primeira, -1), somar(primeira, 1)].map(d => divisao(d, cfg, us)), parte = (d, g) => partes[d > primeira ? 1 : 0][g] ?? 0;
   const total = Object.fromEntries(us.map(a => [grupo(a), 0])), etapa = fase(dias[0], cfg) === 'so';
@@ -95,14 +104,23 @@ export function gerar(cfg, desde, antes = [], reg = {}, criticas = new Set()) {
     else if (h && s.k !== 't') e.perdida = false;
     if ((fase(s.d, cfg) === 'so') === etapa) total[grupo(e.a)] += h;
   }
+  // Matéria de poucos pontos ainda recebe uma hora por assunto não visto, enquanto couber tudo.
+  if (cfg.divisao === 'pesos') partes.forEach((ps, i) => {
+    const h = HORAS_DIA * dias.filter(d => i ? d > primeira : d < primeira).length, dia = i ? somar(primeira, 1) : INICIO, falta = {};
+    for (const e of est.values()) if (!e.feita && ps[e.a.d] && (i || e.a.classe !== ultima) && serve(e.a, dia, cfg)) falta[e.a.d] = (falta[e.a.d] ?? 0) + 1;
+    if (!h || soma1(falta) > h) return;
+    for (const g in falta) ps[g] = Math.max(ps[g], falta[g] / h);
+    const t = soma1(ps);
+    for (const g in ps) ps[g] /= t;
+  });
   for (const g of Object.keys(total)) {
     const es = [...est.values()].filter(e => grupo(e.a) === g), depois = es.every(e => e.a.classe === ultima);
     // Matéria com assunto da primeira prova fecha a teoria até ela, se ainda der tempo.
-    const prazo = igual && !depois && dias[0] < primeira ? dias.filter(d => d < primeira) : dias;
+    const prazo = porMateria && !depois && dias[0] < primeira ? dias.filter(d => d < primeira) : dias;
     const cap = f => prazo.reduce((s, d) => s + parte(d, g) * HORAS_DIA * f(d), 0);
     const tudo = cap(() => 1), folgada = cap(d => 1 - pratica(d, depois, cfg)), feita = es.reduce((s, e) => s + e.feita, 0);
     const novas = es.filter(e => !e.feita).length, aperto = folgada < novas * 1.2;
-    const alvo = repartir(es.map(e => e.a), Math.floor(feita + (aperto ? Math.min(tudo * 0.85, novas * 1.25) : folgada)));
+    const alvo = repartir(es.map(e => e.a), Math.floor(feita + (aperto ? Math.min(tudo * 0.85, novas * 1.25) : folgada)), peso);
     for (const e of es) e.resta = tudo ? Math.max(0, Math.ceil(alvo.get(e.a.id) - e.feita)) : 0;
     G[g] = { es, depois, aperto, praticaAte: 0, praticada: 0, alvoMateria: {} };
     for (const e of es) G[g].alvoMateria[e.a.d] = (G[g].alvoMateria[e.a.d] ?? 0) + e.feita + e.resta;
@@ -131,7 +149,7 @@ export function gerar(cfg, desde, antes = [], reg = {}, criticas = new Set()) {
       const vale = gr.es.filter(e => serve(e.a, d, cfg) && !doDia.has(e.a.id));
       let teoria = vale.filter(e => e.resta > 0);
       const antes = teoria.filter(e => e.a.classe !== ultima);
-      if (igual && antes.length) teoria = antes;
+      if (porMateria && antes.length) teoria = antes;
       const vez = vale.filter(e => e.ultimo && e.ultimo < d);
       const naPratica = vez.length && gr.praticada + 1 <= gr.praticaAte && pratica(d, gr.depois, cfg) < 1;
       const outra = xs => { const o = xs.filter(e => !usadas.has(e.a.d)); return o.length ? o : xs; };

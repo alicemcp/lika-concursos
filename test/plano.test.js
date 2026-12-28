@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as P from '../public/js/plano.js';
 import * as N from '../public/js/nucleo.js';
+import { CAIU, PONTOS, SEM_AMOSTRA, valor } from '../public/js/pesos.js';
 import { ASSUNTOS, ASSUNTO, ITENS, classeDoItem, valeu } from '../public/js/matriz.js';
 
 const D0 = P.INICIO, nada = new Set();
@@ -39,9 +40,29 @@ for (const divisao of Object.keys(P.DIVISOES)) test(`cronograma completo com a d
   if (divisao === 'igual') {
     const por = f => ESTUDO.map(a => a.d).filter((d, i, v) => v.indexOf(d) === i).map(d => horas(ss, s => s.a.d === d && f(s.d))).filter(h => h);
     for (const [f, n] of [[d => d < cfg.receita, 16], [d => d > cfg.receita, 8]]) { const h = por(f); assert.equal(h.length, n); assert.ok(Math.max(...h) - Math.min(...h) <= 2, h.join()); }
+  } else if (divisao === 'pesos') {
+    for (const [f, dia] of [[d => d < cfg.receita, D0], [d => d > cfg.receita, '2027-03-22']]) {
+      const us = ESTUDO.filter(a => valor(a, dia, cfg)), tudo = us.reduce((n, a) => n + valor(a, dia, cfg), 0), t = horas(ss, s => f(s.d));
+      for (const m of new Set(us.map(a => a.d))) {
+        const quer = t * us.filter(a => a.d === m).reduce((n, a) => n + valor(a, dia, cfg), 0) / tudo;
+        assert.ok(Math.abs(horas(ss, s => s.a.d === m && f(s.d)) - quer) <= 2, m);
+      }
+    }
   } else for (const [g, x] of Object.entries(P.DIVISOES[divisao].h)) assert.ok(Math.abs(horas(antes, s => P.grupoDe(s.a) === g) - x * total) <= 2, g);
   assert.equal(horas(ss, s => s.d > cfg.receita && s.a.classe === 'receita'), 0);
   for (const a of ESTUDO) assert.ok(ss.some(s => s.u === a.id && s.k === 't' && (a.classe === 'anpd' || s.d < cfg.receita)), `${a.id} sem teoria`);
+});
+
+test('os pontos de cada edital se repartem inteiros, e o que mais cai pesa mais', () => {
+  const soma = c => ASSUNTOS.reduce((n, a) => n + a.pontos[c], 0), v = (u, c) => ASSUNTO.get(u).pontos[c];
+  assert.ok(Math.abs(soma('receita') - 220) < 1e-9); assert.ok(Math.abs(soma('anpd') - 120) < 1e-9);
+  const lados = Object.keys(PONTOS).map(b => b < 'a');
+  assert.ok(lados.includes(true) && lados.includes(false));
+  for (const c of ['receita', 'anpd']) {
+    for (const u of [...Object.keys(CAIU[c]), ...SEM_AMOSTRA[c]]) assert.ok(v(u, c) > 0, `${u} fora do edital ${c}`);
+    assert.ok(SEM_AMOSTRA[c].every(u => !CAIU[c][u]));
+  }
+  assert.ok(v('x3', 'receita') > 2 * v('x1', 'receita')); assert.ok(v('a11', 'receita') > v('a2', 'receita'));
 });
 
 test('a teoria de um assunto vem antes das questões dele', () => {
