@@ -18,8 +18,9 @@ function usarPrivadas(qs) {
 }
 usarPrivadas([]);
 // Trecho entre ``` é tabela ou código e mantém o alinhamento.
-const enunciado = q => q.enunciado.replace(/\n?```\n([\s\S]*?)\n```\n?/g, '<pre tabindex="0">$1</pre>');
-const apoio = q => q.texto ? `<details class="apoio"><summary>Texto de apoio</summary><div>${q.texto}</div></details>` : '';
+const enunciado = q => N.separarComando(q.enunciado).item.replace(/\n?```\n([\s\S]*?)\n```\n?/g, '<pre tabindex="0">$1</pre>');
+const comando = q => { const { comando: c } = N.separarComando(q.enunciado); return c ? `<p class="comando">${c}</p>` : ''; };
+const apoio = q => q.texto ? `<details class="apoio"><summary>Ler o texto de apoio</summary><div>${q.texto}</div></details>` : '';
 
 let E = N.estadoInicial();
 const tela = { v: 'home', rascunho: '', disc: '', fim: null, conta: null, aviso: '', erro: '', carga: '' };
@@ -93,7 +94,7 @@ ${notas.length ? `<details><summary>Coisas que guardei para você (${notas.lengt
     const o = ce ? ['Certo', 'Errado'] : b.alternativas, b0 = p.i - p.i % BLOCO, ult = p.i + 1 >= total();
     return [ok ? 'happy' : r === 'e' ? 'ops' : 'think', '', `
 <div class="trail" role="img" aria-label="Questão ${p.i + 1} de ${total()}">${Array.from({ length: Math.min(BLOCO, total() - b0) }, (_, i) => `<i class="${b0 + i < p.i + (d ? 1 : 0) ? 'on' : ''}"></i>`).join('')}<small>${p.i + 1} de ${total()}</small></div>
-<div><p class="soft">${b.disciplina}</p>${apoio(b)}<div class="enunciado">${enunciado(b)}</div></div>
+<div><p class="soft">${b.disciplina}</p>${apoio(b)}${comando(b)}<div class="enunciado">${enunciado(b)}</div></div>
 <div class="opt">${o.map((x, i) => `<button data-pick="${i}" ${d ? 'disabled' : ''} class="${d ? (i === b.gabarito ? 'right' : i === p.pick ? 'wrong' : '') : ''}">${ce ? x : `<b>${'ABCDE'[i]}</b><span>${x}</span>`}</button>`).join('')}${ce && !d ? '<button data-pick="-1" class="link">Deixar em branco</button>' : ''}</div>
 ${d ? `<div class="fb ${ok ? '' : 'n'}" role="status"><b>${ok ? 'Você acertou.' : r === 'b' ? `Em branco, sem desconto. O item está ${o[b.gabarito].toLowerCase()}.` : 'Ainda não.'}${ce && r !== 'b' ? (ok ? ' +1 ponto' : ' −1 ponto, como no Cebraspe') : ''}</b><p>${b.explicacao}</p><small style="color:inherit">${b.fonte}</small></div>
 <button class="go" data-do="proxima">${ult ? 'Terminar o passeio' : (p.i + 1) % BLOCO ? 'Próxima' : 'Ir para a parada'}</button>` : ''}
@@ -138,7 +139,7 @@ ${d ? `<div class="fb ${ok ? '' : 'n'}" role="status"><b>${ok ? 'Você acertou.'
 ${D.map(d => `<div class="bar ${d.s === 0 ? 'foco' : ''}"><b><span>${d.nome}</span><span class="st">${N.SITUACAO[d.s]}</span></b>${barra(d.p)}<small>${d.n ? `${d.p}% de acerto: ` : ''}${contagem(d)}</small></div>`).join('')}
 ${er ? `<button class="go" data-do="refazer">${er === 1 ? 'Refazer a que errei' : er <= BLOCO ? `Refazer as ${er} que errei` : `Refazer ${BLOCO} que errei`}</button>` : ''}
 <label style="font-weight:600">Questões respondidas<select id="disc" style="margin-top:8px"><option value="">Todas as disciplinas</option>${D.map(d => `<option ${d.nome === tela.disc ? 'selected' : ''}>${d.nome}</option>`).join('')}</select></label>
-<div class="qs">${Q.map(q => `<details><summary><span class="soft">${q.disciplina}</span><span class="resumo">${enunciado(q).replace(/<pre[\s\S]*?<\/pre>/g, ' […] ')}</span><span class="cnt">${contagem(h.get(q.id))}</span></summary>${q.texto || q.enunciado.length > 260 ? `${apoio(q)}<div class="inteiro">${enunciado(q)}</div>` : ''}<div class="fb"><b>Resposta: ${ce ? ['Certo', 'Errado'][q.gabarito] : `${'ABCDE'[q.gabarito]}, ${q.alternativas[q.gabarito]}`}</b><p>${q.explicacao}</p><small style="color:inherit">${q.fonte}</small></div></details>`).join('')}</div>
+<div class="qs">${Q.map(q => `<details><summary><span class="soft">${q.disciplina}</span><span class="resumo">${enunciado(q).replace(/<pre[\s\S]*?<\/pre>/g, ' […] ')}</span><span class="cnt">${contagem(h.get(q.id))}</span></summary>${q.texto || q.enunciado.length > 260 ? `${apoio(q)}${comando(q)}<div class="inteiro">${enunciado(q)}</div>` : ''}<div class="fb"><b>Resposta: ${ce ? ['Certo', 'Errado'][q.gabarito] : `${'ABCDE'[q.gabarito]}, ${q.alternativas[q.gabarito]}`}</b><p>${q.explicacao}</p><small style="color:inherit">${q.fonte}</small></div></details>`).join('')}</div>
 <small>A disciplina ganha avaliação a partir de 5 respostas: abaixo de 60% pede foco, de 60% a 79% está quase lá e de 80% em diante vai bem. Em branco não conta como erro.</small>`];
   },
 

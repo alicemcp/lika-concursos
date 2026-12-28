@@ -104,3 +104,11 @@ test('arquivo de questões só passa no formato certo', () => {
   for (const ruim of [[], [q, q], [{ ...q, gabarito: 5 }], [{ ...q, fonte: '' }], [{ ...q, concurso: 'x' }], {}]) assert.throws(() => N.lerArquivo(JSON.stringify(ruim)));
   assert.throws(() => N.lerArquivo('não é json'));
 });
+
+test('comando da prova vira um item só e sai de baixo da afirmação', () => {
+  const s = c => N.separarComando(`Afirmação.\n\nComando da prova: ${c}`);
+  assert.deepEqual(s('Em relação ao texto, julgue os itens que se seguem.'), { item: 'Afirmação.', comando: 'Em relação ao texto, julgue o item a seguir.' });
+  assert.equal(s('Julgue os próximos itens, relativos à lei.').comando, 'Julgue o item a seguir, relativo à lei.');
+  assert.equal(s('Sobre preços, julgue o seguinte item.').comando, 'Sobre preços, julgue o seguinte item.');
+  assert.deepEqual(N.separarComando('Sem comando.'), { item: 'Sem comando.', comando: '' });
+});

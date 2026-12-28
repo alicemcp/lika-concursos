@@ -100,6 +100,12 @@ export function semana(respostas, agora) {
   });
 }
 
+// O Cebraspe manda julgar vários itens de uma vez. Aqui aparece um por tela, então o comando vem antes dele e no singular.
+export function separarComando(enunciado) {
+  const [item, comando = ''] = enunciado.split('\n\nComando da prova: ');
+  return { item, comando: comando.replace(/(julgue) os (?:próximos |seguintes )?itens(?: que se seguem| a seguir| seguintes| subsequentes| subsecutivos)?/i, '$1 o item a seguir').replace(/(o item a seguir, )relativos/, '$1relativo') };
+}
+
 // Confere um arquivo de questões antes de gravar na conta. Lança erro se algo estiver fora do formato.
 export function lerArquivo(texto) {
   const qs = JSON.parse(texto), ids = new Set();

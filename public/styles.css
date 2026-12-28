@@ -145,5 +145,7 @@ form label { display: grid; gap: 6px; font-weight: 500; }
 .apoio > div, .inteiro { white-space: pre-line; line-height: 1.5; padding: 8px 0; overflow-wrap: anywhere; }
 .resumo { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
 .apoio summary { cursor: pointer; padding: 10px 0; font-weight: 600; }
+.panel > div > .apoio { margin: 10px 0 14px; padding: 2px 16px; border: 1px solid var(--linha); border-radius: 12px; background: var(--papel); }
+.comando { margin: 8px 0 12px; font-size: 16px; line-height: 1.45; color: var(--suave); overflow-wrap: anywhere; }
 .arquivo { display: grid; gap: 8px; font-weight: 600; }
 .arquivo input { font: inherit; font-weight: 400; max-width: 100%; }
