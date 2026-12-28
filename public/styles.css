@@ -140,3 +140,8 @@ form label { display: grid; gap: 6px; font-weight: 500; }
 .calm *, .calm *::before { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; } }
 .item a { color: inherit; text-underline-offset: 3px; display: inline-block; padding: 8px 0; }
+.enunciado { overflow-wrap: anywhere; }
+.enunciado pre, .inteiro pre { white-space: pre; overflow-x: auto; margin: 12px 0; padding: 12px; font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace; border: 1px solid var(--linha); border-radius: 8px; }
+.apoio > div, .inteiro { white-space: pre-line; line-height: 1.5; padding: 8px 0; overflow-wrap: anywhere; }
+.resumo { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.apoio summary { cursor: pointer; padding: 10px 0; font-weight: 600; }
