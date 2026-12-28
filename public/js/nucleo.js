@@ -1,3 +1,4 @@
+import { juntarPlanos } from './plano.js';
 // Regras do app, sem tela e sem rede, para poder testar.
 const MIN = 60e3, DIA = 864e5;
 export const TAMANHOS = [['Pouca', 5], ['Média', 10], ['Muita', 20]];
@@ -10,6 +11,7 @@ export function estadoInicial() {
     ajustes: { c: 'receita', en: 0, calm: false, on: [], t: 0 },
     comprados: [],
     notas: [], // { id, texto, t, fora }
+    plano: null, // cronograma, em plano.js
     passeio: null, // { c, qs, i, pick, inicio }
   };
 }
@@ -133,6 +135,7 @@ export function juntar(local, remoto) {
     respostas: [...r.values()].sort((a, b) => a.t - b.t),
     notas: [...notas.values()].sort((a, b) => a.t - b.t),
     comprados: [...new Set([...local.comprados, ...(remoto.comprados ?? [])])],
+    plano: juntarPlanos(local.plano, remoto.plano),
     ajustes: (remoto.ajustes?.t ?? -1) > local.ajustes.t ? { ...local.ajustes, ...remoto.ajustes } : local.ajustes,
   };
 }

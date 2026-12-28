@@ -1,0 +1,138 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as P from '../public/js/plano.js';
+import * as N from '../public/js/nucleo.js';
+import { ASSUNTOS, ASSUNTO, ITENS, classeDoItem, valeu } from '../public/js/matriz.js';
+
+const D0 = P.INICIO, nada = new Set();
+const horas = (ss, f = () => true) => ss.filter(f).reduce((n, s) => n + s.h, 0);
+const marcar = (p, f, st, t = 10, extra = {}) => P.sessoes(p).filter(f).reduce((q, s) => P.registrar(q, s, { st, ...extra }, t), p);
+
+test('todo item dos editais tem assunto, e todo assunto tem item', () => {
+  assert.ok(ITENS.length > 1000);
+  assert.deepEqual(ITENS.filter(i => !i.assuntos.length).map(i => i.chave), []);
+  assert.deepEqual(ASSUNTOS.filter(a => !a.itens).map(a => a.id), []);
+  const chaves = new Set(ITENS.map(i => i.chave));
+  for (const a of ASSUNTOS) {
+    for (const r of a.refs) assert.ok(chaves.has(r), `${a.id} ${r}`);
+    assert.equal(a.classe === 'parcial', !!a.junto, a.id);
+  }
+});
+
+test('a classe vem do conteúdo, não do nome da matéria', () => {
+  const k = c => classeDoItem(ITENS.find(i => i.chave === c));
+  assert.equal(k('DC:13.1'), 'receita'); // Constitucional, mas só na Receita
+  assert.equal(k('DA:13'), 'receita');
+  assert.equal(k('et:2.1'), 'integral'); // Ética na ANPD, Lei 8.112 na Receita
+  assert.equal(k('DA:18'), 'parcial');
+  assert.equal(k('lp:7.1'), 'anpd');
+});
+
+for (const divisao of Object.keys(P.DIVISOES)) test(`cronograma completo com a divisão ${divisao}`, () => {
+  const cfg = { ...P.ajustesPadrao(), divisao }, ss = P.sessoes(P.novoPlano(D0, cfg));
+  const dias = new Map(); for (const s of ss) dias.set(s.d, (dias.get(s.d) ?? 0) + s.h);
+  for (let d = D0; d <= P.fim(cfg); d = P.somar(d, 1)) assert.equal(dias.get(d) ?? 0, P.util(d, cfg) ? 4 : 0, d);
+  assert.ok(ss.every(s => s.h === 1 || s.h === 2));
+  assert.equal(new Set(ss.map(s => s.id)).size, ss.length);
+  const antes = ss.filter(s => s.d < cfg.receita), total = horas(antes);
+  for (const [g, x] of Object.entries(P.DIVISOES[divisao].h)) assert.ok(Math.abs(horas(antes, s => P.grupoDe(s.a) === g) - x * total) <= 2, g);
+  assert.equal(horas(ss, s => s.d > cfg.receita && s.a.classe === 'receita'), 0);
+  for (const a of ASSUNTOS) assert.ok(ss.some(s => s.u === a.id && s.k === 't' && (a.classe === 'anpd' || s.d < cfg.receita)), `${a.id} sem teoria`);
+});
+
+test('a teoria de um assunto vem antes das questões dele', () => {
+  const visto = new Set();
+  for (const s of P.sessoes(P.novoPlano(D0))) { if (s.k === 't') visto.add(s.u); else assert.ok(visto.has(s.u), s.id); }
+});
+
+test('sessão comum vale para os dois sem duplicar as horas', () => {
+  let p = P.novoPlano(D0);
+  const alvo = P.sessoes(p).filter(s => s.d <= '2027-01-02');
+  p = marcar(p, s => s.d <= '2027-01-02', 'c');
+  const f = c => P.painel(p, '2027-01-02', c, []);
+  assert.equal(f(null).real, 24);
+  const so = c => horas(alvo, s => s.a.classe === c);
+  const dobro = alvo.reduce((n, s) => n + s.h * (valeu(s.a, 'receita') + valeu(s.a, 'anpd') - 1), 0);
+  assert.ok(Math.abs(f('receita').real + f('anpd').real - dobro - 24) < 1e-9);
+  assert.ok(f('receita').real <= 24 - so('anpd'));
+});
+
+test('concluir o previsto não mexe no cronograma', () => {
+  let p = marcar(P.novoPlano(D0), s => s.d === D0, 'c');
+  assert.equal(P.atualizar(p, D0, nada, 20), p);
+  assert.deepEqual(P.atualizar(p, P.somar(D0, 1), nada, 20).s, p.s);
+});
+
+test('o que ficou para trás volta, sem passar da prova nem de quatro horas por dia', () => {
+  let p = P.novoPlano(D0);
+  p = marcar(p, s => s.d === D0, 'n');
+  const u = P.sessoes(p).filter(s => s.d === D0).map(s => s.u);
+  p = P.atualizar(p, D0, nada, 20);
+  let ss = P.sessoes(p);
+  for (const id of u) assert.ok(ss.some(s => s.u === id && s.k === 't' && s.d > D0), id);
+  // Duas semanas sem abrir o app.
+  p = P.atualizar(p, '2027-01-12', nada, 30); ss = P.sessoes(p);
+  assert.ok(ss.every(s => s.d < P.fim(p.cfg)));
+  for (let d = '2027-01-12'; d < P.fim(p.cfg); d = P.somar(d, 1)) assert.equal(horas(ss, s => s.d === d), P.util(d, p.cfg) ? 4 : 0, d);
+  for (const a of ASSUNTOS) assert.ok(ss.some(s => s.u === a.id && s.k === 't' && s.d >= '2027-01-12'), a.id);
+  assert.ok(P.painel(p, '2027-01-12', null, []).pendentes.length > 20);
+  assert.equal(P.atualizar(p, '2027-01-12', nada, 40), p, 'refaz uma vez só');
+  // Marcar depois o que tinha sido feito devolve o tempo.
+  const tarde = marcar(p, s => s.d === '2026-12-29', 'c', 50);
+  assert.notEqual(P.atualizar(tarde, '2027-01-12', nada, 60), tarde);
+});
+
+test('chegando perto da prova, avisa o que não coube', () => {
+  const p = P.atualizar(P.novoPlano(D0), '2027-03-15', nada, 5), ss = P.sessoes(p);
+  assert.ok(ss.every(s => s.d < P.fim(p.cfg)));
+  const futuras = new Set(ss.filter(s => s.d >= '2027-03-15').map(s => s.u));
+  assert.ok(ASSUNTOS.some(a => a.classe === 'receita' && !futuras.has(a.id)));
+  assert.ok(P.painel(p, '2027-03-15', 'receita', []).semEspaco.length > 0);
+});
+
+test('parcial desconta só o que foi feito', () => {
+  let p = P.novoPlano(D0);
+  const s = P.sessoes(p).find(x => x.d === D0 && x.h === 2);
+  p = P.atualizar(P.registrar(p, s, { st: 'p', min: 60 }, 5), D0, nada, 6);
+  const d = P.painel(p, D0, null, []);
+  assert.equal(d.real, 1); assert.equal(d.pendentes.length, 1); assert.ok(d.pendentes[0].volta > D0);
+});
+
+test('trocar a folga, as datas e as matérias extras refaz tudo', () => {
+  let p = P.novoPlano(D0);
+  p = P.atualizar({ ...p, cfg: { ...p.cfg, folga: 3, anpd: '2027-05-02', fora: true } }, D0, nada, 9);
+  const ss = P.sessoes(p);
+  assert.ok(ss.every(s => P.diaSemana(s.d) !== 3 && s.d !== '2027-03-21'));
+  assert.ok(ss.some(s => s.d > '2027-04-18'));
+  assert.equal(new Set(ss.filter(s => s.a.classe === 'fora').map(s => s.u)).size, 4);
+  const inv = P.gerar({ ...P.ajustesPadrao(), receita: '2027-05-01' }, D0);
+  assert.ok(inv.some(s => s.d > '2027-04-18' && ASSUNTO.get(s.u).classe === 'receita'));
+  assert.ok(!inv.some(s => s.d > '2027-04-18' && ASSUNTO.get(s.u).classe === 'anpd'));
+});
+
+test('painel junta passeio e questões de fora e aponta o assunto crítico', () => {
+  let p = P.novoPlano(D0);
+  const s = P.sessoes(p).find(x => x.a.classe === 'receita');
+  p = P.registrar(p, s, { st: 'c', q: 10, a: 3 }, 5);
+  const rs = [...Array(4).fill({ c: 'anpd', d: 'LGPD', r: 'a' }), { c: 'anpd', d: 'Normas da ANPD', r: 'e' }, { c: 'anpd', d: 'LGPD', r: 'b' }];
+  const d = P.painel(p, D0, null, rs);
+  assert.equal(d.questoes, 15); assert.equal(d.acerto, 47);
+  assert.deepEqual(d.criticos.map(x => x.nome), [s.a.d]);
+  assert.equal(P.painel(p, D0, 'anpd', rs).questoes, 5);
+  assert.deepEqual([...P.criticasDe(rs, p)], [s.a.d]);
+});
+
+test('edital inteiro concluído dá 100%', () => {
+  const p = marcar(P.novoPlano(D0), () => true, 'c'), d = P.painel(p, '2027-04-18', null, []);
+  for (const k of ['receita', 'anpd', 'comuns', 'exclusivos']) assert.ok(Math.abs(d[k] - 100) < 1e-6, k);
+});
+
+test('dois aparelhos somam os registros e ficam com o cronograma mais novo', () => {
+  const p = P.novoPlano(D0), [x, y] = P.sessoes(p);
+  const a = P.atualizar(P.registrar(p, x, { st: 'n' }, 5), D0, nada, 6), b = P.registrar(p, y, { st: 'c' }, 7);
+  const j = N.juntar({ ...N.estadoInicial(), plano: a }, { respostas: [], plano: b }).plano, k = P.juntarPlanos(b, a);
+  assert.deepEqual(j.r, k.r); assert.deepEqual(j.s, a.s); assert.equal(Object.keys(j.r).length, 2);
+  assert.equal(P.juntarPlanos(null, undefined), null);
+  assert.equal(P.juntarPlanos(p, undefined), p);
+  assert.ok(JSON.stringify(marcar(p, () => true, 'c', 1, { obs: 'x'.repeat(60) })).length < 150000);
+});

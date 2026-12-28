@@ -18,6 +18,15 @@ Não há etapa de compilação. A pasta `public/` é o site.
 
 Sem o passo 4, o app funciona e guarda o progresso só no navegador.
 
+## Cronograma
+
+- `edital.js`: os programas dos dois editais, item por item.
+- `matriz.js`: os assuntos de estudo e a quais itens de cada edital eles correspondem. O peso e a parte coincidente são estimativas.
+- `plano.js`: gera as sessões de 28/12/2026 até as provas, seis dias por semana, e refaz o que ficou para trás. O progresso fica na coluna `progresso.dados`, sem tabela nova.
+- `telas-plano.js`: as telas Hoje, Agenda, Painel e Matriz.
+
+As datas das provas são as prováveis e mudam em Plano, Agenda, Ajustar o cronograma.
+
 ## Questões
 
 Ficam em `public/js/questoes.js`. São autorais, feitas para os cargos de Analista-Tributário (Receita) e Especialista, Cargo 2 Direito (ANPD), com base em fontes públicas, sem revisão de professor. O `id` de uma questão nunca muda, porque o histórico depende dele.
