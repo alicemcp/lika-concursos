@@ -80,7 +80,7 @@ nav button[aria-pressed=true] { color: var(--tinta); font-weight: 600; backgroun
 .trail i { flex: 1; height: 6px; border-radius: 3px; background: var(--linha); }
 .trail i.on { background: var(--latao); }
 .trail small { margin-left: 8px; font-variant-numeric: tabular-nums; }
-.enunciado { font-size: 21px; line-height: 1.45; margin-top: 6px; }
+.enunciado { font-size: 21px; line-height: 1.45; margin-top: 6px; white-space: pre-line; }
 .opt { display: grid; gap: 8px; }
 .opt button { display: flex; gap: 14px; text-align: start; font-weight: 400; padding: 12px 16px; }
 .opt .link { justify-content: center; }

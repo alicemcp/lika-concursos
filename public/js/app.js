@@ -8,13 +8,22 @@ const $ = (q, e = document) => e.querySelector(q);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const plu = (n, a, b) => `${n} ${n === 1 ? a : b}`;
 const novoId = () => crypto.randomUUID();
-const QUESTAO = new Map(Object.values(BANK).flat().map(q => [q.id, q]));
+const PRIVADAS = 'passeio-privadas-v1';
+let TODAS, QUESTAO;
+// As questões da conta vêm primeiro. O texto delas é escapado porque não passa pelo repositório.
+function usarPrivadas(qs) {
+  const limpas = qs.map(q => ({ ...q, ...Object.fromEntries(['disciplina', 'enunciado', 'explicacao', 'fonte'].map(k => [k, esc(q[k])])), alternativas: q.alternativas?.map(esc) }));
+  TODAS = Object.fromEntries(Object.entries(BANK).map(([c, b]) => [c, [...limpas.filter(q => q.c === c), ...b]]));
+  QUESTAO = new Map(Object.values(TODAS).flat().map(q => [q.id, q]));
+}
+usarPrivadas([]);
 
 let E = N.estadoInicial();
 const tela = { v: 'home', rascunho: '', disc: '', fim: null, conta: null, aviso: '', erro: '' };
 
 // ---------- guardar ----------
 function carregar() {
+  try { usarPrivadas(JSON.parse(localStorage.getItem(PRIVADAS)) ?? []); } catch { /* cópia ilegível: a conta manda outra */ }
   try {
     const o = JSON.parse(localStorage.getItem(CHAVE));
     if (!o) return;
@@ -37,6 +46,12 @@ async function sincronizar() {
   let ok = false;
   try {
     await nuvem.sincronizar(() => E, e => { E = e; guardar(); });
+    const qs = await nuvem.questoesPrivadas();
+    if (qs && tela.conta) {
+      usarPrivadas(qs);
+      try { localStorage.setItem(PRIVADAS, JSON.stringify(qs)); } catch { /* sem espaço: ficam só na memória */ }
+      if (E.passeio && !E.passeio.qs.every(id => QUESTAO.has(id))) { E.passeio = null; if (['questao', 'parada', 'nota', 'pausa'].includes(tela.v)) { tela.v = 'home'; desenhar(); } }
+    }
     tela.aviso = 'Progresso salvo na conta.';
     ok = true;
   } catch { tela.aviso = 'Sem conexão com a conta. O progresso está salvo aqui e será enviado depois.'; }
@@ -47,7 +62,7 @@ async function sincronizar() {
 }
 
 // ---------- telas ----------
-const aj = () => E.ajustes, banco = () => BANK[aj().c];
+const aj = () => E.ajustes, banco = () => TODAS[aj().c];
 const total = () => E.passeio.qs.length;
 const botao = (k, v, t, n) => `<button data-set="${k}" data-val="${v}" aria-pressed="${aj()[k] == v}">${t}${n ? `<br><small style="color:inherit">${n}</small>` : ''}</button>`;
 const concurso = () => `<div class="row" role="group" aria-label="Concurso">${botao('c', 'receita', 'Receita')}${botao('c', 'anpd', 'ANPD')}</div>`;
@@ -195,6 +210,7 @@ const ACOES = {
     if (!await sincronizar()) { tela.aviso = 'Não deu para enviar tudo ainda. Tente sair quando a conexão voltar.'; return; }
     try { await nuvem.sair(); } catch { tela.aviso = 'Não deu para sair agora. Tente de novo.'; return; }
     E = N.estadoInicial(); tela.conta = null; tela.aviso = '';
+    localStorage.removeItem(PRIVADAS); usarPrivadas([]);
   },
 };
 

@@ -35,6 +35,19 @@ export async function sair() {
 
 const certo = ({ data, error }) => { if (error) throw error; return data; };
 
+// Questões guardadas só na conta. null quando não deu para ler: quem chama mantém a cópia que já tem.
+export async function questoesPrivadas(db) {
+  db ??= await conectar();
+  const lidas = [];
+  for (let de = 0; ; de += LOTE) {
+    const { data, error } = await db.from('questoes_privadas').select('id,concurso,dados')
+      .order('ordem').order('id').range(de, de + LOTE - 1);
+    if (error) return null;
+    lidas.push(...data.map(x => ({ ...x.dados, id: x.id, c: x.concurso })));
+    if (data.length < LOTE) return lidas;
+  }
+}
+
 // db é o cliente Supabase; recebido por parâmetro para poder testar.
 export async function sincronizar(ler, gravar, db) {
   db ??= await conectar();
