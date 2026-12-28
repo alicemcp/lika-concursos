@@ -48,6 +48,13 @@ export async function questoesPrivadas(db) {
   }
 }
 
+export async function gravarQuestoes(linhas, db) {
+  db ??= await conectar();
+  for (let de = 0; de < linhas.length; de += 50) {
+    certo(await db.from('questoes_privadas').upsert(linhas.slice(de, de + 50), { onConflict: 'user_id,id' }));
+  }
+}
+
 // db é o cliente Supabase; recebido por parâmetro para poder testar.
 export async function sincronizar(ler, gravar, db) {
   db ??= await conectar();

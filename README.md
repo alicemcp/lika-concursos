@@ -23,4 +23,4 @@ Sem o passo 4, o app funciona e guarda o progresso só no navegador.
 Ficam em `public/js/questoes.js`. São autorais, feitas para os cargos de Analista-Tributário (Receita) e Especialista, Cargo 2 Direito (ANPD), com base em fontes públicas, sem revisão de professor. O `id` de uma questão nunca muda, porque o histórico depende dele.
 
 
-A tabela `questoes_privadas` guarda questões que só a dona da conta lê, depois do login. O texto delas não entra neste repositório, nem em migração nem em teste.
+A tabela `questoes_privadas` guarda questões que só a dona da conta lê, depois do login. Elas entram por um arquivo JSON, em Casinha, Conta. O texto delas não entra neste repositório, nem em migração nem em teste.

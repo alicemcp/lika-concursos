@@ -145,3 +145,5 @@ form label { display: grid; gap: 6px; font-weight: 500; }
 .apoio > div, .inteiro { white-space: pre-line; line-height: 1.5; padding: 8px 0; overflow-wrap: anywhere; }
 .resumo { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
 .apoio summary { cursor: pointer; padding: 10px 0; font-weight: 600; }
+.arquivo { display: grid; gap: 8px; font-weight: 600; }
+.arquivo input { font: inherit; font-weight: 400; max-width: 100%; }

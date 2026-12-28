@@ -22,7 +22,7 @@ const enunciado = q => q.enunciado.replace(/\n?```\n([\s\S]*?)\n```\n?/g, '<pre 
 const apoio = q => q.texto ? `<details class="apoio"><summary>Texto de apoio</summary><div>${q.texto}</div></details>` : '';
 
 let E = N.estadoInicial();
-const tela = { v: 'home', rascunho: '', disc: '', fim: null, conta: null, aviso: '', erro: '' };
+const tela = { v: 'home', rascunho: '', disc: '', fim: null, conta: null, aviso: '', erro: '', carga: '' };
 
 // ---------- guardar ----------
 function carregar() {
@@ -156,7 +156,7 @@ ${rf ? `${PESOS.Analista.map(([n, p]) => `<div class="bar"><b><span>${n}</span><
     return ['happy', 'Fico bem de óculos?', `<h2>Casinha da Nocciola</h2><p>Troque petiscos por mimos. O que você ganha não se perde.</p>
 <div class="shop">${N.LOJA.map(([k, n, p]) => { const meu = E.comprados.includes(k), usa = aj().on.includes(k); return `<button data-item="${k}" aria-pressed="${meu && usa}" ${!meu && tem < p ? 'disabled' : ''}>${n}<small style="color:inherit">${meu ? (usa ? 'Usando' : 'Guardado') : `${p} petiscos`}</small></button>`; }).join('')}</div>
 <button data-do="calma" aria-pressed="${aj().calm}">Menos movimento na tela</button>
-<h2>Conta</h2>${!nuvem.ligada ? '<p>O progresso fica salvo só neste navegador.</p>' : tela.conta ? `<p>${esc(tela.aviso || 'Conectando…')}</p><button data-do="sair">Sair da conta</button>`
+<h2>Conta</h2>${!nuvem.ligada ? '<p>O progresso fica salvo só neste navegador.</p>' : tela.conta ? `<p>${esc(tela.aviso || 'Conectando…')}</p><label class="arquivo">Carregar questões de um arquivo<input id="arquivo" type="file"></label>${tela.carga ? `<p role="status">${esc(tela.carga)}</p>` : ''}<button data-do="sair">Sair da conta</button>`
       : `<p>Entre para usar o mesmo progresso no celular e no computador.</p><form id="login"><label>E-mail<input name="email" type="email" autocomplete="username" required></label><label>Senha<input name="senha" type="password" autocomplete="current-password" required></label><button class="go">Entrar</button></form>${tela.aviso ? `<p role="alert">${esc(tela.aviso)}</p>` : ''}`}`];
   },
 };
@@ -212,7 +212,7 @@ const ACOES = {
   async sair() {
     if (!await sincronizar()) { tela.aviso = 'Não deu para enviar tudo ainda. Tente sair quando a conexão voltar.'; return; }
     try { await nuvem.sair(); } catch { tela.aviso = 'Não deu para sair agora. Tente de novo.'; return; }
-    E = N.estadoInicial(); tela.conta = null; tela.aviso = '';
+    E = N.estadoInicial(); tela.conta = null; tela.aviso = ''; tela.carga = '';
     localStorage.removeItem(PRIVADAS); usarPrivadas([]);
   },
 };
@@ -244,6 +244,24 @@ document.addEventListener('input', ev => {
   const t = ev.target;
   if (t.id === 'nota') tela.rascunho = t.value;
   if (t.id === 'disc') { tela.disc = t.value; desenhar(); $('#disc').focus({ preventScroll: true }); }
+});
+document.addEventListener('change', async ev => {
+  if (ev.target.id !== 'arquivo' || !ev.target.files[0]) return;
+  ev.target.disabled = true;
+  let linhas;
+  try { linhas = N.lerArquivo(await ev.target.files[0].text()); }
+  catch { tela.carga = 'Este arquivo não é uma lista de questões do app. Nada foi gravado.'; return desenhar(); }
+  tela.carga = `Gravando ${linhas.length} questões…`; desenhar();
+  try {
+    await nuvem.gravarQuestoes(linhas);
+    const qs = await nuvem.questoesPrivadas();
+    if (!qs) throw new Error('leitura');
+    tela.carga = `Pronto. A conta tem ${plu(qs.length, 'questão carregada', 'questões carregadas')}.`;
+  } catch (e) {
+    tela.carga = ['PGRST205', '42P01'].includes(e?.code) ? 'Falta criar a tabela no Supabase antes de carregar o arquivo.' : 'Não deu para gravar tudo. Confira a conexão e escolha o arquivo de novo.';
+  }
+  desenhar();
+  await sincronizar();
 });
 document.addEventListener('submit', async ev => {
   if (ev.target.id !== 'login') return;

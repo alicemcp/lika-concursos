@@ -100,6 +100,22 @@ export function semana(respostas, agora) {
   });
 }
 
+// Confere um arquivo de questões antes de gravar na conta. Lança erro se algo estiver fora do formato.
+export function lerArquivo(texto) {
+  const qs = JSON.parse(texto), ids = new Set();
+  if (!Array.isArray(qs) || !qs.length) throw new Error('vazio');
+  return qs.map(({ id, concurso, ...dados }, ordem) => {
+    const n = concurso === 'anpd' ? 2 : 5;
+    const ok = typeof id === 'string' && /^[a-z0-9]+-\d+$/.test(id) && id.length <= 40 && !ids.has(id) && ['receita', 'anpd'].includes(concurso)
+      && ['disciplina', 'enunciado', 'explicacao', 'fonte'].every(k => typeof dados[k] === 'string' && dados[k].trim())
+      && (concurso === 'anpd' ? !dados.alternativas : dados.alternativas?.length === 5 && dados.alternativas.every(a => typeof a === 'string'))
+      && Number.isInteger(dados.gabarito) && dados.gabarito >= 0 && dados.gabarito < n;
+    if (!ok) throw new Error('formato');
+    ids.add(id);
+    return { id, concurso, ordem, dados };
+  });
+}
+
 // Junta o que está neste aparelho com o que veio do servidor, sem perder nada.
 export function juntar(local, remoto) {
   const r = new Map(local.respostas.map(x => [x.id, x]));

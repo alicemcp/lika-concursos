@@ -94,3 +94,13 @@ test('falha de rede não perde respostas', async () => {
   await assert.rejects(A.sync({ from: () => ({ select() { return this; }, order() { return this; }, range: async () => ({ error: new Error('rede') }) }) }));
   assert.equal(A.e.respostas.length, 1);
 });
+
+test('arquivo de questões só passa no formato certo', () => {
+  const q = { id: 'x-001', concurso: 'receita', disciplina: 'D', enunciado: 'E', alternativas: ['a', 'b', 'c', 'd', 'e'], gabarito: 4, explicacao: 'X', fonte: 'F' };
+  const [l] = N.lerArquivo(JSON.stringify([q]));
+  assert.equal(l.concurso, 'receita');
+  assert.equal(l.dados.gabarito, 4);
+  assert.equal(l.dados.id, undefined);
+  for (const ruim of [[], [q, q], [{ ...q, gabarito: 5 }], [{ ...q, fonte: '' }], [{ ...q, concurso: 'x' }], {}]) assert.throws(() => N.lerArquivo(JSON.stringify(ruim)));
+  assert.throws(() => N.lerArquivo('não é json'));
+});
