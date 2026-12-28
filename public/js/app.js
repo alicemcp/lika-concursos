@@ -127,9 +127,9 @@ ${er ? `<button class="go" data-do="refazer">${er === 1 ? 'Refazer a que errei' 
   mapa() {
     const rf = aj().c === 'receita';
     return ['idle', rf ? 'Farejei onde estão os pontos.' : 'Aqui o edital não conta quantos itens.', `<h2>O que vale mais pontos</h2>${concurso()}
-${rf ? `<select id="cargo" aria-label="Cargo">${Object.keys(PESOS).map(k => `<option ${k === aj().cargo ? 'selected' : ''}>${k}</option>`).join('')}</select>
-${PESOS[aj().cargo].map(([n, p]) => `<div class="bar"><b><span>${n}</span><span>${String(p).replace('.', ',')}%</span></b>${barra(p, 28)}</div>`).join('')}<small>Parte dos 220 pontos da prova objetiva, pelo edital de 2026.</small>`
-      : `<p>São 50 itens básicos, iguais para todos, e 70 específicos, que mudam conforme o cargo.</p>${['Proteção de Dados, Crianças no Ambiente Digital e Plataformas', 'Regulação e Agências Reguladoras', 'Direito Administrativo', 'Língua Portuguesa', 'Ética Pública'].map(x => `<p class="item">${x}</p>`).join('')}<small>Matérias básicas do edital de 2026.</small>`}`];
+<p>${rf ? 'Analista-Tributário, banca FGV.' : 'Especialista, Cargo 2 (Direito), banca Cebraspe.'}</p>
+${rf ? `${PESOS.Analista.map(([n, p]) => `<div class="bar"><b><span>${n}</span><span>${String(p).replace('.', ',')}%</span></b>${barra(p, 28)}</div>`).join('')}<small>Parte dos 220 pontos da prova objetiva, pelo edital de 2026.</small>`
+      : `<h3>Parte específica, 70 itens</h3>${['Direito Constitucional', 'Direito Administrativo', 'Proteção de Dados Pessoais', 'Crianças e Adolescentes no Ambiente Digital', 'Direito Digital'].map(x => `<p class="item">${x}</p>`).join('')}<h3>Parte básica, 50 itens</h3>${['Proteção de Dados, Crianças no Ambiente Digital e Plataformas', 'Regulação e Agências Reguladoras', 'Direito Administrativo', 'Língua Portuguesa', 'Ética Pública'].map(x => `<p class="item">${x}</p>`).join('')}<small>Matérias do edital de 2026. Item errado desconta um ponto.</small>`}`];
   },
 
   casa() {
@@ -223,7 +223,6 @@ document.addEventListener('click', async ev => {
 document.addEventListener('input', ev => {
   const t = ev.target;
   if (t.id === 'nota') tela.rascunho = t.value;
-  if (t.id === 'cargo') { ajustar({ cargo: t.value }); guardar(); desenhar(); $('#cargo').focus(); }
   if (t.id === 'disc') { tela.disc = t.value; desenhar(); $('#disc').focus({ preventScroll: true }); }
 });
 document.addEventListener('submit', async ev => {

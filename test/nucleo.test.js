@@ -39,7 +39,8 @@ test('passeio mistura revisões e novas, sem repetir', () => {
   assert.equal(new Set(p).size, 10);
   assert.equal(p.filter(id => rs.some(x => x.q === id)).length, 5);
   assert.equal(new Set(N.montarPasseio(b, rs, 20, T)).size, 20);
-  assert.deepEqual(N.montarPasseio(b, [], 5, T), b.slice(0, 5).map(q => q.id));
+  const cinco = N.montarPasseio(b, [], 5, T).map(id => b.find(q => q.id === id).disciplina);
+  assert.equal(new Set(cinco).size, 5, 'as disciplinas se revezam');
 });
 
 test('disciplina só é avaliada com 5 respostas e branco não conta', () => {

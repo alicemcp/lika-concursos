@@ -7,7 +7,7 @@ export const INTERVALOS = [3, 7, 16, 35];
 export function estadoInicial() {
   return {
     respostas: [], // { id, q, r: 'a' acerto | 'e' erro | 'b' em branco, t, s: já enviada }
-    ajustes: { c: 'receita', en: 0, cargo: 'Analista', calm: false, on: [], t: 0 },
+    ajustes: { c: 'receita', en: 0, calm: false, on: [], t: 0 },
     comprados: [],
     notas: [], // { id, texto, t, fora }
     passeio: null, // { c, qs, i, pick, inicio }
@@ -42,10 +42,17 @@ export function historico(respostas) {
 }
 
 // Revisões vencidas ocupam até metade do passeio enquanto houver questão nova.
+// Reveza as disciplinas, para um passeio não ficar preso em uma só.
+function alternar(questoes) {
+  const vez = {};
+  return questoes.map(q => [vez[q.disciplina] = (vez[q.disciplina] ?? 0) + 1, q])
+    .sort((a, b) => a[0] - b[0]).map(x => x[1]);
+}
+
 export function montarPasseio(banco, respostas, n, agora) {
   const h = historico(respostas);
   const porVolta = (a, b) => h.get(a.id).volta - h.get(b.id).volta;
-  const novas = banco.filter(q => !h.has(q.id));
+  const novas = alternar(banco.filter(q => !h.has(q.id)));
   const vistas = banco.filter(q => h.has(q.id)).sort(porVolta);
   const vencidas = vistas.filter(q => h.get(q.id).volta <= agora);
   const futuras = vistas.filter(q => h.get(q.id).volta > agora);

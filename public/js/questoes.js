@@ -303,6 +303,456 @@ export const BANK = {
       "explicacao": "Aqui a contagem parte do próprio fato gerador, não do exercício seguinte.",
       "fonte": "CTN, art. 150, § 4º"
     },
+    {
+      "id": "rf-021",
+      "disciplina": "Legislação Tributária",
+      "enunciado": "Sobre a exportação de um produto prejudicial à saúde, o Imposto Seletivo:",
+      "alternativas": [
+        "não incide.",
+        "incide com alíquota reduzida.",
+        "incide, com direito a crédito.",
+        "incide só se houver lucro.",
+        "fica suspenso até o embarque."
+      ],
+      "gabarito": 0,
+      "explicacao": "A Constituição afasta o Imposto Seletivo das exportações. Ele também não incide sobre energia elétrica e telecomunicações.",
+      "fonte": "Constituição, art. 153, § 6º, I"
+    },
+    {
+      "id": "rf-022",
+      "disciplina": "Legislação Tributária",
+      "enunciado": "Uma empresa apurou lucro real de R$ 100.000 no trimestre. Sem deduções, o IRPJ, incluído o adicional, será de:",
+      "alternativas": [
+        "R$ 10.000.",
+        "R$ 15.000.",
+        "R$ 17.000.",
+        "R$ 19.000.",
+        "R$ 25.000."
+      ],
+      "gabarito": 3,
+      "explicacao": "São 15% de R$ 100.000, ou R$ 15.000. O adicional de 10% incide sobre o que passa de R$ 60.000 no trimestre: mais R$ 4.000.",
+      "fonte": "Lei 9.249/1995, art. 3º"
+    },
+    {
+      "id": "rf-023",
+      "disciplina": "Legislação Tributária",
+      "enunciado": "No lucro real, uma empresa tem lucro ajustado de R$ 200.000 e prejuízo fiscal anterior de R$ 90.000, sem relação com atividade rural. Ela pode compensar neste período até:",
+      "alternativas": [
+        "R$ 27.000.",
+        "R$ 60.000.",
+        "R$ 90.000.",
+        "R$ 100.000.",
+        "R$ 200.000."
+      ],
+      "gabarito": 1,
+      "explicacao": "O limite é de 30% do lucro ajustado: 30% de R$ 200.000. Os R$ 30.000 restantes ficam para períodos seguintes.",
+      "fonte": "Lei 9.065/1995, art. 15"
+    },
+    {
+      "id": "rf-024",
+      "disciplina": "Legislação Tributária",
+      "enunciado": "Em um mês, uma empresa paga R$ 60.000 em dividendos, de lucros apurados em 2026, a um único sócio pessoa física residente no Brasil. A retenção de imposto de renda na fonte será de:",
+      "alternativas": [
+        "zero.",
+        "R$ 1.000.",
+        "R$ 6.000.",
+        "R$ 9.000.",
+        "R$ 16.500."
+      ],
+      "gabarito": 2,
+      "explicacao": "Acima de R$ 50.000 no mês, a retenção de 10% incide sobre o total pago, e não só sobre o excesso.",
+      "fonte": "Lei 9.250/1995, art. 6º-A, incluído pela Lei 15.270/2025"
+    },
+    {
+      "id": "rf-025",
+      "disciplina": "Legislação Tributária",
+      "enunciado": "Na CBS, qual destes valores NÃO integra a base de cálculo?",
+      "alternativas": [
+        "Juros cobrados na operação.",
+        "Frete cobrado pelo fornecedor.",
+        "Multa contratual cobrada na operação.",
+        "Desconto condicionado a evento futuro.",
+        "Desconto incondicional."
+      ],
+      "gabarito": 4,
+      "explicacao": "O desconto incondicional reduz o preço desde o início. O condicionado depende de algo que ainda pode não ocorrer, por isso fica na base.",
+      "fonte": "LC 214/2025, art. 12"
+    },
+    {
+      "id": "rf-026",
+      "disciplina": "Legislação Tributária",
+      "enunciado": "O trabalho prestado por um empregado ao seu empregador, dentro do contrato de emprego, para a CBS:",
+      "alternativas": [
+        "está fora da incidência.",
+        "é tributado com alíquota zero.",
+        "é tributado com alíquota cheia.",
+        "tem o pagamento suspenso.",
+        "gera crédito presumido ao empregado."
+      ],
+      "gabarito": 0,
+      "explicacao": "A lei exclui da incidência os serviços prestados por pessoa física como empregada.",
+      "fonte": "LC 214/2025, art. 6º, I"
+    },
+    {
+      "id": "rf-027",
+      "disciplina": "Legislação Tributária",
+      "enunciado": "Uma sociedade registrada teve receita bruta de R$ 360.000 no ano. Sem outros impedimentos, para a LC 123 ela é:",
+      "alternativas": [
+        "microempreendedora individual.",
+        "microempresa.",
+        "empresa de pequeno porte.",
+        "empresa de médio porte.",
+        "empresa excluída do Simples Nacional."
+      ],
+      "gabarito": 1,
+      "explicacao": "Microempresa é a que tem receita igual ou inferior a R$ 360.000. Acima disso, até R$ 4,8 milhões, é empresa de pequeno porte.",
+      "fonte": "LC 123/2006, art. 3º, I e II"
+    },
+    {
+      "id": "rf-028",
+      "disciplina": "Legislação Tributária",
+      "enunciado": "Uma optante do Simples Nacional importa uma mercadoria. Qual tributo é pago fora do recolhimento único?",
+      "alternativas": [
+        "IRPJ.",
+        "CSLL.",
+        "ISS próprio.",
+        "Imposto de Importação.",
+        "Contribuição patronal incluída no regime."
+      ],
+      "gabarito": 3,
+      "explicacao": "O Imposto de Importação está na lista dos tributos cobrados à parte.",
+      "fonte": "LC 123/2006, art. 13, § 1º"
+    },
+    {
+      "id": "rf-029",
+      "disciplina": "Legislação Tributária",
+      "enunciado": "Uma microempresa com débitos tributários pede a baixa do seu registro. A baixa:",
+      "alternativas": [
+        "depende da quitação integral.",
+        "depende de parcelamento prévio.",
+        "pode ser feita, e a responsabilidade pelos débitos continua.",
+        "extingue os débitos.",
+        "exige autorização judicial."
+      ],
+      "gabarito": 2,
+      "explicacao": "O registro da baixa não exige regularidade fiscal, mas também não perdoa a dívida.",
+      "fonte": "LC 123/2006, art. 9º"
+    },
+    {
+      "id": "rf-030",
+      "disciplina": "Legislação Tributária",
+      "enunciado": "No recolhimento da CBS por split payment, na liquidação financeira da operação:",
+      "alternativas": [
+        "o consumidor emite uma guia separada.",
+        "o fornecedor paga só no ano seguinte.",
+        "o banco assume a condição de contribuinte.",
+        "o tributo deixa de ser devido.",
+        "o prestador do serviço de pagamento separa e recolhe o tributo."
+      ],
+      "gabarito": 4,
+      "explicacao": "O tributo é separado no próprio pagamento. O prestador do serviço de pagamento não vira contribuinte por isso.",
+      "fonte": "LC 214/2025, arts. 31 e 34"
+    },
+    {
+      "id": "rf-031",
+      "disciplina": "Legislação Tributária",
+      "enunciado": "O dono de uma pequena gleba rural, assim definida em lei, a explora e não possui outro imóvel. Quanto ao ITR, há:",
+      "alternativas": [
+        "isenção dada pelo município.",
+        "redução de 50% do imposto.",
+        "imunidade.",
+        "suspensão da cobrança.",
+        "incidência normal."
+      ],
+      "gabarito": 2,
+      "explicacao": "A própria Constituição afasta o ITR nesse caso. Por isso é imunidade, e não isenção.",
+      "fonte": "Constituição, art. 153, § 4º, II"
+    },
+    {
+      "id": "rf-032",
+      "disciplina": "Legislação Tributária",
+      "enunciado": "Na tributação mínima do IRPF, a alíquota cresce de zero a 10% entre R$ 600 mil e R$ 1,2 milhão de rendimentos no ano, em linha reta. Para R$ 900 mil, ela é de:",
+      "alternativas": [
+        "2,5%.",
+        "5%.",
+        "7,5%.",
+        "9%.",
+        "10%."
+      ],
+      "gabarito": 1,
+      "explicacao": "R$ 900 mil está no meio da faixa. Pela fórmula: 900.000 ÷ 60.000 − 10 = 5%.",
+      "fonte": "Lei 9.250/1995, art. 16-A, incluído pela Lei 15.270/2025"
+    },
+    {
+      "id": "rf-033",
+      "disciplina": "Legislação Aduaneira",
+      "enunciado": "O território aduaneiro compreende:",
+      "alternativas": [
+        "só a faixa de fronteira.",
+        "só os portos e aeroportos alfandegados.",
+        "só a zona primária.",
+        "todo o território nacional.",
+        "o território dos países do Mercosul."
+      ],
+      "gabarito": 3,
+      "explicacao": "Ele se divide em zona primária e zona secundária, que juntas cobrem o País inteiro.",
+      "fonte": "Regulamento Aduaneiro, arts. 2º e 3º"
+    },
+    {
+      "id": "rf-034",
+      "disciplina": "Legislação Aduaneira",
+      "enunciado": "Um armazém alfandegado fica em uma cidade do interior, fora de porto, aeroporto, ponto de fronteira e zona de processamento de exportação. Ele está na:",
+      "alternativas": [
+        "zona primária.",
+        "zona secundária.",
+        "zona de vigilância, em qualquer caso.",
+        "área de livre comércio.",
+        "zona contígua."
+      ],
+      "gabarito": 1,
+      "explicacao": "O alfandegamento não transforma o local em zona primária. O que sobra do território é zona secundária.",
+      "fonte": "Regulamento Aduaneiro, art. 3º"
+    },
+    {
+      "id": "rf-035",
+      "disciplina": "Legislação Aduaneira",
+      "enunciado": "Uma mercadoria estrangeira foi devolvida ao exterior antes do registro da declaração de importação, na forma do regulamento. O Imposto de Importação:",
+      "alternativas": [
+        "é devido pela metade.",
+        "é devido e depois restituído.",
+        "fica suspenso por um ano.",
+        "é devido pelo transportador.",
+        "não incide."
+      ],
+      "gabarito": 4,
+      "explicacao": "A devolução antes do registro da declaração está entre os casos de não incidência.",
+      "fonte": "Regulamento Aduaneiro, art. 71"
+    },
+    {
+      "id": "rf-036",
+      "disciplina": "Legislação Aduaneira",
+      "enunciado": "A autoridade aduaneira apura o extravio de uma mercadoria que consta como importada. Para o Imposto de Importação, essa mercadoria:",
+      "alternativas": [
+        "é considerada entrada no território aduaneiro.",
+        "é tratada como exportada.",
+        "fica fora da incidência.",
+        "recebe isenção automática.",
+        "só é tributada se for localizada."
+      ],
+      "gabarito": 0,
+      "explicacao": "O extravio apurado não afasta o imposto: a lei considera que a mercadoria entrou.",
+      "fonte": "Regulamento Aduaneiro, art. 72, § 1º"
+    },
+    {
+      "id": "rf-037",
+      "disciplina": "Legislação Aduaneira",
+      "enunciado": "O depositário encarregado da custódia de mercadoria sob controle aduaneiro é, quanto ao Imposto de Importação:",
+      "alternativas": [
+        "contribuinte.",
+        "sujeito ativo.",
+        "responsável.",
+        "imune.",
+        "substituído."
+      ],
+      "gabarito": 2,
+      "explicacao": "Contribuinte é, por exemplo, o importador. O transportador e o depositário são responsáveis.",
+      "fonte": "Regulamento Aduaneiro, arts. 104 e 105"
+    },
+    {
+      "id": "rf-038",
+      "disciplina": "Legislação Aduaneira",
+      "enunciado": "Uma empresa exportou um produto feito com insumo importado e agora quer importar insumo equivalente, para repor o estoque, sem pagar os tributos. A modalidade adequada é:",
+      "alternativas": [
+        "admissão temporária.",
+        "drawback suspensão.",
+        "trânsito aduaneiro.",
+        "drawback isenção.",
+        "exportação temporária."
+      ],
+      "gabarito": 3,
+      "explicacao": "Na suspensão, a exportação ainda vai acontecer. Na isenção, ela já aconteceu e o estoque é reposto.",
+      "fonte": "Regulamento Aduaneiro, regime de drawback"
+    },
+    {
+      "id": "rf-039",
+      "disciplina": "Contabilidade",
+      "enunciado": "Uma máquina custou R$ 60.000, tem valor residual de R$ 6.000 e vida útil de cinco anos. Pelo método linear, a depreciação anual é de:",
+      "alternativas": [
+        "R$ 9.000.",
+        "R$ 10.800.",
+        "R$ 11.000.",
+        "R$ 12.000.",
+        "R$ 13.200."
+      ],
+      "gabarito": 1,
+      "explicacao": "Primeiro tire o valor residual: R$ 54.000. Depois divida por cinco anos.",
+      "fonte": "NBC TG 27"
+    },
+    {
+      "id": "rf-040",
+      "disciplina": "Contabilidade",
+      "enunciado": "Uma loja tinha estoque inicial de R$ 20.000, comprou R$ 50.000 e terminou com R$ 15.000 em estoque. O custo das mercadorias vendidas foi de:",
+      "alternativas": [
+        "R$ 35.000.",
+        "R$ 45.000.",
+        "R$ 50.000.",
+        "R$ 70.000.",
+        "R$ 55.000."
+      ],
+      "gabarito": 4,
+      "explicacao": "Estoque inicial mais compras menos estoque final: 20.000 + 50.000 − 15.000.",
+      "fonte": "Apuração do CMV"
+    },
+    {
+      "id": "rf-041",
+      "disciplina": "Contabilidade",
+      "enunciado": "Uma empresa responde a um processo em que a perda é provável e o valor pode ser estimado com confiança. Ela deve:",
+      "alternativas": [
+        "reconhecer uma provisão.",
+        "apenas divulgar em nota explicativa.",
+        "não registrar nem divulgar.",
+        "registrar um ativo contingente.",
+        "esperar o trânsito em julgado."
+      ],
+      "gabarito": 0,
+      "explicacao": "Saída provável, obrigação presente por fato passado e estimativa confiável levam à provisão. Se a perda fosse só possível, caberia a divulgação.",
+      "fonte": "NBC TG 25"
+    },
+    {
+      "id": "rf-042",
+      "disciplina": "Contabilidade",
+      "enunciado": "Uma empresa tem ativo total de R$ 500.000 e passivo exigível de R$ 320.000. Seu patrimônio líquido é de:",
+      "alternativas": [
+        "R$ 80.000.",
+        "R$ 160.000.",
+        "R$ 180.000.",
+        "R$ 320.000.",
+        "R$ 820.000."
+      ],
+      "gabarito": 2,
+      "explicacao": "Patrimônio líquido é o ativo menos o passivo exigível.",
+      "fonte": "Equação fundamental do patrimônio"
+    },
+    {
+      "id": "rf-043",
+      "disciplina": "Contabilidade",
+      "enunciado": "Uma companhia tem capital social de R$ 1.000.000, reserva legal de R$ 50.000 e nenhuma reserva de capital. O lucro líquido do ano foi de R$ 200.000, sem prejuízos a compensar. Ela deve destinar à reserva legal:",
+      "alternativas": [
+        "R$ 2.000.",
+        "R$ 4.000.",
+        "R$ 5.000.",
+        "R$ 10.000.",
+        "R$ 40.000."
+      ],
+      "gabarito": 3,
+      "explicacao": "São 5% do lucro líquido. O teto de 20% do capital seria R$ 200.000, e a reserva ainda está longe dele.",
+      "fonte": "Lei 6.404/1976, art. 193"
+    },
+    {
+      "id": "rf-044",
+      "disciplina": "Direito Tributário",
+      "enunciado": "No Código de Defesa do Contribuinte, a inadimplência é reiterada quando há créditos em situação irregular em, pelo menos:",
+      "alternativas": [
+        "dois períodos de apuração consecutivos.",
+        "três períodos alternados em doze meses.",
+        "quatro períodos consecutivos ou seis alternados em doze meses.",
+        "doze períodos consecutivos.",
+        "cinco anos seguidos."
+      ],
+      "gabarito": 2,
+      "explicacao": "Para o devedor contumaz, ela ainda precisa ser substancial e injustificada.",
+      "fonte": "LC 225/2026, art. 11"
+    },
+    {
+      "id": "rf-045",
+      "disciplina": "Direito Tributário",
+      "enunciado": "Durante um procedimento, o Fisco pede ao contribuinte um documento que já está em poder da própria administração tributária. Pelo Código de Defesa do Contribuinte, ele:",
+      "alternativas": [
+        "tem o direito de não o fornecer novamente.",
+        "deve entregá-lo com firma reconhecida.",
+        "perde o direito de defesa se não o entregar.",
+        "deve pagar taxa para a consulta interna.",
+        "só pode recusar com ordem judicial."
+      ],
+      "gabarito": 0,
+      "explicacao": "O Código reconhece o direito de não entregar o que a administração já possui.",
+      "fonte": "LC 225/2026, art. 4º, IX"
+    },
+    {
+      "id": "rf-046",
+      "disciplina": "Direito Tributário",
+      "enunciado": "A União é dona de um prédio onde funciona uma repartição federal. O município cobra IPTU sobre o imóvel. A cobrança é:",
+      "alternativas": [
+        "válida, pois o imóvel fica no município.",
+        "válida, com redução de 50%.",
+        "válida, se houver lei municipal.",
+        "inválida, por isenção municipal.",
+        "inválida, por imunidade recíproca."
+      ],
+      "gabarito": 4,
+      "explicacao": "Um ente não pode cobrar impostos sobre patrimônio, renda ou serviços do outro. A regra vale para impostos, não para taxas.",
+      "fonte": "Constituição, art. 150, VI, “a”"
+    },
+    {
+      "id": "rf-047",
+      "disciplina": "Direito Tributário",
+      "enunciado": "Um município criou uma taxa para custear a iluminação pública das ruas. Segundo o STF, essa taxa é:",
+      "alternativas": [
+        "válida, por ser serviço essencial.",
+        "válida, se o valor for baixo.",
+        "válida, se cobrada na conta de luz.",
+        "inconstitucional, pois o serviço não é específico e divisível.",
+        "inconstitucional, pois só a União cria taxas."
+      ],
+      "gabarito": 3,
+      "explicacao": "Não dá para medir quanto cada pessoa usa da luz da rua. Para esse custeio, a Constituição prevê uma contribuição própria.",
+      "fonte": "STF, Súmula Vinculante 41"
+    },
+    {
+      "id": "rf-048",
+      "disciplina": "Direito Previdenciário",
+      "enunciado": "Uma empresa contrata serviço com cessão de mão de obra e recebe nota fiscal de R$ 40.000. Pela regra geral da Lei 8.212, sem deduções, ela deve reter:",
+      "alternativas": [
+        "R$ 2.000.",
+        "R$ 3.200.",
+        "R$ 4.400.",
+        "R$ 8.000.",
+        "R$ 11.000."
+      ],
+      "gabarito": 2,
+      "explicacao": "A retenção é de 11% do valor bruto da nota.",
+      "fonte": "Lei 8.212/1991, art. 31"
+    },
+    {
+      "id": "rf-049",
+      "disciplina": "Direito Previdenciário",
+      "enunciado": "Sobre o décimo terceiro salário, a Lei 8.212 diz que ele:",
+      "alternativas": [
+        "não integra o salário de contribuição.",
+        "integra só metade do salário de contribuição.",
+        "integra apenas para o empregado doméstico.",
+        "entra no cálculo do benefício, mas não paga contribuição.",
+        "integra o salário de contribuição, mas não entra no cálculo do benefício."
+      ],
+      "gabarito": 4,
+      "explicacao": "Ele paga contribuição, mas fica fora da conta do valor do benefício.",
+      "fonte": "Lei 8.212/1991, art. 28, § 7º"
+    },
+    {
+      "id": "rf-050",
+      "disciplina": "Direito Previdenciário",
+      "enunciado": "Um contribuinte individual que recolhe por iniciativa própria deve pagar a contribuição até o dia:",
+      "alternativas": [
+        "15 do mês seguinte ao da competência.",
+        "20 do mês seguinte ao da competência.",
+        "30 do mês da competência.",
+        "5 do mês seguinte ao da competência.",
+        "10 do segundo mês seguinte."
+      ],
+      "gabarito": 0,
+      "explicacao": "Dia 15 é o prazo dele e do facultativo. Dia 20 é o da empresa.",
+      "fonte": "Lei 8.212/1991, art. 30, II"
+    },
   ],
   anpd: [
     {
@@ -465,6 +915,326 @@ export const BANK = {
       "explicacao": "Nesse caso, ele é equiparado ao controlador, salvo as exclusões previstas na lei.",
       "fonte": "Lei 13.709/2018, art. 42, § 1º, I"
     },
+    {
+      "id": "an-021",
+      "disciplina": "Normas da ANPD",
+      "enunciado": "Em regra, o controlador tem três dias úteis para comunicar à ANPD um incidente relevante, contados de quando soube que ele afetou dados pessoais.",
+      "gabarito": 0,
+      "explicacao": "A contagem começa no conhecimento de que dados pessoais foram afetados, não na data da invasão.",
+      "fonte": "Resolução CD/ANPD 15/2024, art. 6º"
+    },
+    {
+      "id": "an-022",
+      "disciplina": "Normas da ANPD",
+      "enunciado": "O controlador só precisa registrar os incidentes de segurança que foram comunicados à ANPD.",
+      "gabarito": 1,
+      "explicacao": "O registro vale também para os incidentes não comunicados e deve ser guardado por, no mínimo, cinco anos.",
+      "fonte": "Resolução CD/ANPD 15/2024, art. 10"
+    },
+    {
+      "id": "an-023",
+      "disciplina": "Normas da ANPD",
+      "enunciado": "Basta que um incidente envolva dados sensíveis para que ele seja considerado de risco ou dano relevante.",
+      "gabarito": 1,
+      "explicacao": "São duas condições juntas: poder afetar significativamente os titulares e envolver ao menos um dos critérios da lista, como dados sensíveis.",
+      "fonte": "Resolução CD/ANPD 15/2024, art. 5º"
+    },
+    {
+      "id": "an-024",
+      "disciplina": "Normas da ANPD",
+      "enunciado": "A comunicação de incidente à ANPD pode ser complementada, com justificativa, em até vinte dias úteis contados da comunicação.",
+      "gabarito": 0,
+      "explicacao": "Primeiro se comunica no prazo. O que ainda faltar pode ser completado depois.",
+      "fonte": "Resolução CD/ANPD 15/2024, art. 6º, § 3º"
+    },
+    {
+      "id": "an-025",
+      "disciplina": "Normas da ANPD",
+      "enunciado": "Para exercer a função, o encarregado precisa ter certificação profissional em proteção de dados.",
+      "gabarito": 1,
+      "explicacao": "A norma não exige certificação, inscrição em entidade nem formação específica.",
+      "fonte": "Resolução CD/ANPD 18/2024, art. 14"
+    },
+    {
+      "id": "an-026",
+      "disciplina": "Normas da ANPD",
+      "enunciado": "O encarregado pelo tratamento de dados pessoais pode ser uma pessoa jurídica.",
+      "gabarito": 0,
+      "explicacao": "Ele pode ser pessoa natural, de dentro ou de fora da organização, ou pessoa jurídica.",
+      "fonte": "Resolução CD/ANPD 18/2024, art. 12"
+    },
+    {
+      "id": "an-027",
+      "disciplina": "Normas da ANPD",
+      "enunciado": "O encarregado responde, perante a ANPD, pela conformidade do tratamento de dados feito pelo controlador.",
+      "gabarito": 1,
+      "explicacao": "Quem responde pela conformidade é o agente de tratamento. O encarregado orienta e faz a comunicação.",
+      "fonte": "Resolução CD/ANPD 18/2024, arts. 11 e 17"
+    },
+    {
+      "id": "an-028",
+      "disciplina": "Normas da ANPD",
+      "enunciado": "A indicação de encarregado pelo operador é facultativa e pode contar como boa prática de governança.",
+      "gabarito": 0,
+      "explicacao": "O regulamento deixa a escolha ao operador e valoriza a indicação na análise de eventual sanção.",
+      "fonte": "Resolução CD/ANPD 18/2024, art. 6º"
+    },
+    {
+      "id": "an-029",
+      "disciplina": "Normas da ANPD",
+      "enunciado": "O agente de pequeno porte dispensado de indicar encarregado também fica dispensado de manter canal de comunicação com os titulares.",
+      "gabarito": 1,
+      "explicacao": "A dispensa é só do encarregado. O canal com o titular continua obrigatório.",
+      "fonte": "Resolução CD/ANPD 2/2022, art. 11, § 1º"
+    },
+    {
+      "id": "an-030",
+      "disciplina": "Normas da ANPD",
+      "enunciado": "Em regra, o agente de pequeno porte que faz tratamento de alto risco não se beneficia do regime simplificado.",
+      "gabarito": 0,
+      "explicacao": "O tamanho da empresa não basta: o risco do tratamento também conta.",
+      "fonte": "Resolução CD/ANPD 2/2022, art. 3º, I"
+    },
+    {
+      "id": "an-031",
+      "disciplina": "Normas da ANPD",
+      "enunciado": "Para o regime dos agentes de pequeno porte, o tratamento é de alto risco quando atende, ao mesmo tempo, a pelo menos um critério geral e um específico.",
+      "gabarito": 0,
+      "explicacao": "Exemplo: larga escala, que é critério geral, somada a dados de crianças, que é critério específico.",
+      "fonte": "Resolução CD/ANPD 2/2022, art. 4º"
+    },
+    {
+      "id": "an-032",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "No processo de fiscalização da ANPD, as medidas preventivas, como o aviso e o plano de conformidade, são sanções administrativas.",
+      "gabarito": 1,
+      "explicacao": "Medida preventiva busca corrigir a conduta e não constitui sanção.",
+      "fonte": "Resolução CD/ANPD 1/2021, arts. 31 e 32"
+    },
+    {
+      "id": "an-033",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "No processo administrativo sancionador da ANPD, o autuado tem dez dias úteis para apresentar defesa.",
+      "gabarito": 0,
+      "explicacao": "Os prazos desse regulamento são contados em dias úteis. O recurso também tem dez dias úteis.",
+      "fonte": "Resolução CD/ANPD 1/2021, arts. 8º, 47 e 58"
+    },
+    {
+      "id": "an-034",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "O infrator que renuncia ao recurso contra decisão da ANPD e paga a multa no prazo tem redução de 50% no valor.",
+      "gabarito": 1,
+      "explicacao": "A redução é de 25%.",
+      "fonte": "Resolução CD/ANPD 4/2023, art. 18"
+    },
+    {
+      "id": "an-035",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "No regulamento de dosimetria da ANPD, obstruir a atividade de fiscalização é infração grave.",
+      "gabarito": 0,
+      "explicacao": "A obstrução foi classificada diretamente como grave pelo regulamento.",
+      "fonte": "Resolução CD/ANPD 4/2023, art. 8º, § 3º"
+    },
+    {
+      "id": "an-036",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "Na dosimetria da ANPD, há reincidência específica quando o agente comete qualquer nova infração em cinco anos.",
+      "gabarito": 1,
+      "explicacao": "A específica exige infração ao mesmo dispositivo. Se o dispositivo for outro, a reincidência é genérica.",
+      "fonte": "Resolução CD/ANPD 4/2023, art. 2º, VIII e IX"
+    },
+    {
+      "id": "an-037",
+      "disciplina": "Normas da ANPD",
+      "enunciado": "A coleta de dados feita diretamente do titular por um agente no exterior não se confunde com transferência internacional de dados.",
+      "gabarito": 0,
+      "explicacao": "Na transferência, um exportador envia os dados a um importador. Na coleta internacional, o próprio titular os fornece.",
+      "fonte": "Resolução CD/ANPD 19/2024"
+    },
+    {
+      "id": "an-038",
+      "disciplina": "Normas da ANPD",
+      "enunciado": "As cláusulas-padrão contratuais da ANPD podem ter o texto adaptado livremente pelas partes.",
+      "gabarito": 1,
+      "explicacao": "Elas devem ser adotadas na íntegra, sem alteração do texto.",
+      "fonte": "Resolução CD/ANPD 19/2024, Anexo II"
+    },
+    {
+      "id": "an-039",
+      "disciplina": "LGPD",
+      "enunciado": "Dados de crianças e adolescentes podem ser tratados com base nas hipóteses dos arts. 7º ou 11 da LGPD, desde que prevaleça o melhor interesse deles, avaliado no caso concreto.",
+      "gabarito": 0,
+      "explicacao": "A ANPD fixou que o consentimento dos pais não é a única base possível.",
+      "fonte": "Enunciado CD/ANPD 1/2023"
+    },
+    {
+      "id": "an-040",
+      "disciplina": "LGPD",
+      "enunciado": "A administração pública precisa do consentimento do titular para tratar dados necessários à execução de política pública prevista em lei.",
+      "gabarito": 1,
+      "explicacao": "A execução de políticas públicas é uma hipótese própria e não depende de consentimento.",
+      "fonte": "Lei 13.709/2018, arts. 7º, III, e 23"
+    },
+    {
+      "id": "an-041",
+      "disciplina": "ECA Digital",
+      "enunciado": "Nas redes sociais, a conta de adolescente de até 16 anos deve estar vinculada à de um responsável legal.",
+      "gabarito": 0,
+      "explicacao": "O provedor deve garantir esse vínculo.",
+      "fonte": "Lei 15.211/2025, art. 24"
+    },
+    {
+      "id": "an-042",
+      "disciplina": "ECA Digital",
+      "enunciado": "A autodeclaração de idade basta para liberar o acesso a conteúdo pornográfico.",
+      "gabarito": 1,
+      "explicacao": "É preciso um mecanismo confiável de verificação. Marcar “tenho mais de 18” não serve.",
+      "fonte": "Lei 15.211/2025, art. 9º, § 1º"
+    },
+    {
+      "id": "an-043",
+      "disciplina": "ECA Digital",
+      "enunciado": "O ECA Digital proíbe caixas de recompensa em jogos eletrônicos direcionados a crianças e adolescentes ou de acesso provável por eles.",
+      "gabarito": 0,
+      "explicacao": "São as compras em que o jogador paga sem saber o que vai receber.",
+      "fonte": "Lei 15.211/2025, art. 20"
+    },
+    {
+      "id": "an-044",
+      "disciplina": "ECA Digital",
+      "enunciado": "No ECA Digital, a própria ANPD aplica a sanção de proibição das atividades do fornecedor.",
+      "gabarito": 1,
+      "explicacao": "Advertência e multa cabem à autoridade administrativa. Suspensão e proibição cabem ao Poder Judiciário.",
+      "fonte": "Lei 15.211/2025, art. 35, § 5º"
+    },
+    {
+      "id": "an-045",
+      "disciplina": "ECA Digital",
+      "enunciado": "É proibido usar perfilamento para direcionar publicidade comercial a crianças e adolescentes.",
+      "gabarito": 0,
+      "explicacao": "A proibição alcança também a análise emocional para esse fim.",
+      "fonte": "Lei 15.211/2025, art. 22"
+    },
+    {
+      "id": "an-046",
+      "disciplina": "ECA Digital",
+      "enunciado": "A retirada de conteúdo que viole direitos de crianças e adolescentes depende sempre de ordem judicial.",
+      "gabarito": 1,
+      "explicacao": "Basta a comunicação da vítima, de seus representantes, do Ministério Público ou de entidade de defesa, com os requisitos da lei. Desconfie do “sempre”.",
+      "fonte": "Lei 15.211/2025, art. 29"
+    },
+    {
+      "id": "an-047",
+      "disciplina": "ECA Digital",
+      "enunciado": "O sinal de idade enviado pela loja de aplicativos deve informar a data de nascimento exata do usuário.",
+      "gabarito": 1,
+      "explicacao": "O sinal informa a faixa etária com o mínimo de dados, sem data exata nem identidade civil.",
+      "fonte": "Decreto 12.880/2026, art. 25, § 1º"
+    },
+    {
+      "id": "an-048",
+      "disciplina": "ECA Digital",
+      "enunciado": "A multa do ECA Digital pode chegar a 10% do faturamento do grupo econômico no Brasil, limitada a R$ 50 milhões por infração.",
+      "gabarito": 0,
+      "explicacao": "Compare com a LGPD: o teto em reais é igual, mas lá o percentual é de 2%.",
+      "fonte": "Lei 15.211/2025, art. 35, II"
+    },
+    {
+      "id": "an-049",
+      "disciplina": "Direito Digital",
+      "enunciado": "No Marco Civil da Internet, os registros de conexão devem ser guardados por um ano.",
+      "gabarito": 0,
+      "explicacao": "Conexão é um ano. Acesso a aplicações é seis meses.",
+      "fonte": "Lei 12.965/2014, art. 13"
+    },
+    {
+      "id": "an-050",
+      "disciplina": "Direito Digital",
+      "enunciado": "O provedor de aplicações com fins econômicos deve guardar os registros de acesso por, no mínimo, um ano.",
+      "gabarito": 1,
+      "explicacao": "Para aplicações, o prazo é de seis meses. Um ano é o prazo dos registros de conexão.",
+      "fonte": "Lei 12.965/2014, art. 15"
+    },
+    {
+      "id": "an-051",
+      "disciplina": "Direito Digital",
+      "enunciado": "O provedor de conexão à internet não responde civilmente por danos decorrentes de conteúdo gerado por terceiros.",
+      "gabarito": 0,
+      "explicacao": "Quem só fornece o acesso não responde pelo que os usuários publicam.",
+      "fonte": "Lei 12.965/2014, art. 18"
+    },
+    {
+      "id": "an-052",
+      "disciplina": "Direito Digital",
+      "enunciado": "Pela tese do STF sobre o art. 19 do Marco Civil, uma notificação extrajudicial basta para responsabilizar a plataforma por crime contra a honra não removido.",
+      "gabarito": 1,
+      "explicacao": "Nos crimes contra a honra, a responsabilização ainda depende do descumprimento de ordem judicial.",
+      "fonte": "STF, Tema 987; Decreto 8.771/2016, art. 16-J"
+    },
+    {
+      "id": "an-053",
+      "disciplina": "Direito Digital",
+      "enunciado": "Presume-se a responsabilidade do provedor por conteúdo ilícito em anúncio pago, mas ele pode provar que agiu com diligência e em tempo razoável.",
+      "gabarito": 0,
+      "explicacao": "A presunção não exige notificação prévia, mas admite prova em contrário.",
+      "fonte": "STF, Tema 987; Decreto 8.771/2016, art. 16-L"
+    },
+    {
+      "id": "an-054",
+      "disciplina": "Direito Digital",
+      "enunciado": "A existência de um único conteúdo ilícito isolado já caracteriza falha sistêmica do provedor.",
+      "gabarito": 1,
+      "explicacao": "A falha sistêmica está na falta de medidas adequadas de prevenção ou remoção. Um caso isolado não basta.",
+      "fonte": "Decreto 8.771/2016, art. 16-B, § 3º"
+    },
+    {
+      "id": "an-055",
+      "disciplina": "Direito Digital",
+      "enunciado": "O provedor notificado pela vítima tem 24 horas para remover conteúdo íntimo divulgado sem autorização.",
+      "gabarito": 1,
+      "explicacao": "Para conteúdo íntimo, o prazo é de até duas horas após a notificação.",
+      "fonte": "Decreto 12.976/2026, art. 7º, § 1º"
+    },
+    {
+      "id": "an-056",
+      "disciplina": "Direito Constitucional",
+      "enunciado": "A proteção dos dados pessoais, inclusive nos meios digitais, é direito fundamental expresso na Constituição.",
+      "gabarito": 0,
+      "explicacao": "A Emenda Constitucional 115/2022 incluiu esse direito no art. 5º.",
+      "fonte": "Constituição, art. 5º, LXXIX"
+    },
+    {
+      "id": "an-057",
+      "disciplina": "Direito Constitucional",
+      "enunciado": "União, estados e Distrito Federal têm competência concorrente para legislar sobre proteção e tratamento de dados pessoais.",
+      "gabarito": 1,
+      "explicacao": "A competência é privativa da União.",
+      "fonte": "Constituição, art. 22, XXX"
+    },
+    {
+      "id": "an-058",
+      "disciplina": "Direito Constitucional",
+      "enunciado": "A arguição de descumprimento de preceito fundamental não é admitida quando houver outro meio eficaz de sanar a lesão.",
+      "gabarito": 0,
+      "explicacao": "É o caráter subsidiário da ADPF.",
+      "fonte": "Lei 9.882/1999, art. 4º, § 1º"
+    },
+    {
+      "id": "an-059",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "A revogação de um ato administrativo válido produz efeitos retroativos.",
+      "gabarito": 1,
+      "explicacao": "A revogação vale dali para a frente, por conveniência ou oportunidade. Quem em regra retroage é a anulação.",
+      "fonte": "STF, Súmula 473"
+    },
+    {
+      "id": "an-060",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "Se a administração indica um motivo falso para praticar um ato, o ato é inválido, mesmo que a lei não exigisse motivação.",
+      "gabarito": 0,
+      "explicacao": "O motivo declarado vincula a validade do ato. É a teoria dos motivos determinantes.",
+      "fonte": "Teoria dos motivos determinantes"
+    },
   ],
 };
 
@@ -498,40 +1268,6 @@ export const PESOS = {
     [
       "Outras cinco matérias",
       18.2
-    ]
-  ],
-  "Auditor": [
-    [
-      "Legislação Tributária",
-      10.9
-    ],
-    [
-      "Legislação Aduaneira",
-      10.9
-    ],
-    [
-      "Direito Tributário",
-      10.9
-    ],
-    [
-      "Contabilidade Geral e Avançada",
-      10.9
-    ],
-    [
-      "Comércio Internacional",
-      10.9
-    ],
-    [
-      "Direito Previdenciário",
-      9.1
-    ],
-    [
-      "Auditoria",
-      9.1
-    ],
-    [
-      "Oito matérias básicas",
-      27.3
     ]
   ]
 };
