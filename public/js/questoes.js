@@ -753,6 +753,411 @@ export const BANK = {
       "explicacao": "Dia 15 é o prazo dele e do facultativo. Dia 20 é o da empresa.",
       "fonte": "Lei 8.212/1991, art. 30, II"
     },
+    {
+      "id": "rf-051",
+      "disciplina": "Língua Portuguesa",
+      "enunciado": "Em “Conquanto o contribuinte tivesse razão, perdeu o prazo”, a palavra “Conquanto” pode ser trocada, sem mudança de sentido, por:",
+      "alternativas": [
+        "Porque",
+        "Desde que",
+        "Embora",
+        "Portanto",
+        "À medida que"
+      ],
+      "gabarito": 2,
+      "explicacao": "“Conquanto” introduz concessão, como “embora”: um fato que não impede o outro.",
+      "fonte": "Conectores"
+    },
+    {
+      "id": "rf-052",
+      "disciplina": "Língua Portuguesa",
+      "enunciado": "Assinale a frase em que a concordância segue a norma-padrão.",
+      "alternativas": [
+        "Devem existir razões para o recurso.",
+        "Devem haver razões para o recurso.",
+        "Haviam razões para o recurso.",
+        "Fazem dois meses que recorri.",
+        "Existe muitas razões para o recurso."
+      ],
+      "gabarito": 0,
+      "explicacao": "“Existir” concorda com o sujeito, e o auxiliar acompanha. “Haver”, com sentido de existir, e “fazer”, com sentido de tempo, ficam no singular.",
+      "fonte": "Concordância verbal"
+    },
+    {
+      "id": "rf-053",
+      "disciplina": "Língua Portuguesa",
+      "enunciado": "Em qual frase o sinal indicativo de crase está correto?",
+      "alternativas": [
+        "O fiscal voltou à pé.",
+        "Ela começou à revisar o texto.",
+        "Entregou o documento à ele.",
+        "Ficaram frente à frente.",
+        "O aviso foi enviado à contribuinte ontem."
+      ],
+      "gabarito": 4,
+      "explicacao": "“Enviado a” mais “a contribuinte” dá crase. Não há crase antes de verbo, de pronome pessoal “ele” nem entre palavras repetidas, e “a pé” não leva acento.",
+      "fonte": "Crase"
+    },
+    {
+      "id": "rf-054",
+      "disciplina": "Língua Portuguesa",
+      "enunciado": "Compare: “Os recursos, que eram intempestivos, foram rejeitados.” Com as vírgulas, entende-se que:",
+      "alternativas": [
+        "só parte dos recursos foi rejeitada.",
+        "nenhum recurso foi rejeitado.",
+        "só os recursos dentro do prazo foram rejeitados.",
+        "todos os recursos citados eram intempestivos.",
+        "havia dúvida sobre o prazo."
+      ],
+      "gabarito": 3,
+      "explicacao": "Entre vírgulas, a oração explica e vale para todos. Sem elas, restringiria o grupo.",
+      "fonte": "Orações adjetivas"
+    },
+    {
+      "id": "rf-055",
+      "disciplina": "Língua Portuguesa",
+      "enunciado": "Na frase “O relatório, cuja conclusão foi contestada, voltou ao setor”, a palavra “cuja” estabelece relação de:",
+      "alternativas": [
+        "tempo.",
+        "posse, entre “relatório” e “conclusão”.",
+        "causa, entre “conclusão” e “contestada”.",
+        "lugar.",
+        "condição."
+      ],
+      "gabarito": 1,
+      "explicacao": "A conclusão é do relatório. “Cujo” concorda com o que vem depois dele.",
+      "fonte": "Pronomes relativos"
+    },
+    {
+      "id": "rf-056",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "A negação de “Todos os processos foram julgados” é:",
+      "alternativas": [
+        "Nenhum processo foi julgado.",
+        "Pelo menos um processo não foi julgado.",
+        "Todos os processos não foram julgados.",
+        "Alguns processos foram julgados.",
+        "Só um processo foi julgado."
+      ],
+      "gabarito": 1,
+      "explicacao": "Para derrubar “todos”, basta um caso contrário.",
+      "fonte": "Negação de quantificadores"
+    },
+    {
+      "id": "rf-057",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "“Se a guia venceu, então há multa” equivale logicamente a:",
+      "alternativas": [
+        "Se há multa, então a guia venceu.",
+        "Se a guia não venceu, então não há multa.",
+        "A guia venceu e não há multa.",
+        "Se não há multa, então a guia não venceu.",
+        "A guia não venceu e há multa."
+      ],
+      "gabarito": 3,
+      "explicacao": "Na contrapositiva, inverta a ordem e negue as duas partes.",
+      "fonte": "Equivalências lógicas"
+    },
+    {
+      "id": "rf-058",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "Um valor de R$ 800 subiu 10% e depois caiu 10%. O valor final é:",
+      "alternativas": [
+        "R$ 720.",
+        "R$ 780.",
+        "R$ 800.",
+        "R$ 808.",
+        "R$ 792."
+      ],
+      "gabarito": 4,
+      "explicacao": "Subiu para R$ 880. Os 10% da queda incidem sobre R$ 880: menos R$ 88.",
+      "fonte": "Porcentagem"
+    },
+    {
+      "id": "rf-059",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "De um grupo de 5 servidores, quantas comissões diferentes de 2 pessoas podem ser formadas, sem distinção de função?",
+      "alternativas": [
+        "10.",
+        "20.",
+        "25.",
+        "7.",
+        "5."
+      ],
+      "gabarito": 0,
+      "explicacao": "A ordem não importa: 5 × 4 ÷ 2 = 10.",
+      "fonte": "Combinação"
+    },
+    {
+      "id": "rf-060",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "Os valores 2, 3, 3, 7 e 10 têm média e mediana, respectivamente, iguais a:",
+      "alternativas": [
+        "3 e 5.",
+        "5 e 5.",
+        "5 e 3.",
+        "3 e 3.",
+        "7 e 3."
+      ],
+      "gabarito": 2,
+      "explicacao": "A soma é 25, dividida por 5. A mediana é o valor do meio na lista em ordem.",
+      "fonte": "Estatística descritiva"
+    },
+    {
+      "id": "rf-061",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "Em um lote, 40% das declarações têm erro. Entre as que têm erro, 25% caem na malha. Escolhida uma declaração ao acaso, a chance de ela ter erro e cair na malha é de:",
+      "alternativas": [
+        "65%.",
+        "25%.",
+        "16%.",
+        "10%.",
+        "15%."
+      ],
+      "gabarito": 3,
+      "explicacao": "Multiplique: 40% de 25% é 10%.",
+      "fonte": "Probabilidade condicional"
+    },
+    {
+      "id": "rf-062",
+      "disciplina": "Direito Constitucional",
+      "enunciado": "Uma norma constitucional que já produz todos os seus efeitos, mas permite que a lei restrinja seu alcance, tem eficácia:",
+      "alternativas": [
+        "plena.",
+        "limitada.",
+        "contida.",
+        "programática.",
+        "exaurida."
+      ],
+      "gabarito": 2,
+      "explicacao": "Contida: nasce completa e pode ser reduzida. Limitada: depende de lei para produzir todos os efeitos.",
+      "fonte": "Aplicabilidade das normas constitucionais"
+    },
+    {
+      "id": "rf-063",
+      "disciplina": "Direito Constitucional",
+      "enunciado": "A casa é inviolável. Sem o consentimento do morador e sem flagrante, desastre ou necessidade de socorro, a entrada é permitida:",
+      "alternativas": [
+        "durante o dia, por determinação judicial.",
+        "a qualquer hora, por determinação judicial.",
+        "durante o dia, por ordem da autoridade fiscal.",
+        "a qualquer hora, por ordem da autoridade policial.",
+        "somente à noite, por determinação judicial."
+      ],
+      "gabarito": 0,
+      "explicacao": "São duas exigências juntas: ordem do juiz e período do dia.",
+      "fonte": "Constituição, art. 5º, XI"
+    },
+    {
+      "id": "rf-064",
+      "disciplina": "Direito Constitucional",
+      "enunciado": "Segundo a Constituição, o controle externo das contas da União cabe:",
+      "alternativas": [
+        "ao Supremo Tribunal Federal.",
+        "à Controladoria-Geral da União.",
+        "ao Ministério Público, com auxílio do TCU.",
+        "ao TCU, com auxílio do Congresso Nacional.",
+        "ao Congresso Nacional, com auxílio do TCU."
+      ],
+      "gabarito": 4,
+      "explicacao": "O titular é o Congresso. O Tribunal de Contas da União auxilia.",
+      "fonte": "Constituição, arts. 70 e 71"
+    },
+    {
+      "id": "rf-065",
+      "disciplina": "Direito Constitucional",
+      "enunciado": "Sobre a administração tributária, a Constituição diz que ela é:",
+      "alternativas": [
+        "serviço que pode ser livremente terceirizado.",
+        "atividade essencial ao funcionamento do Estado, exercida por servidores de carreiras específicas.",
+        "função exclusiva da União.",
+        "atividade facultativa dos municípios.",
+        "órgão auxiliar do Poder Legislativo."
+      ],
+      "gabarito": 1,
+      "explicacao": "A regra vale para União, estados, Distrito Federal e municípios.",
+      "fonte": "Constituição, art. 37, XXII"
+    },
+    {
+      "id": "rf-066",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "Um servidor federal foi aprovado em concurso e nomeado. A investidura no cargo ocorre com:",
+      "alternativas": [
+        "a nomeação.",
+        "a homologação do concurso.",
+        "o exercício.",
+        "a posse.",
+        "a estabilidade."
+      ],
+      "gabarito": 3,
+      "explicacao": "A nomeação chama, a posse investe e o exercício é o início do trabalho.",
+      "fonte": "Lei 8.112/1990, art. 7º"
+    },
+    {
+      "id": "rf-067",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "Pela Lei 9.784, a administração federal pode anular ato que beneficiou um particular de boa-fé em até:",
+      "alternativas": [
+        "cinco anos.",
+        "dois anos.",
+        "três anos.",
+        "dez anos.",
+        "vinte anos."
+      ],
+      "gabarito": 0,
+      "explicacao": "O prazo é de decadência. Ele não protege quem agiu com má-fé comprovada.",
+      "fonte": "Lei 9.784/1999, art. 54"
+    },
+    {
+      "id": "rf-068",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "Na Lei 9.784, NÃO pode ser delegada a:",
+      "alternativas": [
+        "organização da agenda do órgão.",
+        "prática de atos de mera rotina.",
+        "decisão de recursos administrativos.",
+        "assinatura de ofícios.",
+        "instrução de processos."
+      ],
+      "gabarito": 2,
+      "explicacao": "Também não se delegam atos normativos nem matérias de competência exclusiva.",
+      "fonte": "Lei 9.784/1999, art. 13"
+    },
+    {
+      "id": "rf-069",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "Depois das mudanças de 2021, a configuração dos atos de improbidade administrativa exige:",
+      "alternativas": [
+        "culpa leve.",
+        "culpa grave.",
+        "apenas o dano ao erário.",
+        "apenas a ilegalidade do ato.",
+        "dolo."
+      ],
+      "gabarito": 4,
+      "explicacao": "A conduta só culposa deixou de configurar improbidade.",
+      "fonte": "Lei 8.429/1992, art. 1º, com redação da Lei 14.230/2021"
+    },
+    {
+      "id": "rf-070",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Em SQL, qual cláusula filtra grupos depois de uma agregação com GROUP BY?",
+      "alternativas": [
+        "WHERE.",
+        "HAVING.",
+        "ORDER BY.",
+        "DISTINCT.",
+        "LIMIT."
+      ],
+      "gabarito": 1,
+      "explicacao": "WHERE filtra as linhas antes do agrupamento. HAVING filtra os grupos já formados.",
+      "fonte": "SQL"
+    },
+    {
+      "id": "rf-071",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Um modelo de linguagem inventa uma lei que não existe e a apresenta com segurança. Esse erro é conhecido como:",
+      "alternativas": [
+        "sobreajuste.",
+        "criptografia.",
+        "normalização.",
+        "alucinação.",
+        "versionamento."
+      ],
+      "gabarito": 3,
+      "explicacao": "O modelo produz texto provável, não texto garantido. Por isso a resposta precisa ser verificada.",
+      "fonte": "Inteligência artificial generativa"
+    },
+    {
+      "id": "rf-072",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "No Git, o comando que registra no histórico local as alterações já preparadas é:",
+      "alternativas": [
+        "git commit.",
+        "git push.",
+        "git pull.",
+        "git clone.",
+        "git status."
+      ],
+      "gabarito": 0,
+      "explicacao": "O commit grava no repositório local. O push é que envia ao remoto.",
+      "fonte": "Versionamento de código"
+    },
+    {
+      "id": "rf-073",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Uma base tem dois cadastros para a mesma pessoa, com o mesmo CPF. A dimensão de qualidade afetada de forma mais direta é a:",
+      "alternativas": [
+        "atualidade.",
+        "confidencialidade.",
+        "unicidade.",
+        "acessibilidade.",
+        "disponibilidade."
+      ],
+      "gabarito": 2,
+      "explicacao": "Unicidade significa que cada entidade aparece uma só vez.",
+      "fonte": "Qualidade de dados"
+    },
+    {
+      "id": "rf-074",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Em um banco relacional, a coluna que identifica cada linha sem repetição e sem valor nulo é a:",
+      "alternativas": [
+        "chave estrangeira.",
+        "visão.",
+        "tabela temporária.",
+        "consulta.",
+        "chave primária."
+      ],
+      "gabarito": 4,
+      "explicacao": "A chave estrangeira aponta para a chave de outra tabela. A primária identifica a própria linha.",
+      "fonte": "Modelagem de dados"
+    },
+    {
+      "id": "rf-075",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Uma mensagem de celular se passa por um banco e pede que a pessoa clique em um link para informar a senha. O nome desse golpe, por usar mensagem de texto, é:",
+      "alternativas": [
+        "ransomware.",
+        "smishing.",
+        "criptografia.",
+        "backup.",
+        "firewall."
+      ],
+      "gabarito": 1,
+      "explicacao": "É o phishing feito por SMS ou mensagem de texto.",
+      "fonte": "Engenharia social"
+    },
+    {
+      "id": "rf-076",
+      "disciplina": "Língua Inglesa",
+      "enunciado": "Read: “Although the new rule reduced paperwork, many importers still complain about delays at the border.” According to the text, the new rule:",
+      "alternativas": [
+        "eliminated delays.",
+        "increased paperwork.",
+        "was welcomed by all importers.",
+        "cut paperwork, but complaints about delays persist.",
+        "has not taken effect yet."
+      ],
+      "gabarito": 3,
+      "explicacao": "“Although” marca contraste: a papelada diminuiu, e as queixas sobre atrasos continuam.",
+      "fonte": "Interpretação de texto"
+    },
+    {
+      "id": "rf-077",
+      "disciplina": "Língua Inglesa",
+      "enunciado": "Read: “Taxpayers may file the form online; however, those without internet access must visit a local office.” The word “however” introduces:",
+      "alternativas": [
+        "a contrast.",
+        "a cause.",
+        "an example.",
+        "a result.",
+        "a time sequence."
+      ],
+      "gabarito": 0,
+      "explicacao": "“However” equivale a “no entanto” e apresenta uma situação diferente da anterior.",
+      "fonte": "Conectores em inglês"
+    },
   ],
   anpd: [
     {
@@ -1234,6 +1639,294 @@ export const BANK = {
       "gabarito": 0,
       "explicacao": "O motivo declarado vincula a validade do ato. É a teoria dos motivos determinantes.",
       "fonte": "Teoria dos motivos determinantes"
+    },
+    {
+      "id": "an-061",
+      "disciplina": "Regulação",
+      "enunciado": "A ANPD está entre as agências reguladoras alcançadas pela Lei 13.848/2019.",
+      "gabarito": 0,
+      "explicacao": "Ela foi incluída na lista da lei por alteração posterior.",
+      "fonte": "Lei 13.848/2019, art. 2º"
+    },
+    {
+      "id": "an-062",
+      "disciplina": "Regulação",
+      "enunciado": "A natureza especial das agências reguladoras inclui a subordinação hierárquica ao ministério da sua área.",
+      "gabarito": 1,
+      "explicacao": "É o contrário: não há tutela nem subordinação hierárquica. Há autonomia, mandato fixo e estabilidade dos dirigentes.",
+      "fonte": "Lei 13.848/2019, art. 3º"
+    },
+    {
+      "id": "an-063",
+      "disciplina": "Regulação",
+      "enunciado": "A agência reguladora deve indicar os fundamentos da decisão também quando resolve não editar um ato normativo.",
+      "gabarito": 0,
+      "explicacao": "O dever de motivar vale para fazer e para não fazer.",
+      "fonte": "Lei 13.848/2019, art. 5º"
+    },
+    {
+      "id": "an-064",
+      "disciplina": "Regulação",
+      "enunciado": "O mandato do ouvidor de agência reguladora é de três anos, permitida uma recondução.",
+      "gabarito": 1,
+      "explicacao": "O mandato é de três anos, mas a recondução é vedada.",
+      "fonte": "Lei 13.848/2019, arts. 22 a 24"
+    },
+    {
+      "id": "an-065",
+      "disciplina": "Regulação",
+      "enunciado": "A ausência de análise de impacto regulatório deve ser suprida, no mínimo, por nota técnica ou documento equivalente que fundamente a decisão.",
+      "gabarito": 0,
+      "explicacao": "Dispensar a análise não dispensa explicar por que o ato foi editado.",
+      "fonte": "Lei 13.848/2019, art. 6º"
+    },
+    {
+      "id": "an-066",
+      "disciplina": "Regulação",
+      "enunciado": "O relatório de análise de impacto regulatório obriga a autoridade a adotar a alternativa que ele sugere.",
+      "gabarito": 1,
+      "explicacao": "Ele subsidia a decisão, sem vincular. A escolha contrária precisa de fundamentação.",
+      "fonte": "Decreto 10.411/2020, art. 15"
+    },
+    {
+      "id": "an-067",
+      "disciplina": "Regulação",
+      "enunciado": "A avaliação de resultado regulatório é feita antes da edição do ato normativo.",
+      "gabarito": 1,
+      "explicacao": "Antes vem a análise de impacto. A avaliação de resultado olha para os efeitos do ato já editado.",
+      "fonte": "Decreto 10.411/2020, art. 2º"
+    },
+    {
+      "id": "an-068",
+      "disciplina": "Regulação",
+      "enunciado": "A urgência é uma das hipóteses em que a análise de impacto regulatório pode ser dispensada, por decisão fundamentada.",
+      "gabarito": 0,
+      "explicacao": "Nesse caso, o ato deve passar por avaliação de resultado em até três anos da entrada em vigor.",
+      "fonte": "Decreto 10.411/2020, arts. 4º e 12"
+    },
+    {
+      "id": "an-069",
+      "disciplina": "Regulação",
+      "enunciado": "A poluição que uma fábrica causa aos vizinhos, sem que o custo entre no preço do produto, é exemplo de externalidade negativa.",
+      "gabarito": 0,
+      "explicacao": "O custo recai sobre quem não participou da compra nem da venda. Por isso é uma falha de mercado.",
+      "fonte": "Teoria econômica da regulação"
+    },
+    {
+      "id": "an-070",
+      "disciplina": "Regulação",
+      "enunciado": "Risco moral é o problema de informação que surge antes do contrato, quando uma das partes esconde suas características.",
+      "gabarito": 1,
+      "explicacao": "Esse é o conceito de seleção adversa. O risco moral aparece depois do contrato, na mudança de comportamento.",
+      "fonte": "Assimetria de informação"
+    },
+    {
+      "id": "an-071",
+      "disciplina": "Regulação",
+      "enunciado": "Na teoria da captura, o regulador passa a agir em favor dos interesses do setor que deveria regular.",
+      "gabarito": 0,
+      "explicacao": "O interesse público fica em segundo plano, porque o regulado passa a influenciar quem decide.",
+      "fonte": "Teoria da captura"
+    },
+    {
+      "id": "an-072",
+      "disciplina": "Regulação",
+      "enunciado": "Na regulação responsiva, a resposta do regulador varia conforme o comportamento do regulado, da persuasão às sanções mais severas.",
+      "gabarito": 0,
+      "explicacao": "A imagem clássica é a pirâmide: orientação na base, punição mais forte no topo.",
+      "fonte": "Teoria da regulação responsiva"
+    },
+    {
+      "id": "an-073",
+      "disciplina": "Regulação",
+      "enunciado": "Pela LINDB, o agente público responde pessoalmente por suas opiniões técnicas em qualquer caso de culpa.",
+      "gabarito": 1,
+      "explicacao": "A responsabilidade pessoal exige dolo ou erro grosseiro.",
+      "fonte": "LINDB, art. 28"
+    },
+    {
+      "id": "an-074",
+      "disciplina": "Regulação",
+      "enunciado": "A LINDB permite invalidar situação plenamente constituída com base em mudança posterior de orientação geral.",
+      "gabarito": 1,
+      "explicacao": "A revisão deve considerar a orientação da época. A mudança posterior não serve para invalidar o que já estava constituído.",
+      "fonte": "LINDB, art. 24"
+    },
+    {
+      "id": "an-075",
+      "disciplina": "Ética",
+      "enunciado": "Só existe conflito de interesses quando há dano ao patrimônio público.",
+      "gabarito": 1,
+      "explicacao": "O conflito independe de dano ao patrimônio e de o agente ter recebido vantagem.",
+      "fonte": "Lei 12.813/2013, art. 4º, § 2º"
+    },
+    {
+      "id": "an-076",
+      "disciplina": "Ética",
+      "enunciado": "As situações de conflito de interesses no exercício do cargo valem também para o agente em licença ou afastado.",
+      "gabarito": 0,
+      "explicacao": "Sair de licença não suspende o dever.",
+      "fonte": "Lei 12.813/2013, art. 5º, parágrafo único"
+    },
+    {
+      "id": "an-077",
+      "disciplina": "Ética",
+      "enunciado": "A proibição de usar informação privilegiada termina seis meses depois que o agente deixa o cargo.",
+      "gabarito": 1,
+      "explicacao": "Essa proibição não tem prazo. Os seis meses valem para outras restrições, como certas contratações.",
+      "fonte": "Lei 12.813/2013, art. 6º"
+    },
+    {
+      "id": "an-078",
+      "disciplina": "Ética",
+      "enunciado": "Há conflito de interesses quando o servidor presta serviços, ainda que eventuais, a empresa cuja atividade é regulada pelo órgão em que trabalha.",
+      "gabarito": 0,
+      "explicacao": "A palavra “eventuais” não salva a conduta.",
+      "fonte": "Lei 12.813/2013, art. 5º"
+    },
+    {
+      "id": "an-079",
+      "disciplina": "Ética",
+      "enunciado": "É impedido de atuar no processo administrativo o servidor que tenha interesse direto ou indireto na matéria.",
+      "gabarito": 0,
+      "explicacao": "Interesse na matéria é impedimento. Amizade íntima e inimizade notória são suspeição.",
+      "fonte": "Lei 9.784/1999, art. 18, I"
+    },
+    {
+      "id": "an-080",
+      "disciplina": "Ética",
+      "enunciado": "A amizade íntima entre a autoridade e o interessado é causa de impedimento no processo administrativo federal.",
+      "gabarito": 1,
+      "explicacao": "É causa de suspeição, assim como a inimizade notória.",
+      "fonte": "Lei 9.784/1999, art. 20"
+    },
+    {
+      "id": "an-081",
+      "disciplina": "Ética",
+      "enunciado": "A omissão do dever de comunicar o impedimento é falta grave, para efeitos disciplinares.",
+      "gabarito": 0,
+      "explicacao": "O servidor impedido deve comunicar o fato e deixar de atuar.",
+      "fonte": "Lei 9.784/1999, art. 19"
+    },
+    {
+      "id": "an-082",
+      "disciplina": "Ética",
+      "enunciado": "A pena aplicável ao servidor público por comissão de ética é a advertência.",
+      "gabarito": 1,
+      "explicacao": "A pena é a censura. A advertência é penalidade da Lei 8.112, aplicada em processo disciplinar.",
+      "fonte": "Decreto 1.171/1994, Anexo, inciso XXII"
+    },
+    {
+      "id": "an-083",
+      "disciplina": "Ética",
+      "enunciado": "O servidor tem o dever de cumprir as ordens superiores, exceto quando manifestamente ilegais.",
+      "gabarito": 0,
+      "explicacao": "A obediência hierárquica tem limite: a ordem claramente ilegal não deve ser cumprida.",
+      "fonte": "Lei 8.112/1990, art. 116, IV"
+    },
+    {
+      "id": "an-084",
+      "disciplina": "Ética",
+      "enunciado": "O servidor pode retirar documento da repartição sem autorização, desde que o devolva no mesmo dia.",
+      "gabarito": 1,
+      "explicacao": "A retirada exige prévia anuência da autoridade competente.",
+      "fonte": "Lei 8.112/1990, art. 117, II"
+    },
+    {
+      "id": "an-085",
+      "disciplina": "Ética",
+      "enunciado": "Em caso de dúvida sobre conflito de interesses, o agente público do Executivo federal deve consultar a Comissão de Ética Pública ou a CGU, conforme o caso.",
+      "gabarito": 0,
+      "explicacao": "A competência depende do cargo: a Comissão cuida da alta administração, e a CGU, dos demais.",
+      "fonte": "Lei 12.813/2013, arts. 4º, § 1º, e 8º"
+    },
+    {
+      "id": "an-086",
+      "disciplina": "Língua Portuguesa",
+      "enunciado": "Na frase “Fazem cinco anos que a lei entrou em vigor”, a concordância do verbo “fazer” está correta.",
+      "gabarito": 1,
+      "explicacao": "Quando indica tempo decorrido, “fazer” é impessoal e fica no singular: “Faz cinco anos”.",
+      "fonte": "Concordância verbal"
+    },
+    {
+      "id": "an-087",
+      "disciplina": "Língua Portuguesa",
+      "enunciado": "Em “Houve muitas denúncias”, a troca de “Houve” por “Ocorreram” mantém a correção gramatical.",
+      "gabarito": 0,
+      "explicacao": "“Haver” com sentido de existir é impessoal. “Ocorrer” tem sujeito e concorda com “muitas denúncias”.",
+      "fonte": "Concordância verbal"
+    },
+    {
+      "id": "an-088",
+      "disciplina": "Língua Portuguesa",
+      "enunciado": "Em “A autoridade se referiu à dados sensíveis”, o emprego do sinal indicativo de crase está correto.",
+      "gabarito": 1,
+      "explicacao": "“Dados” é palavra masculina no plural. Ali só existe a preposição: “referiu a dados”.",
+      "fonte": "Crase"
+    },
+    {
+      "id": "an-089",
+      "disciplina": "Língua Portuguesa",
+      "enunciado": "Em “O titular dos dados tem direito à informação”, a crase resulta da união da preposição pedida por “direito” com o artigo de “informação”.",
+      "gabarito": 0,
+      "explicacao": "Teste com um masculino: “direito ao sigilo”. Apareceu “ao”, então no feminino há crase.",
+      "fonte": "Crase"
+    },
+    {
+      "id": "an-090",
+      "disciplina": "Língua Portuguesa",
+      "enunciado": "Em “Os servidores que concluíram o curso receberam certificado”, isolar entre vírgulas a oração “que concluíram o curso” não altera o sentido.",
+      "gabarito": 1,
+      "explicacao": "Sem vírgulas, só os que concluíram receberam. Com vírgulas, entende-se que todos concluíram e todos receberam.",
+      "fonte": "Pontuação e orações adjetivas"
+    },
+    {
+      "id": "an-091",
+      "disciplina": "Língua Portuguesa",
+      "enunciado": "Em “Embora o prazo fosse curto, a equipe concluiu o relatório”, a palavra “Embora” pode ser substituída por “Ainda que”, sem mudança de sentido.",
+      "gabarito": 0,
+      "explicacao": "As duas introduzem concessão e aceitam o verbo “fosse”.",
+      "fonte": "Conectores"
+    },
+    {
+      "id": "an-092",
+      "disciplina": "Língua Portuguesa",
+      "enunciado": "Em “A norma é clara; portanto, deve ser cumprida”, a palavra “portanto” expressa oposição.",
+      "gabarito": 1,
+      "explicacao": "Ela expressa conclusão. Para oposição, caberiam “porém” ou “no entanto”.",
+      "fonte": "Conectores"
+    },
+    {
+      "id": "an-093",
+      "disciplina": "Língua Portuguesa",
+      "enunciado": "A frase “Não informaram-me o resultado” segue a norma-padrão quanto à colocação do pronome.",
+      "gabarito": 1,
+      "explicacao": "A palavra negativa atrai o pronome: “Não me informaram o resultado”.",
+      "fonte": "Colocação pronominal"
+    },
+    {
+      "id": "an-094",
+      "disciplina": "Língua Portuguesa",
+      "enunciado": "Em “A agência analisou o recurso e o rejeitou”, o pronome “o” retoma “recurso”.",
+      "gabarito": 0,
+      "explicacao": "O pronome evita repetir a palavra. É um mecanismo de coesão por referência.",
+      "fonte": "Coesão textual"
+    },
+    {
+      "id": "an-095",
+      "disciplina": "Língua Portuguesa",
+      "enunciado": "Na redação oficial, o fecho “Atenciosamente” deve ser usado em comunicação dirigida a autoridade de hierarquia superior à do remetente.",
+      "gabarito": 1,
+      "explicacao": "Para autoridade superior, usa-se “Respeitosamente”. “Atenciosamente” serve para a mesma hierarquia, hierarquia inferior e demais casos.",
+      "fonte": "Manual de Redação da Presidência da República"
+    },
+    {
+      "id": "an-096",
+      "disciplina": "Língua Portuguesa",
+      "enunciado": "Na frase “Assistimos ao julgamento”, o verbo “assistir” tem o sentido de ver e, na norma-padrão, exige a preposição “a”.",
+      "gabarito": 0,
+      "explicacao": "Com o sentido de ajudar, a construção sem preposição também é aceita: “assistir o paciente”.",
+      "fonte": "Regência verbal"
     },
   ],
 };
