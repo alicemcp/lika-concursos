@@ -1,0 +1,95 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { BANK, PESOS } from '../public/js/questoes.js';
+import * as N from '../public/js/nucleo.js';
+import { sincronizar } from '../public/js/nuvem.js';
+
+const DIA = 864e5, T = Date.UTC(2027, 0, 13, 15);
+const r = (id, q, res, t) => ({ id, q, r: res, t });
+
+test('banco de questões é válido', () => {
+  const ids = Object.values(BANK).flat().map(q => q.id);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const [c, qs] of Object.entries(BANK)) {
+    assert.ok(qs.length >= 20);
+    for (const q of qs) {
+      const n = c === 'anpd' ? 2 : 5;
+      assert.equal(q.alternativas?.length, c === 'anpd' ? undefined : 5, q.id);
+      assert.ok(q.gabarito >= 0 && q.gabarito < n, q.id);
+      for (const k of ['disciplina', 'enunciado', 'explicacao', 'fonte']) assert.ok(q[k]?.trim(), `${q.id} ${k}`);
+    }
+  }
+  for (const p of Object.values(PESOS)) assert.ok(Math.abs(p.reduce((s, x) => s + x[1], 0) - 100) < 0.5);
+});
+
+test('revisão volta em 3, 7, 16 e 35 dias e erro volta em 10 minutos', () => {
+  let t = T; const rs = [];
+  for (const d of [3, 7, 16, 35, 35]) {
+    rs.push(r(String(rs.length), 'x', 'a', t));
+    assert.equal(N.historico(rs).get('x').volta - t, d * DIA);
+    t += d * DIA;
+  }
+  rs.push(r('z', 'x', 'e', t));
+  assert.equal(N.historico(rs).get('x').volta - t, 6e5);
+});
+
+test('passeio mistura revisões e novas, sem repetir', () => {
+  const b = BANK.receita, rs = b.slice(0, 8).map((q, i) => r(String(i), q.id, 'e', T - DIA + i));
+  const p = N.montarPasseio(b, rs, 10, T);
+  assert.equal(new Set(p).size, 10);
+  assert.equal(p.filter(id => rs.some(x => x.q === id)).length, 5);
+  assert.equal(new Set(N.montarPasseio(b, rs, 20, T)).size, 20);
+  assert.deepEqual(N.montarPasseio(b, [], 5, T), b.slice(0, 5).map(q => q.id));
+});
+
+test('disciplina só é avaliada com 5 respostas e branco não conta', () => {
+  const b = [{ id: 'q', disciplina: 'D' }], rs = ['a', 'a', 'a', 'e', 'b'].map((x, i) => r(String(i), 'q', x, T + i));
+  assert.equal(N.porDisciplina(b, rs)[0].s, 3);
+  assert.deepEqual((({ p, s, b }) => [p, s, b])(N.porDisciplina(b, [...rs, r('9', 'q', 'a', T + 9)])[0]), [80, 2, 1]);
+});
+
+test('semana começa na segunda', () => {
+  const qua = new Date(2027, 0, 13, 12), dom = new Date(2027, 0, 10, 23), seg = new Date(2027, 0, 11, 0, 1);
+  assert.deepEqual(N.semana([r('1', 'x', 'a', +dom), r('2', 'x', 'a', +seg)], +qua), [true, false, false, false, false, false, false]);
+});
+
+function bancoFalso() {
+  const linhas = new Map(); let prog = null;
+  return {
+    linhas,
+    from: tab => tab === 'respostas' ? {
+      select() { return this; }, order() { return this; },
+      async range(a, b) { return { data: [...linhas.values()].sort((x, y) => x.respondida_em < y.respondida_em ? -1 : 1).slice(a, b + 1) }; },
+      async upsert(xs) { for (const x of xs) if (!linhas.has(x.id)) linhas.set(x.id, x); return {}; },
+    } : {
+      select() { return this; },
+      async maybeSingle() { return { data: prog }; },
+      async upsert(x) { prog = structuredClone(x); return {}; },
+    },
+  };
+}
+const aparelho = () => { const o = { e: N.estadoInicial() }; o.sync = db => sincronizar(() => o.e, e => { o.e = e; }, db); return o; };
+
+test('dois aparelhos chegam ao mesmo progresso', async () => {
+  const db = bancoFalso(), A = aparelho(), B = aparelho();
+  for (let i = 0; i < 1203; i++) A.e.respostas.push(r(`a${i}`, 'rf-001', 'a', T + i));
+  A.e.comprados.push('oculos'); A.e.notas.push({ id: 'n1', texto: 'oi', t: T });
+  B.e.respostas.push(r('b1', 'rf-002', 'e', T + 5)); B.e.comprados.push('laco'); B.e.notas.push({ id: 'n2', texto: 'x', t: T + 1 });
+  await A.sync(db); await B.sync(db); await A.sync(db);
+  assert.equal(db.linhas.size, 1204);
+  for (const o of [A, B]) {
+    assert.equal(o.e.respostas.length, 1204);
+    assert.ok(o.e.respostas.every(x => x.s));
+    assert.equal(N.petiscos(o.e), 1204 - 25);
+    assert.equal(o.e.notas.length, 2);
+  }
+  A.e.notas = A.e.notas.map(n => ({ ...n, texto: '', fora: true }));
+  await A.sync(db); await B.sync(db); await A.sync(db);
+  assert.ok(B.e.notas.every(n => n.fora));
+});
+
+test('falha de rede não perde respostas', async () => {
+  const A = aparelho(); A.e.respostas.push(r('a', 'rf-001', 'a', T));
+  await assert.rejects(A.sync({ from: () => ({ select() { return this; }, order() { return this; }, range: async () => ({ error: new Error('rede') }) }) }));
+  assert.equal(A.e.respostas.length, 1);
+});

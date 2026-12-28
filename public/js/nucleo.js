@@ -1,0 +1,109 @@
+// Regras do app, sem tela e sem rede, para poder testar.
+const MIN = 60e3, DIA = 864e5;
+export const TAMANHOS = [['Pouca', 5], ['Média', 10], ['Muita', 20]];
+export const LOJA = [['bandana', 'Bandana', 5], ['oculos', 'Óculos de leitura', 10], ['laco', 'Laço', 15], ['bola', 'Bolinha', 20]];
+export const INTERVALOS = [3, 7, 16, 35];
+
+export function estadoInicial() {
+  return {
+    respostas: [], // { id, q, r: 'a' acerto | 'e' erro | 'b' em branco, t, s: já enviada }
+    ajustes: { c: 'receita', en: 0, cargo: 'Analista', calm: false, on: [], t: 0 },
+    comprados: [],
+    notas: [], // { id, texto, t, fora }
+    passeio: null, // { c, qs, i, pick, inicio }
+  };
+}
+
+export const resultado = (questao, escolha) => escolha < 0 ? 'b' : escolha === questao.gabarito ? 'a' : 'e';
+
+// Petiscos vêm das respostas menos as compras, para dois aparelhos nunca discordarem.
+export function petiscos(e) {
+  const gasto = LOJA.reduce((s, [k, , p]) => s + (e.comprados.includes(k) ? p : 0), 0);
+  return Math.max(0, e.respostas.length - gasto);
+}
+
+export function historico(respostas) {
+  const m = new Map();
+  for (const x of [...respostas].sort((a, b) => a.t - b.t)) {
+    const h = m.get(x.q) ?? { a: 0, e: 0, b: 0, nivel: 0 };
+    h[x.r]++;
+    h.ultimo = x.r;
+    h.t = x.t;
+    if (x.r === 'a') {
+      h.nivel = Math.min(h.nivel + 1, INTERVALOS.length);
+      h.volta = x.t + INTERVALOS[h.nivel - 1] * DIA;
+    } else {
+      h.nivel = 0;
+      h.volta = x.t + 10 * MIN;
+    }
+    m.set(x.q, h);
+  }
+  return m;
+}
+
+// Revisões vencidas ocupam até metade do passeio enquanto houver questão nova.
+export function montarPasseio(banco, respostas, n, agora) {
+  const h = historico(respostas);
+  const porVolta = (a, b) => h.get(a.id).volta - h.get(b.id).volta;
+  const novas = banco.filter(q => !h.has(q.id));
+  const vistas = banco.filter(q => h.has(q.id)).sort(porVolta);
+  const vencidas = vistas.filter(q => h.get(q.id).volta <= agora);
+  const futuras = vistas.filter(q => h.get(q.id).volta > agora);
+  const primeiras = vencidas.slice(0, Math.floor(n / 2));
+  const resto = [...novas, ...vencidas.slice(primeiras.length), ...futuras];
+  return [...primeiras, ...resto].slice(0, n).map(q => q.id);
+}
+
+export function vencidas(banco, respostas, agora) {
+  const h = historico(respostas);
+  return banco.filter(q => h.has(q.id) && h.get(q.id).volta <= agora).length;
+}
+
+export function erradas(banco, respostas) {
+  const h = historico(respostas);
+  return banco.filter(q => h.get(q.id)?.ultimo === 'e')
+    .sort((a, b) => h.get(b.id).e - h.get(a.id).e).map(q => q.id);
+}
+
+export const SITUACAO = ['Focar mais', 'Quase lá', 'Indo bem', 'Poucas respostas'];
+export function porDisciplina(banco, respostas) {
+  const h = historico(respostas), m = {};
+  for (const q of banco) {
+    const x = h.get(q.id);
+    if (!x) continue;
+    const d = m[q.disciplina] ??= { nome: q.disciplina, a: 0, e: 0, b: 0 };
+    d.a += x.a; d.e += x.e; d.b += x.b;
+  }
+  return Object.values(m).map(d => {
+    const n = d.a + d.e, p = n ? Math.round(d.a / n * 100) : 0;
+    return { ...d, n, p, s: n < 5 ? 3 : p < 60 ? 0 : p < 80 ? 1 : 2 };
+  }).sort((x, y) => x.s - y.s || x.p - y.p);
+}
+
+// Segunda a domingo, no fuso do aparelho.
+export function semana(respostas, agora) {
+  const seg = new Date(agora);
+  seg.setHours(0, 0, 0, 0);
+  seg.setDate(seg.getDate() - (seg.getDay() + 6) % 7);
+  return Array.from({ length: 7 }, (_, i) => {
+    const de = new Date(seg), ate = new Date(seg);
+    de.setDate(seg.getDate() + i);
+    ate.setDate(seg.getDate() + i + 1);
+    return respostas.some(x => x.t >= +de && x.t < +ate);
+  });
+}
+
+// Junta o que está neste aparelho com o que veio do servidor, sem perder nada.
+export function juntar(local, remoto) {
+  const r = new Map(local.respostas.map(x => [x.id, x]));
+  for (const x of remoto.respostas) r.set(x.id, { ...x, s: true });
+  const notas = new Map(local.notas.map(x => [x.id, x]));
+  for (const x of remoto.notas ?? []) if (x.fora || !notas.has(x.id)) notas.set(x.id, x);
+  return {
+    ...local,
+    respostas: [...r.values()].sort((a, b) => a.t - b.t),
+    notas: [...notas.values()].sort((a, b) => a.t - b.t),
+    comprados: [...new Set([...local.comprados, ...(remoto.comprados ?? [])])],
+    ajustes: (remoto.ajustes?.t ?? -1) > local.ajustes.t ? { ...local.ajustes, ...remoto.ajustes } : local.ajustes,
+  };
+}
