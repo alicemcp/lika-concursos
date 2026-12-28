@@ -3,6 +3,7 @@ import { ASSUNTOS, ASSUNTO, FORA, ITENS, classeDoItem, materia, valeu } from './
 
 export const INICIO = '2026-12-28', HORAS_DIA = 4;
 export const DIVISOES = {
+  igual: { nome: 'Horas iguais para cada matéria' },
   pedida: { nome: '65% comuns, 20% ATRFB, 15% ANPD', h: { comum: 0.65, receita: 0.20, anpd: 0.15 } },
   pontos: { nome: '35% comuns, 55% ATRFB, 10% ANPD', h: { comum: 0.35, receita: 0.55, anpd: 0.10 } },
 };
@@ -13,7 +14,7 @@ export const meta = s => META[s.k] * s.h;
 // Matérias com mais pontos entram antes quando o resto empata.
 const ANTES = ['Legislação Tributária', 'Legislação Aduaneira', 'Contabilidade Geral', 'Direito Tributário', 'Direito Previdenciário', 'Proteção de Dados Pessoais'];
 
-export const ajustesPadrao = () => ({ folga: 0, divisao: 'pedida', receita: '2027-03-21', anpd: '2027-04-18', fora: false, sem: ['Língua Portuguesa', 'Língua Inglesa'] });
+export const ajustesPadrao = () => ({ folga: 0, divisao: 'igual', receita: '2027-03-21', anpd: '2027-04-18', fora: false, sem: ['Língua Portuguesa', 'Língua Inglesa'] });
 export const MATERIAS = [...new Set(ASSUNTOS.map(a => a.d))];
 // Matérias que a pessoa já domina ficam fora do cronograma, das porcentagens e das questões novas do passeio.
 export const estuda = (cfg, d) => !cfg.sem.includes(d);
@@ -39,16 +40,22 @@ export function fase(d, cfg) {
   return d < '2027-01-01' ? 'dez' : d < '2027-02-01' ? 'jan' : d < '2027-03-01' ? 'fev' : 'mar';
 }
 // Depois de uma prova, as horas dela passam para a que falta.
-export function divisao(d, cfg) {
+// Depois de uma prova, um assunto que só ela cobrava sai do cronograma.
+export const serve = (a, d, cfg) => !(d > cfg.receita && a.classe === 'receita') && !(d > cfg.anpd && a.classe === 'anpd');
+export function divisao(d, cfg, us) {
+  if (cfg.divisao === 'igual') {
+    const ms = new Set(us.filter(a => serve(a, d, cfg)).map(a => a.d));
+    return Object.fromEntries([...ms].map(m => [m, 1 / ms.size]));
+  }
   if (d > cfg.receita) return { comum: 0.3, receita: 0, anpd: 0.7 };
   if (d > cfg.anpd) return { comum: 0.3, receita: 0.7, anpd: 0 };
   return DIVISOES[cfg.divisao].h;
 }
-// Parte das horas que vai para questões e revisão.
-function pratica(d, grupo, cfg) {
+// Parte das horas que vai para questões e revisão. depois: grupo que só cai na última prova.
+function pratica(d, depois, cfg) {
   const f = fase(d, cfg);
   if (f === 'so') return entre(d, fim(cfg)) <= 14 ? 1 : 0.4;
-  return f === 'mar' && cfg[grupo] > cfg[grupo === 'anpd' ? 'receita' : 'anpd'] ? 0.3 : FASES[f][1];
+  return f === 'mar' && depois ? 0.3 : FASES[f][1];
 }
 
 export const grupoDe = a => ['receita', 'anpd'].includes(a.classe) ? a.classe : 'comum';
@@ -74,7 +81,10 @@ export function gerar(cfg, desde, antes = [], reg = {}, criticas = new Set()) {
   if (!dias.length) return [];
   const est = new Map(), G = {};
   for (const a of [...ASSUNTOS.filter(a => estuda(cfg, a.d)), ...cfg.fora ? FORA : []]) est.set(a.id, { a, feita: 0, vezes: 0, ultimo: null, perdida: false, resta: 0 });
-  const total = { comum: 0, receita: 0, anpd: 0 }, etapa = fase(dias[0], cfg) === 'so';
+  const us = [...est.values()].map(e => e.a), igual = cfg.divisao === 'igual', grupo = a => igual ? a.d : grupoDe(a);
+  const primeira = cfg.receita < cfg.anpd ? cfg.receita : cfg.anpd, ultima = cfg.receita > cfg.anpd ? 'receita' : 'anpd';
+  const partes = [somar(primeira, -1), somar(primeira, 1)].map(d => divisao(d, cfg, us)), parte = (d, g) => partes[d > primeira ? 1 : 0][g] ?? 0;
+  const total = Object.fromEntries(us.map(a => [grupo(a), 0])), etapa = fase(dias[0], cfg) === 'so';
   // O que já foi feito conta; uma sessão de hoje ainda sem registro conta como se fosse acontecer.
   for (const s of [...antes].sort((x, y) => x.d < y.d ? -1 : 1)) {
     const r = reg[idDe(s)], e = est.get(s.u);
@@ -83,16 +93,18 @@ export function gerar(cfg, desde, antes = [], reg = {}, criticas = new Set()) {
     if (h) { e.ultimo = s.d; if (s.k === 't') e.feita += h; else e.vezes++; }
     if (h < s.h && s.k !== 't') e.perdida = true;
     else if (h && s.k !== 't') e.perdida = false;
-    if ((fase(s.d, cfg) === 'so') === etapa) total[grupoDe(e.a)] += h;
+    if ((fase(s.d, cfg) === 'so') === etapa) total[grupo(e.a)] += h;
   }
   for (const g of Object.keys(total)) {
-    const es = [...est.values()].filter(e => grupoDe(e.a) === g), us = es.map(e => e.a);
-    const cap = f => dias.reduce((s, d) => s + divisao(d, cfg)[g] * HORAS_DIA * f(d), 0);
-    const tudo = cap(() => 1), folgada = cap(d => 1 - pratica(d, g, cfg)), feita = es.reduce((s, e) => s + e.feita, 0);
+    const es = [...est.values()].filter(e => grupo(e.a) === g), depois = es.every(e => e.a.classe === ultima);
+    // Matéria com assunto da primeira prova fecha a teoria até ela, se ainda der tempo.
+    const prazo = igual && !depois && dias[0] < primeira ? dias.filter(d => d < primeira) : dias;
+    const cap = f => prazo.reduce((s, d) => s + parte(d, g) * HORAS_DIA * f(d), 0);
+    const tudo = cap(() => 1), folgada = cap(d => 1 - pratica(d, depois, cfg)), feita = es.reduce((s, e) => s + e.feita, 0);
     const novas = es.filter(e => !e.feita).length, aperto = folgada < novas * 1.2;
-    const alvo = repartir(us, Math.floor(feita + (aperto ? Math.min(tudo * 0.85, novas * 1.25) : folgada)));
+    const alvo = repartir(es.map(e => e.a), Math.floor(feita + (aperto ? Math.min(tudo * 0.85, novas * 1.25) : folgada)));
     for (const e of es) e.resta = tudo ? Math.max(0, Math.ceil(alvo.get(e.a.id) - e.feita)) : 0;
-    G[g] = { es, aperto, praticaAte: 0, praticada: 0, alvoMateria: {} };
+    G[g] = { es, depois, aperto, praticaAte: 0, praticada: 0, alvoMateria: {} };
     for (const e of es) G[g].alvoMateria[e.a.d] = (G[g].alvoMateria[e.a.d] ?? 0) + e.feita + e.resta;
   }
 
@@ -100,25 +112,28 @@ export function gerar(cfg, desde, antes = [], reg = {}, criticas = new Set()) {
   let virou = etapa;
   for (const d of dias) {
     if (!virou && fase(d, cfg) === 'so') { virou = true; for (const g in total) total[g] = 0; }
-    const div = divisao(d, cfg), usadas = new Set(), doDia = new Set();
+    const usadas = new Set(), doDia = new Set();
     for (const s of antes) if (s.d === d) { usadas.add(est.get(s.u)?.a.d); doDia.add(s.u); }
     let livre = HORAS_DIA - antes.filter(s => s.d === d).reduce((s, x) => s + x.h, 0);
-    for (const g in G) G[g].praticaAte += G[g].aperto ? 0 : div[g] * HORAS_DIA * pratica(d, g, cfg);
+    for (const g in G) G[g].praticaAte += G[g].aperto ? 0 : parte(d, g) * HORAS_DIA * pratica(d, G[g].depois, cfg);
     let bloco = 0;
     while (livre > 0) {
-      const soma = total.comum + total.receita + total.anpd, querer = bloco++ ? 1 : 2;
-      const ordem = Object.keys(G).filter(g => div[g] > 0).sort((x, y) => (div[y] * (soma + querer) - total[y]) - (div[x] * (soma + querer) - total[x]));
+      const soma = Object.values(total).reduce((s, x) => s + x, 0), querer = bloco++ ? 1 : 2;
+      const ordem = Object.keys(G).filter(g => parte(d, g) > 0).sort((x, y) => (parte(d, y) * (soma + querer) - total[y]) - (parte(d, x) * (soma + querer) - total[x]));
       let feito = null;
-      for (const g of ordem) if (feito = escolher(G[g], g, d, Math.min(querer, livre))) { total[g] += feito.h; break; }
+      for (const g of ordem) if (feito = escolher(G[g], d, Math.min(querer, livre))) { total[g] += feito.h; break; }
       if (!feito) break;
       saida.push(feito); livre -= feito.h;
       usadas.add(est.get(feito.u).a.d); doDia.add(feito.u);
     }
 
-    function escolher(gr, g, d, h) {
-      const teoria = gr.es.filter(e => e.resta > 0 && !doDia.has(e.a.id));
-      const vez = gr.es.filter(e => e.ultimo && e.ultimo < d && !doDia.has(e.a.id));
-      const naPratica = vez.length && gr.praticada + 1 <= gr.praticaAte && pratica(d, g, cfg) < 1;
+    function escolher(gr, d, h) {
+      const vale = gr.es.filter(e => serve(e.a, d, cfg) && !doDia.has(e.a.id));
+      let teoria = vale.filter(e => e.resta > 0);
+      const antes = teoria.filter(e => e.a.classe !== ultima);
+      if (igual && antes.length) teoria = antes;
+      const vez = vale.filter(e => e.ultimo && e.ultimo < d);
+      const naPratica = vez.length && gr.praticada + 1 <= gr.praticaAte && pratica(d, gr.depois, cfg) < 1;
       const outra = xs => { const o = xs.filter(e => !usadas.has(e.a.d)); return o.length ? o : xs; };
       if (teoria.length && !naPratica) {
         const falta = {};

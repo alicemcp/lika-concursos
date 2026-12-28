@@ -36,7 +36,10 @@ for (const divisao of Object.keys(P.DIVISOES)) test(`cronograma completo com a d
   assert.ok(ss.every(s => s.h === 1 || s.h === 2));
   assert.equal(new Set(ss.map(s => s.id)).size, ss.length);
   const antes = ss.filter(s => s.d < cfg.receita), total = horas(antes);
-  for (const [g, x] of Object.entries(P.DIVISOES[divisao].h)) assert.ok(Math.abs(horas(antes, s => P.grupoDe(s.a) === g) - x * total) <= 2, g);
+  if (divisao === 'igual') {
+    const por = f => ESTUDO.map(a => a.d).filter((d, i, v) => v.indexOf(d) === i).map(d => horas(ss, s => s.a.d === d && f(s.d))).filter(h => h);
+    for (const [f, n] of [[d => d < cfg.receita, 16], [d => d > cfg.receita, 8]]) { const h = por(f); assert.equal(h.length, n); assert.ok(Math.max(...h) - Math.min(...h) <= 2, h.join()); }
+  } else for (const [g, x] of Object.entries(P.DIVISOES[divisao].h)) assert.ok(Math.abs(horas(antes, s => P.grupoDe(s.a) === g) - x * total) <= 2, g);
   assert.equal(horas(ss, s => s.d > cfg.receita && s.a.classe === 'receita'), 0);
   for (const a of ESTUDO) assert.ok(ss.some(s => s.u === a.id && s.k === 't' && (a.classe === 'anpd' || s.d < cfg.receita)), `${a.id} sem teoria`);
 });
@@ -93,10 +96,10 @@ test('chegando perto da prova, avisa o que não coube', () => {
 
 test('parcial desconta só o que foi feito', () => {
   let p = P.novoPlano(D0);
-  const s = P.sessoes(p).find(x => x.d === D0 && x.h === 2);
-  p = P.atualizar(P.registrar(p, s, { st: 'p', min: 60 }, 5), D0, nada, 6);
+  const s = P.sessoes(p).find(x => x.d === D0 && x.h === 1);
+  p = P.atualizar(P.registrar(p, s, { st: 'p', min: 30 }, 5), D0, nada, 6);
   const d = P.painel(p, D0, null, []);
-  assert.equal(d.real, 1); assert.equal(d.pendentes.length, 1); assert.ok(d.pendentes[0].volta > D0);
+  assert.equal(d.real, 0.5); assert.equal(d.pendentes.length, 1); assert.ok(d.pendentes[0].volta > D0);
 });
 
 test('trocar a folga, as datas e as matérias extras refaz tudo', () => {
