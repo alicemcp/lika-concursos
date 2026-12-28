@@ -1158,6 +1158,441 @@ export const BANK = {
       "explicacao": "“However” equivale a “no entanto” e apresenta uma situação diferente da anterior.",
       "fonte": "Conectores em inglês"
     },
+    {
+      "id": "rf-078",
+      "disciplina": "Direito Constitucional",
+      "enunciado": "O Tribunal de Contas da União recebe o processo de uma aposentadoria para registro. Segundo o STF, ele tem quanto tempo para julgar a legalidade da concessão?",
+      "alternativas": [
+        "Dois anos, contados da publicação do ato.",
+        "Cinco anos, contados da chegada do processo ao tribunal.",
+        "Cinco anos, contados do pedido do servidor.",
+        "Dez anos, contados da chegada do processo ao tribunal.",
+        "Não há prazo."
+      ],
+      "gabarito": 1,
+      "explicacao": "O prazo atende à segurança jurídica e à confiança legítima. O detalhe que mais confunde é o início da contagem.",
+      "fonte": "STF, Tema 445"
+    },
+    {
+      "id": "rf-079",
+      "disciplina": "Direito Constitucional",
+      "enunciado": "O STF declara uma lei federal inconstitucional em ação direta. Sem modulação, a decisão tem efeitos:",
+      "alternativas": [
+        "entre as partes e dali para a frente.",
+        "entre as partes e retroativos.",
+        "para todos e dali para a frente.",
+        "para todos e retroativos.",
+        "só para os órgãos da União."
+      ],
+      "gabarito": 3,
+      "explicacao": "A regra é retroagir e valer para todos. Para limitar os efeitos no tempo, a lei exige dois terços dos ministros.",
+      "fonte": "Lei 9.868/1999, arts. 27 e 28"
+    },
+    {
+      "id": "rf-080",
+      "disciplina": "Direito Constitucional",
+      "enunciado": "Uma lei municipal contraria diretamente preceito fundamental da Constituição Federal. No controle concentrado perante o STF, a ação cabível é a:",
+      "alternativas": [
+        "ação direta de inconstitucionalidade.",
+        "ação declaratória de constitucionalidade.",
+        "arguição de descumprimento de preceito fundamental.",
+        "ação popular.",
+        "reclamação."
+      ],
+      "gabarito": 2,
+      "explicacao": "A ação direta no STF alcança lei federal ou estadual. A arguição alcança também a municipal.",
+      "fonte": "Constituição, art. 102; Lei 9.882/1999, art. 1º"
+    },
+    {
+      "id": "rf-081",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "Um servidor federal estável toma posse em outro cargo federal inacumulável e é inabilitado no estágio probatório. Ele voltará ao cargo anterior por:",
+      "alternativas": [
+        "recondução.",
+        "reintegração.",
+        "reversão.",
+        "readaptação.",
+        "promoção."
+      ],
+      "gabarito": 0,
+      "explicacao": "Recondução é a volta do estável ao cargo de origem. Reintegração anula demissão, e reversão é a volta do aposentado.",
+      "fonte": "Lei 8.112/1990, art. 29"
+    },
+    {
+      "id": "rf-082",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "Um órgão precisa alugar um imóvel cujas instalações e localização tornam necessária a sua escolha. Pela Lei 14.133, a contratação ocorre por:",
+      "alternativas": [
+        "concurso.",
+        "leilão.",
+        "dispensa em razão do valor.",
+        "diálogo competitivo.",
+        "inexigibilidade de licitação."
+      ],
+      "gabarito": 4,
+      "explicacao": "Se a escolha daquele imóvel é necessária, a competição é inviável. Na lei antiga, o caso era de dispensa.",
+      "fonte": "Lei 14.133/2021, art. 74, V"
+    },
+    {
+      "id": "rf-083",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "A ação disciplinar para punir infração de servidor federal sujeita a demissão prescreve em:",
+      "alternativas": [
+        "dois anos, contados do fato.",
+        "cinco anos, contados de quando o fato se tornou conhecido.",
+        "cinco anos, contados do fato.",
+        "180 dias, contados de quando o fato se tornou conhecido.",
+        "dez anos, contados do fato."
+      ],
+      "gabarito": 1,
+      "explicacao": "A suspensão prescreve em dois anos e a advertência em 180 dias. A contagem começa no conhecimento do fato.",
+      "fonte": "Lei 8.112/1990, art. 142"
+    },
+    {
+      "id": "rf-084",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "Descobre-se que um servidor já aposentado praticou, quando estava na ativa, falta punível com demissão. A penalidade cabível é:",
+      "alternativas": [
+        "a advertência.",
+        "a suspensão convertida em multa.",
+        "a cassação da aposentadoria.",
+        "a remoção de ofício.",
+        "nenhuma, porque ele está aposentado."
+      ],
+      "gabarito": 2,
+      "explicacao": "A aposentadoria não apaga a falta cometida na atividade.",
+      "fonte": "Lei 8.112/1990, art. 134"
+    },
+    {
+      "id": "rf-085",
+      "disciplina": "Direito Tributário",
+      "enunciado": "A União precisa criar empréstimo compulsório para despesas extraordinárias de calamidade pública. O instrumento é:",
+      "alternativas": [
+        "a medida provisória.",
+        "o decreto.",
+        "a lei ordinária.",
+        "a lei complementar.",
+        "a resolução do Senado."
+      ],
+      "gabarito": 3,
+      "explicacao": "Ele sempre depende de lei complementar. No caso de calamidade ou guerra, não espera o exercício seguinte nem os noventa dias.",
+      "fonte": "Constituição, arts. 148 e 150, § 1º"
+    },
+    {
+      "id": "rf-086",
+      "disciplina": "Direito Tributário",
+      "enunciado": "Qual destas medidas exige lei complementar?",
+      "alternativas": [
+        "Criar imposto da competência residual da União.",
+        "Criar taxa federal.",
+        "Aumentar a alíquota do imposto de renda.",
+        "Alterar a alíquota do imposto de exportação dentro dos limites da lei.",
+        "Conceder isenção de taxa federal."
+      ],
+      "gabarito": 0,
+      "explicacao": "O imposto residual também precisa ser não cumulativo e ter fato gerador e base diferentes dos impostos já previstos na Constituição.",
+      "fonte": "Constituição, art. 154, I"
+    },
+    {
+      "id": "rf-087",
+      "disciplina": "Direito Tributário",
+      "enunciado": "Uma empresa parcelou seu débito tributário e está com as parcelas em dia. Ela tem direito à certidão:",
+      "alternativas": [
+        "negativa, porque o débito foi extinto.",
+        "positiva, sem outros efeitos.",
+        "de não contribuinte.",
+        "nenhuma, até pagar tudo.",
+        "positiva com efeitos de negativa."
+      ],
+      "gabarito": 4,
+      "explicacao": "O débito existe, por isso a certidão é positiva. Como a cobrança está suspensa, ela vale como negativa.",
+      "fonte": "CTN, arts. 151, VI, e 206"
+    },
+    {
+      "id": "rf-088",
+      "disciplina": "Direito Tributário",
+      "enunciado": "O contribuinte presta à autoridade as informações sobre os fatos, e ela calcula o tributo e o notifica. Esse é o lançamento:",
+      "alternativas": [
+        "de ofício.",
+        "por declaração.",
+        "por homologação.",
+        "por arbitramento.",
+        "tácito."
+      ],
+      "gabarito": 1,
+      "explicacao": "Na homologação, é o próprio contribuinte quem calcula e paga antes. No de ofício, o Fisco faz tudo.",
+      "fonte": "CTN, art. 147"
+    },
+    {
+      "id": "rf-089",
+      "disciplina": "Direito Tributário",
+      "enunciado": "Na contribuição de melhoria do CTN, o limite individual da cobrança é:",
+      "alternativas": [
+        "o valor venal do imóvel.",
+        "a despesa total da obra.",
+        "o acréscimo de valor que a obra trouxe ao imóvel.",
+        "a renda do proprietário.",
+        "a metragem do terreno."
+      ],
+      "gabarito": 2,
+      "explicacao": "O limite total é a despesa da obra. O limite de cada um é a valorização do seu imóvel.",
+      "fonte": "CTN, art. 81"
+    },
+    {
+      "id": "rf-090",
+      "disciplina": "Direito Tributário",
+      "enunciado": "Um contribuinte pagou, por engano, um crédito tributário que já estava prescrito. O valor:",
+      "alternativas": [
+        "não pode ser devolvido, porque a dívida existia.",
+        "só pode ser devolvido se houve coação.",
+        "só pode ser compensado, nunca devolvido.",
+        "pode ser restituído, porque a prescrição já tinha extinguido o crédito.",
+        "pertence ao Fisco por renúncia do contribuinte."
+      ],
+      "gabarito": 3,
+      "explicacao": "No direito civil, a dívida prescrita paga não volta. No tributário, a prescrição extingue o próprio crédito.",
+      "fonte": "CTN, arts. 156, V, e 165"
+    },
+    {
+      "id": "rf-091",
+      "disciplina": "Direito Tributário",
+      "enunciado": "Uma empresa compra, em alienação judicial no processo de falência, uma filial da falida. O comprador não tem ligação com a falida. Pelos tributos anteriores da filial, ele:",
+      "alternativas": [
+        "em regra, não responde.",
+        "responde integralmente.",
+        "responde de forma subsidiária.",
+        "responde pela metade.",
+        "responde só pelas multas."
+      ],
+      "gabarito": 0,
+      "explicacao": "O CTN afasta a sucessão para tornar a venda viável. A regra não protege sócio, parente ou agente do falido.",
+      "fonte": "CTN, art. 133, §§ 1º e 2º"
+    },
+    {
+      "id": "rf-092",
+      "disciplina": "Direito Previdenciário",
+      "enunciado": "A criação de nova fonte de custeio da seguridade social, além das previstas na Constituição, exige:",
+      "alternativas": [
+        "decreto do Poder Executivo.",
+        "lei ordinária.",
+        "medida provisória.",
+        "emenda à Constituição.",
+        "lei complementar."
+      ],
+      "gabarito": 4,
+      "explicacao": "A nova contribuição também deve ser não cumulativa e não repetir fato gerador ou base das que já existem.",
+      "fonte": "Constituição, arts. 154, I, e 195, § 4º"
+    },
+    {
+      "id": "rf-093",
+      "disciplina": "Direito Previdenciário",
+      "enunciado": "Um ministro de confissão religiosa, sem outra atividade, é segurado do Regime Geral como:",
+      "alternativas": [
+        "empregado.",
+        "contribuinte individual.",
+        "segurado especial.",
+        "trabalhador avulso.",
+        "segurado facultativo."
+      ],
+      "gabarito": 1,
+      "explicacao": "A filiação é obrigatória, na categoria de contribuinte individual.",
+      "fonte": "Lei 8.212/1991, art. 12, V, “c”"
+    },
+    {
+      "id": "rf-094",
+      "disciplina": "Direito Previdenciário",
+      "enunciado": "A atividade preponderante de uma empresa tem risco médio de acidente do trabalho. Sem ajustes, a contribuição para financiar esses benefícios tem alíquota de:",
+      "alternativas": [
+        "0,5%.",
+        "1%.",
+        "2%.",
+        "3%.",
+        "5%."
+      ],
+      "gabarito": 2,
+      "explicacao": "Risco leve é 1%, médio é 2% e grave é 3%.",
+      "fonte": "Lei 8.212/1991, art. 22, II"
+    },
+    {
+      "id": "rf-095",
+      "disciplina": "Legislação Tributária",
+      "enunciado": "Um tabelião recebe de pessoas físicas os emolumentos do seu serviço e não é pago pelos cofres públicos. Sobre esses valores, o imposto de renda é:",
+      "alternativas": [
+        "dispensado, por ser função pública.",
+        "retido por cada cliente.",
+        "pago só na declaração anual.",
+        "recolhido mensalmente por ele, no carnê-leão.",
+        "devido pelo cartório como pessoa jurídica."
+      ],
+      "gabarito": 3,
+      "explicacao": "Quem recebe de pessoa física, sem retenção na fonte, recolhe todo mês. Isso alcança tabeliães e notários.",
+      "fonte": "Lei 7.713/1988, art. 8º"
+    },
+    {
+      "id": "rf-096",
+      "disciplina": "Legislação Tributária",
+      "enunciado": "Um decreto, dentro dos limites da lei, aumentou a alíquota do IPI. O aumento pode ser cobrado:",
+      "alternativas": [
+        "depois de noventa dias, mesmo no próprio ano.",
+        "imediatamente.",
+        "só no ano seguinte.",
+        "no ano seguinte e após noventa dias.",
+        "após trinta dias."
+      ],
+      "gabarito": 0,
+      "explicacao": "O IPI não espera o ano seguinte, mas respeita os noventa dias.",
+      "fonte": "Constituição, art. 150, § 1º"
+    },
+    {
+      "id": "rf-097",
+      "disciplina": "Legislação Tributária",
+      "enunciado": "Um município firmou convênio com a União para fiscalizar e cobrar o ITR, sem reduzir o imposto. Da arrecadação sobre os imóveis do seu território, ele fica com:",
+      "alternativas": [
+        "nada.",
+        "25%.",
+        "50%.",
+        "75%.",
+        "100%."
+      ],
+      "gabarito": 4,
+      "explicacao": "Sem o convênio, o município recebe 50%.",
+      "fonte": "Constituição, arts. 153, § 4º, III, e 158, II"
+    },
+    {
+      "id": "rf-098",
+      "disciplina": "Legislação Tributária",
+      "enunciado": "No IOF sobre operações de seguro, o contribuinte é:",
+      "alternativas": [
+        "a seguradora.",
+        "o corretor.",
+        "o segurado.",
+        "o beneficiário da indenização.",
+        "o banco que recebe o prêmio."
+      ],
+      "gabarito": 2,
+      "explicacao": "O segurado é o contribuinte. A seguradora é quem cobra e recolhe.",
+      "fonte": "Decreto 6.306/2007, arts. 19 e 20"
+    },
+    {
+      "id": "rf-099",
+      "disciplina": "Legislação Tributária",
+      "enunciado": "Na apuração anual do IRPJ pelo lucro real, a empresa:",
+      "alternativas": [
+        "paga o imposto só no ano seguinte.",
+        "faz pagamentos mensais por estimativa e um ajuste no fim do ano.",
+        "fica dispensada de escrituração.",
+        "calcula o imposto só sobre a receita bruta anual.",
+        "muda de regime a cada trimestre."
+      ],
+      "gabarito": 1,
+      "explicacao": "A regra geral é a apuração trimestral. Quem escolhe a anual antecipa o imposto mês a mês.",
+      "fonte": "Lei 9.430/1996, arts. 1º a 3º"
+    },
+    {
+      "id": "rf-100",
+      "disciplina": "Legislação Aduaneira",
+      "enunciado": "No Acordo de Valoração Aduaneira, o primeiro método para apurar o valor da mercadoria é o:",
+      "alternativas": [
+        "do valor computado.",
+        "do valor deduzido.",
+        "da mercadoria similar.",
+        "do valor de transação.",
+        "do último recurso."
+      ],
+      "gabarito": 3,
+      "explicacao": "Começa pelo preço pago ou a pagar, com os ajustes do Acordo. Os outros métodos entram, em ordem, quando ele não serve.",
+      "fonte": "Acordo de Valoração Aduaneira, art. 1"
+    },
+    {
+      "id": "rf-101",
+      "disciplina": "Legislação Aduaneira",
+      "enunciado": "Qual destas NÃO é uma penalidade aduaneira do Regulamento Aduaneiro?",
+      "alternativas": [
+        "Perdimento do veículo.",
+        "Perdimento da mercadoria.",
+        "Perdimento de moeda.",
+        "Multa.",
+        "Detenção do importador pela Receita Federal."
+      ],
+      "gabarito": 4,
+      "explicacao": "Prisão depende do processo penal. A aduana aplica perdimento, multa e sanção administrativa.",
+      "fonte": "Regulamento Aduaneiro, art. 675"
+    },
+    {
+      "id": "rf-102",
+      "disciplina": "Legislação Aduaneira",
+      "enunciado": "Uma declaração de importação foi direcionada ao canal amarelo. Em regra, haverá:",
+      "alternativas": [
+        "exame dos documentos.",
+        "desembaraço automático.",
+        "exame dos documentos e da mercadoria.",
+        "perdimento da mercadoria.",
+        "devolução da carga ao exterior."
+      ],
+      "gabarito": 0,
+      "explicacao": "Verde é automático, amarelo é documental e vermelho inclui a mercadoria. O cinza acrescenta a apuração de indícios de fraude.",
+      "fonte": "IN SRF 680/2006, art. 21"
+    },
+    {
+      "id": "rf-103",
+      "disciplina": "Contabilidade",
+      "enunciado": "Um terreno custou R$ 100.000. Uma perda por desvalorização reduziu seu valor contábil para R$ 70.000. Depois, o valor recuperável subiu para R$ 120.000. Pelo modelo de custo, a reversão máxima é de:",
+      "alternativas": [
+        "zero.",
+        "R$ 30.000.",
+        "R$ 50.000.",
+        "R$ 70.000.",
+        "R$ 20.000."
+      ],
+      "gabarito": 1,
+      "explicacao": "A reversão não pode levar o ativo acima do valor que ele teria sem a perda: R$ 100.000. Terreno, em regra, não deprecia.",
+      "fonte": "NBC TG 01"
+    },
+    {
+      "id": "rf-104",
+      "disciplina": "Contabilidade",
+      "enunciado": "Qual gasto, em regra, NÃO entra no custo do estoque de uma loja?",
+      "alternativas": [
+        "Preço de compra.",
+        "Frete para trazer a mercadoria.",
+        "Seguro do transporte de compra.",
+        "Armazenagem da mercadoria pronta para venda.",
+        "Imposto de importação não recuperável."
+      ],
+      "gabarito": 3,
+      "explicacao": "A armazenagem só entra no custo quando é necessária entre uma etapa da produção e outra.",
+      "fonte": "NBC TG 16"
+    },
+    {
+      "id": "rf-105",
+      "disciplina": "Contabilidade",
+      "enunciado": "Presume-se influência significativa sobre outra empresa, salvo prova em contrário, quando o investidor tem pelo menos:",
+      "alternativas": [
+        "5% do poder de voto.",
+        "10% do poder de voto.",
+        "20% do poder de voto.",
+        "40% do poder de voto.",
+        "50% do poder de voto."
+      ],
+      "gabarito": 2,
+      "explicacao": "Influência significativa não é controle. Ela leva à classificação como coligada.",
+      "fonte": "NBC TG 18"
+    },
+    {
+      "id": "rf-106",
+      "disciplina": "Contabilidade",
+      "enunciado": "Na demonstração dos fluxos de caixa pelo método indireto, partindo do lucro líquido, a despesa de depreciação é:",
+      "alternativas": [
+        "somada ao lucro.",
+        "subtraída do lucro.",
+        "classificada como investimento.",
+        "classificada como financiamento.",
+        "ignorada, em qualquer caso."
+      ],
+      "gabarito": 0,
+      "explicacao": "Ela reduziu o lucro, mas não tirou dinheiro do caixa. Por isso volta na conta.",
+      "fonte": "NBC TG 03"
+    },
   ],
   anpd: [
     {
@@ -1928,6 +2363,198 @@ export const BANK = {
       "explicacao": "Com o sentido de ajudar, a construção sem preposição também é aceita: “assistir o paciente”.",
       "fonte": "Regência verbal"
     },
+    {
+      "id": "an-097",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "O pedido de acesso à informação que não possa ser atendido na hora deve ser respondido em até vinte dias, prorrogáveis por mais dez, com justificativa.",
+      "gabarito": 0,
+      "explicacao": "A regra é o acesso imediato. O prazo só vale quando ele não é possível.",
+      "fonte": "Lei 12.527/2011, art. 11"
+    },
+    {
+      "id": "an-098",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "O cidadão que pede uma informação de interesse público deve explicar por que quer recebê-la.",
+      "gabarito": 1,
+      "explicacao": "A lei proíbe exigir os motivos do pedido de informação de interesse público.",
+      "fonte": "Lei 12.527/2011, art. 10, § 3º"
+    },
+    {
+      "id": "an-099",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "A responsabilidade civil do Estado pelos danos que seus agentes, nessa qualidade, causem a terceiros independe de prova de dolo ou culpa do agente.",
+      "gabarito": 0,
+      "explicacao": "A culpa ou o dolo importam depois, na ação de regresso do Estado contra o agente.",
+      "fonte": "Constituição, art. 37, § 6º"
+    },
+    {
+      "id": "an-100",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "A culpa exclusiva da vítima não interfere na responsabilidade civil do Estado, porque ela é objetiva.",
+      "gabarito": 1,
+      "explicacao": "A culpa exclusiva da vítima rompe o nexo causal e afasta a responsabilidade. Objetiva não quer dizer absoluta.",
+      "fonte": "Teoria do risco administrativo"
+    },
+    {
+      "id": "an-101",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "No processo administrativo federal, a parte precisa ser assistida por advogado.",
+      "gabarito": 1,
+      "explicacao": "A assistência é facultativa, salvo quando a lei a exigir.",
+      "fonte": "Lei 9.784/1999, art. 3º, IV; STF, Súmula Vinculante 5"
+    },
+    {
+      "id": "an-102",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "No processo administrativo federal, o recurso, em regra, não suspende os efeitos da decisão.",
+      "gabarito": 0,
+      "explicacao": "A autoridade pode suspender os efeitos se houver receio de prejuízo de difícil ou incerta reparação.",
+      "fonte": "Lei 9.784/1999, art. 61"
+    },
+    {
+      "id": "an-103",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "A decisão de recursos administrativos pode ser delegada a órgão subordinado, desde que o ato seja publicado.",
+      "gabarito": 1,
+      "explicacao": "É uma das matérias indelegáveis, junto com atos normativos e competência exclusiva.",
+      "fonte": "Lei 9.784/1999, art. 13"
+    },
+    {
+      "id": "an-104",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "A avocação de competência de órgão inferior é temporária e depende de motivos relevantes devidamente justificados.",
+      "gabarito": 0,
+      "explicacao": "Avocar é puxar para si a competência do subordinado. A lei trata isso como exceção.",
+      "fonte": "Lei 9.784/1999, art. 15"
+    },
+    {
+      "id": "an-105",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "É possível convalidar um ato administrativo mesmo quando a convalidação causa prejuízo a terceiros.",
+      "gabarito": 1,
+      "explicacao": "A convalidação exige defeito sanável, ausência de lesão ao interesse público e ausência de prejuízo a terceiros.",
+      "fonte": "Lei 9.784/1999, art. 55"
+    },
+    {
+      "id": "an-106",
+      "disciplina": "Direito Constitucional",
+      "enunciado": "A inviolabilidade do sigilo das comunicações telefônicas pode ser afastada por ordem judicial, nas hipóteses da lei, para investigação criminal ou instrução processual penal.",
+      "gabarito": 0,
+      "explicacao": "Três travas: ordem judicial, previsão em lei e finalidade penal.",
+      "fonte": "Constituição, art. 5º, XII"
+    },
+    {
+      "id": "an-107",
+      "disciplina": "Direito Constitucional",
+      "enunciado": "O poder constituinte derivado reformador é juridicamente ilimitado.",
+      "gabarito": 1,
+      "explicacao": "Ilimitado é o originário. O reformador respeita limites como as cláusulas pétreas.",
+      "fonte": "Constituição, art. 60"
+    },
+    {
+      "id": "an-108",
+      "disciplina": "Direito Constitucional",
+      "enunciado": "A Constituição pode ser emendada durante a vigência de estado de sítio.",
+      "gabarito": 1,
+      "explicacao": "Também não pode haver emenda durante intervenção federal nem estado de defesa.",
+      "fonte": "Constituição, art. 60, § 1º"
+    },
+    {
+      "id": "an-109",
+      "disciplina": "Direito Constitucional",
+      "enunciado": "Quando dois direitos fundamentais entram em choque, a ponderação busca definir, no caso concreto, a medida em que cada um prevalece.",
+      "gabarito": 0,
+      "explicacao": "Nenhum dos dois é anulado de forma geral. A solução depende das circunstâncias.",
+      "fonte": "Colisão de direitos fundamentais"
+    },
+    {
+      "id": "an-110",
+      "disciplina": "Direito Constitucional",
+      "enunciado": "O teste da proporcionalidade costuma examinar a adequação, a necessidade e a proporcionalidade em sentido estrito.",
+      "gabarito": 0,
+      "explicacao": "A medida serve para o fim? Existe outra menos gravosa? O ganho compensa a restrição?",
+      "fonte": "Princípio da proporcionalidade"
+    },
+    {
+      "id": "an-111",
+      "disciplina": "Direito Constitucional",
+      "enunciado": "Na ação direta de inconstitucionalidade por omissão, o STF edita a lei que falta quando o Congresso está em mora.",
+      "gabarito": 1,
+      "explicacao": "A regra é dar ciência da mora ao Poder competente. Para órgão administrativo, a providência deve ser tomada em trinta dias.",
+      "fonte": "Constituição, art. 103, § 2º"
+    },
+    {
+      "id": "an-112",
+      "disciplina": "Direito Digital",
+      "enunciado": "Quem compra pela internet pode desistir do contrato em sete dias, contados da assinatura ou do recebimento do produto ou serviço.",
+      "gabarito": 0,
+      "explicacao": "É o direito de arrependimento nas contratações feitas fora do estabelecimento comercial.",
+      "fonte": "Lei 8.078/1990, art. 49"
+    },
+    {
+      "id": "an-113",
+      "disciplina": "Direito Digital",
+      "enunciado": "O provedor de conexão pode guardar os registros de acesso a aplicações de internet dos seus clientes.",
+      "gabarito": 1,
+      "explicacao": "Na provisão de conexão, essa guarda é vedada. O provedor de conexão guarda os registros de conexão.",
+      "fonte": "Lei 12.965/2014, art. 14"
+    },
+    {
+      "id": "an-114",
+      "disciplina": "Direito Digital",
+      "enunciado": "A neutralidade de rede impõe tratamento isonômico aos pacotes de dados, sem distinção por conteúdo, origem, destino ou aplicação.",
+      "gabarito": 0,
+      "explicacao": "As exceções são restritas: requisitos técnicos indispensáveis e serviços de emergência.",
+      "fonte": "Lei 12.965/2014, art. 9º"
+    },
+    {
+      "id": "an-115",
+      "disciplina": "Direito Digital",
+      "enunciado": "O fornecimento dos registros de conexão guardados pelo provedor pode ser feito por simples pedido da autoridade policial.",
+      "gabarito": 1,
+      "explicacao": "A entrega depende de ordem judicial. O pedido direto da autoridade serve para preservar os registros por mais tempo.",
+      "fonte": "Lei 12.965/2014, arts. 10 e 13"
+    },
+    {
+      "id": "an-116",
+      "disciplina": "Regulação",
+      "enunciado": "A regulação econômica costuma tratar de preços, entrada e qualidade nos mercados. A social protege, por exemplo, a saúde, a segurança e o meio ambiente.",
+      "gabarito": 0,
+      "explicacao": "As duas podem aparecer juntas no mesmo setor.",
+      "fonte": "Teoria da regulação"
+    },
+    {
+      "id": "an-117",
+      "disciplina": "Regulação",
+      "enunciado": "O ambiente regulatório experimental, ou sandbox, dispensa de forma permanente a empresa participante de cumprir as normas do setor.",
+      "gabarito": 1,
+      "explicacao": "A autorização é temporária e segue limites e condições fixados pelo regulador.",
+      "fonte": "LC 182/2021, arts. 2º e 11"
+    },
+    {
+      "id": "an-118",
+      "disciplina": "Regulação",
+      "enunciado": "O controle externo das agências reguladoras é exercido pelo Congresso Nacional, com auxílio do Tribunal de Contas da União.",
+      "gabarito": 0,
+      "explicacao": "A autonomia da agência não a deixa fora do controle externo.",
+      "fonte": "Lei 13.848/2019, art. 14"
+    },
+    {
+      "id": "an-119",
+      "disciplina": "Regulação",
+      "enunciado": "O silêncio da administração nunca gera aprovação de pedido de liberação de atividade econômica.",
+      "gabarito": 1,
+      "explicacao": "Vencido o prazo fixado, a Lei da Liberdade Econômica prevê a aprovação tácita, com exceções. Desconfie do “nunca”.",
+      "fonte": "Lei 13.874/2019, art. 3º, IX"
+    },
+    {
+      "id": "an-120",
+      "disciplina": "LGPD",
+      "enunciado": "Pela LGPD, dados sensíveis só podem ser tratados com o consentimento do titular.",
+      "gabarito": 1,
+      "explicacao": "O consentimento é uma das hipóteses. A lei prevê outras, como obrigação legal e proteção da vida.",
+      "fonte": "Lei 13.709/2018, art. 11"
+    },
   ],
 };
 
@@ -1963,4 +2590,18 @@ export const PESOS = {
       18.2
     ]
   ]
+};
+
+// Provas no site das bancas. Os enunciados delas não são copiados para cá.
+export const PROVAS = {
+  receita: [
+    ['Analista 2023, manhã, tipo 1', 'https://conhecimento.fgv.br/sites/default/files/concursos/cns102-analista-tributario-da-receita-federal-do-brasil-atrfbcns102-tipo-1.pdf'],
+    ['Analista 2023, tarde, tipo 1', 'https://conhecimento.fgv.br/sites/default/files/concursos/cns202-analista-tributario-da-receita-federal-do-brasil-atrfbcns202-tipo-1.pdf'],
+    ['Gabarito definitivo de 2023', 'https://conhecimento.fgv.br/sites/default/files/concursos/gabarito-definitivo-rfb_analista-_0.pdf'],
+  ],
+  anpd: [
+    ['Anatel 2024, conhecimentos básicos', 'https://cdn.cebraspe.org.br/concursos/ANATEL_24/arquivos/961_ANATEL_CB1_01.PDF'],
+    ['Anatel 2024, específicos de Direito', 'https://cdn.cebraspe.org.br/concursos/ANATEL_24/arquivos/961_ANATEL_003_01.PDF'],
+    ['Itens anulados e gabaritos alterados', 'https://cdn.cebraspe.org.br/concursos/ANATEL_24/arquivos/ANATEL_24_JUSTIFICATIVAS_DE_ALTERAES_DE_GABARITO.PDF'],
+  ],
 };
