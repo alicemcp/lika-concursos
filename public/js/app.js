@@ -2,6 +2,9 @@ import { BANK, PESOS, PROVAS } from './questoes.js';
 import { mostrar } from './nocciola.js';
 import * as N from './nucleo.js';
 import * as nuvem from './nuvem.js';
+import * as P from './plano.js';
+import * as TP from './telas-plano.js';
+import { materia, valeu } from './matriz.js';
 
 const CHAVE = 'passeio-v1', BLOCO = 5;
 const $ = (q, e = document) => e.querySelector(q);
@@ -9,12 +12,13 @@ const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const plu = (n, a, b) => `${n} ${n === 1 ? a : b}`;
 const novoId = () => crypto.randomUUID();
 const PRIVADAS = 'passeio-privadas-v1';
-let TODAS, QUESTAO;
+let TODAS, QUESTAO, CONCURSO;
 // As questões da conta vêm primeiro. O texto delas é escapado porque não passa pelo repositório.
 function usarPrivadas(qs) {
   const limpas = qs.map(q => ({ ...q, ...Object.fromEntries(['disciplina', 'enunciado', 'explicacao', 'fonte', 'texto'].map(k => [k, esc(q[k] ?? '')])), alternativas: q.alternativas?.map(esc) }));
   TODAS = Object.fromEntries(Object.entries(BANK).map(([c, b]) => [c, [...limpas.filter(q => q.c === c), ...b]]));
   QUESTAO = new Map(Object.values(TODAS).flat().map(q => [q.id, q]));
+  CONCURSO = new Map(Object.entries(TODAS).flatMap(([c, qs]) => qs.map(q => [q.id, c])));
 }
 usarPrivadas([]);
 // Trecho entre ``` é tabela ou código e mantém o alinhamento.
@@ -23,7 +27,7 @@ const comando = q => { const { comando: c } = N.separarComando(q.enunciado); ret
 const apoio = q => q.texto ? `<details class="apoio"><summary>Ler o texto de apoio</summary><div>${q.texto}</div></details>` : '';
 
 let E = N.estadoInicial();
-const tela = { v: 'home', rascunho: '', disc: '', fim: null, conta: null, aviso: '', erro: '', carga: '' };
+const tela = { v: 'home', rascunho: '', disc: '', fim: null, conta: null, aviso: '', erro: '', carga: '', plano: TP.estadoTela() };
 
 // ---------- guardar ----------
 function carregar() {
@@ -40,6 +44,23 @@ function guardar() {
   try { localStorage.setItem(CHAVE, JSON.stringify(E)); tela.erro = ''; }
   catch { tela.erro = 'Este navegador não está guardando o progresso.'; }
 }
+// ---------- cronograma ----------
+const hoje = () => P.diaLocal(Date.now());
+const respondidas = () => E.respostas.flatMap(x => { const q = QUESTAO.get(x.q); return q ? [{ c: CONCURSO.get(x.q), d: q.disciplina, r: x.r }] : []; });
+function emDia() {
+  E.plano ??= P.novoPlano(hoje());
+  const novo = P.atualizar(E.plano, hoje(), P.criticasDe(respondidas(), E.plano), Date.now());
+  if (novo !== E.plano) { E.plano = novo; guardar(); }
+}
+// Questão nova do passeio só vem de matéria que está no estudo. O que já foi respondido continua voltando para revisão.
+function bancoDoPasseio() {
+  const cfg = { ...P.ajustesPadrao(), ...E.plano?.cfg }, h = N.historico(E.respostas);
+  const qs = banco().filter(q => h.has(q.id) || P.estuda(cfg, materia(q.disciplina)));
+  return qs.length ? qs : banco();
+}
+const doBanco = s => ['receita', 'anpd'].filter(c => valeu(s.a, c)).sort((a, b) => valeu(s.a, b) - valeu(s.a, a))
+  .map(c => [c, TODAS[c].filter(q => materia(q.disciplina) === s.a.d)]).find(x => x[1].length);
+const ctxPlano = () => ({ hoje: hoje(), estado: tela.plano, esc, respostas: respondidas(), temQuestoes: s => !!doBanco(s) });
 function ajustar(o) { E.ajustes = { ...E.ajustes, ...o, t: Date.now() }; }
 
 let rodando = false, denovo = false;
@@ -60,7 +81,7 @@ async function sincronizar() {
     ok = true;
   } catch { tela.aviso = 'Sem conexão com a conta. O progresso está salvo aqui e será enviado depois.'; }
   rodando = false;
-  if (['home', 'caderno', 'casa'].includes(tela.v) && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) desenhar();
+  if (['home', 'caderno', 'casa', 'plano'].includes(tela.v) && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) desenhar();
   if (denovo) { denovo = false; return sincronizar(); }
   return ok;
 }
@@ -152,6 +173,12 @@ ${rf ? `${PESOS.Analista.map(([n, p]) => `<div class="bar"><b><span>${n}</span><
 <h3>Provas oficiais para treinar</h3>${PROVAS[aj().c].map(([n, u]) => `<p class="item"><a href="${u}" target="_blank" rel="noopener">${n}</a></p>`).join('')}<small>${rf ? 'A prova é de 2023. Leis tributárias mudaram desde então: confira o texto atual ao corrigir.' : 'A ANPD ainda não tem prova anterior. Esta é a da Anatel de 2024, da mesma banca e com cargo de Direito.'}</small>`];
   },
 
+  plano() {
+    emDia();
+    const f = { hoje: 'Um bloco de cada vez.', agenda: 'Olha o caminho até a prova.', painel: 'Farejei seus números.', matriz: 'O que serve para os dois eu marquei.' };
+    return ['idle', f[tela.plano.aba], TP.tela(E.plano, ctxPlano())];
+  },
+
   casa() {
     const tem = N.petiscos(E);
     return ['happy', 'Fico bem de óculos?', `<h2>Casinha da Nocciola</h2><p>Troque petiscos por mimos. O que você ganha não se perde.</p>
@@ -164,7 +191,7 @@ ${rf ? `${PESOS.Analista.map(([n, p]) => `<div class="bar"><b><span>${n}</span><
 
 function desenhar(focar) {
   const [st, fala, html] = TELAS[tela.v]();
-  document.body.className = `${aj().calm ? 'calm ' : ''}${tela.v === 'questao' ? 's' : tela.v === 'caderno' ? 'c' : ''}`;
+  document.body.className = `${aj().calm ? 'calm ' : ''}${tela.v === 'questao' ? 's' : tela.v === 'caderno' ? 'c' : tela.v === 'plano' ? 'pl' : ''}`;
   const n = N.petiscos(E), on = aj().on.filter(k => E.comprados.includes(k)), d = E.passeio?.pick != null;
   $('#treats').innerHTML = `${n}<em> ${n === 1 ? 'petisco' : 'petiscos'}</em>`;
   const dica = fala || (!d ? 'Uma de cada vez. Estou aqui.' : st === 'happy' ? 'Boa! Petisco para nós duas.' : st === 'ops' ? 'Opa! Agora a gente sabe. Petisco igual.' : 'Tudo bem pular. Petisco igual.');
@@ -185,7 +212,7 @@ function abrir(qs) {
   tela.v = 'questao';
 }
 const ACOES = {
-  comecar() { abrir(N.montarPasseio(banco(), E.respostas, N.TAMANHOS[aj().en][1], Date.now())); },
+  comecar() { abrir(N.montarPasseio(bancoDoPasseio(), E.respostas, N.TAMANHOS[aj().en][1], Date.now())); },
   refazer() { abrir(N.erradas(banco(), E.respostas).slice(0, BLOCO)); },
   proxima() {
     const p = E.passeio;
@@ -222,7 +249,19 @@ document.addEventListener('click', async ev => {
   const b = ev.target.closest('button');
   if (!b || b.disabled) return;
   const d = b.dataset;
+  if (b.type === 'submit' && b.form) return;
   if (d.go) tela.v = d.go;
+  else if (d.plano) { tela.plano = { ...tela.plano, [d.plano]: d.val, ...d.plano === 'mc' ? { classe: '', mat: '' } : {} }; }
+  else if (d.semana != null) tela.plano.sem = +d.semana && tela.plano.sem + +d.semana;
+  else if (d.st) {
+    const s = P.sessoes(E.plano).find(x => x.id === d.id);
+    E.plano = P.registrar(E.plano, s, { st: s.r?.st === d.st ? null : d.st }, Date.now());
+    sincronizar();
+  } else if (d.praticar) {
+    const [c, qs] = doBanco(P.sessoes(E.plano).find(x => x.id === d.praticar));
+    ajustar({ c });
+    abrir(N.montarPasseio(qs, E.respostas, N.TAMANHOS[aj().en][1], Date.now()));
+  }
   else if (d.set) ajustar({ [d.set]: d.set === 'en' ? +d.val : d.val });
   else if (d.do) await ACOES[d.do]();
   else if (d.pick != null) {
@@ -237,8 +276,8 @@ document.addEventListener('click', async ev => {
     sincronizar();
   } else return;
   guardar();
-  desenhar(!!(d.go || d.pick || (d.do && d.do !== 'calma')));
-  const mesmo = d.set ? `[data-set="${d.set}"][data-val="${d.val}"]` : d.item ? `[data-item="${d.item}"]` : d.do === 'calma' ? '[data-do=calma]' : '';
+  desenhar(!!(d.go || d.pick || d.praticar || d.plano === 'aba' || (d.do && d.do !== 'calma')));
+  const mesmo = d.set ? `[data-set="${d.set}"][data-val="${d.val}"]` : d.item ? `[data-item="${d.item}"]` : d.do === 'calma' ? '[data-do=calma]' : d.plano ? `[data-plano="${d.plano}"][data-val="${d.val}"]` : d.semana ? `[data-semana="${d.semana}"]` : d.st ? `[data-st="${d.st}"][data-id="${CSS.escape(d.id)}"]` : '';
   if (mesmo) $(mesmo)?.focus({ preventScroll: true });
 });
 document.addEventListener('input', ev => {
@@ -264,6 +303,28 @@ document.addEventListener('change', async ev => {
   desenhar();
   await sincronizar();
 });
+document.addEventListener('submit', ev => {
+  const f = ev.target, v = new FormData(f);
+  if (f.className === 'registro') {
+    const s = P.sessoes(E.plano).find(x => x.id === f.dataset.id);
+    E.plano = P.registrar(E.plano, s, { min: +v.get('min'), q: +v.get('q'), a: +v.get('a'), obs: v.get('obs') }, Date.now());
+  } else if (f.id === 'ajustes-plano') {
+    E.plano = { ...E.plano, cfg: { folga: +v.get('folga'), divisao: v.get('divisao'), receita: v.get('receita'), anpd: v.get('anpd'), fora: v.has('fora'), sem: P.MATERIAS.filter(m => !v.getAll('materia').includes(m)) } };
+    tela.plano.sem = 0;
+  } else return;
+  ev.preventDefault();
+  guardar(); desenhar(true); sincronizar();
+});
+// As matérias da matriz são grandes: cada uma só é montada quando abre.
+document.addEventListener('toggle', ev => {
+  const m = ev.target.dataset?.mat;
+  if (!m || !ev.target.open || tela.plano.mat === m) return;
+  tela.plano.mat = m; desenhar();
+  const aberta = $(`[data-mat="${m}"]`);
+  aberta.querySelector('summary').focus({ preventScroll: true }); aberta.scrollIntoView({ block: 'nearest' });
+}, true);
+const dica = ev => { const g = ev.target.closest?.('[data-dica]'); if (g) $('.dica').textContent = g.dataset.dica; };
+for (const e of ['pointerover', 'focusin', 'click']) document.addEventListener(e, dica);
 document.addEventListener('submit', async ev => {
   if (ev.target.id !== 'login') return;
   ev.preventDefault();
