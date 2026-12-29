@@ -1,6 +1,6 @@
 // Tela de fora do celular que dobra: quando usar o modo curto e quais questões cabem nele.
-// Medido na captura do Z Flip 8 da Alice: a tela de fora tem 948 x 1048 pixels, que viram uns 599 x 662 em CSS.
-// O app ocupa 599 x 530, acima da faixa das câmeras. Aberto, o celular tem 1080 x 2520 pixels, uns 360 x 840 em CSS.
+// Medido nas capturas do Z Flip 8 da Alice: 948 x 1048 pixels, e o app usa 948 x 839, acima da faixa das câmeras.
+// Aberto, o celular tem 1080 x 2520 pixels, uns 360 x 840 em CSS.
 const MAIOR_LADO = 700, PROPORCAO = 1.6, LARGURA_FISICA = 1050, LARGURA_CERTA = 440;
 
 // Usa a tela, não a janela: o teclado aberto e a letra maior encolhem a janela e não podem ligar este modo.
@@ -11,15 +11,14 @@ export function ehTelaDeFora({ largura, altura, densidade, toque }) {
     && (largura >= LARGURA_CERTA || largura * densidade <= LARGURA_FISICA);
 }
 
-// Lá fora o Android encolhe tudo: a letra sai com pouco mais da metade do tamanho que tem no celular aberto. Isto devolve o tamanho.
-export function ampliacao({ largura, densidade }) {
-  return Math.min(1.6, Math.max(1, largura / 400, 2.4 / densidade));
-}
+// Na tela de fora do Z Flip 8 a janela não segue a tela: a página recebe 592 x 524 e a tela diz 396 x 437.
+// Por isso, a ampliação e a faixa das câmeras saem só da janela. O layout é desenhado para uns 400 de largura.
+export const ampliacao = largura => Math.min(2, Math.max(1, largura / 400));
 
-// Com a proporção "cheia", o app passa por trás das câmeras, na faixa de baixo. Nada importante pode ficar ali.
-export function faixaDasCameras({ largura, altura, janela }) {
+// Em tela cheia, o app fica mais alto que largo e chega à faixa de baixo, onde estão as câmeras, à direita.
+export function faixaDasCameras({ largura, altura }) {
   const p = altura / largura;
-  return p > 1.05 && p < 1.3 && janela > altura * .85 ? Math.ceil(altura * .2) : 0;
+  return p > 1.02 && p < 1.3 ? Math.ceil(largura * .22) : 0;
 }
 
 export function cabeNaTelaDeFora(q) {

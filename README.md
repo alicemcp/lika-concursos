@@ -32,7 +32,7 @@ As datas das provas são as prováveis e mudam em Plano, Agenda, Ajustar o crono
 
 ## Tela de fora
 
-No celular que dobra, fechado, o app troca sozinho para um modo curto: 5 questões sem texto de apoio, tabela ou enunciado longo. As regras estão em `tela-de-fora.js`. As respostas são as mesmas do app; só o passeio em andamento é separado, para não perder o que ficou aberto dentro.
+No celular que dobra, fechado, o app troca sozinho para um modo curto: 5 questões sem texto de apoio, tabela ou enunciado longo. As regras estão em `tela-de-fora.js`. A letra cresce até a questão ocupar o espaço. Ao começar, o app pede tela cheia, para usar também a faixa ao lado das câmeras. As respostas são as mesmas do app; só o passeio em andamento é separado, para não perder o que ficou aberto dentro.
 
 ## Questões
 
