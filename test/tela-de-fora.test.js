@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BANK } from '../public/js/questoes.js';
-import { ehTelaDeFora, ampliacao, faixaDasCameras, cabeNaTelaDeFora } from '../public/js/tela-de-fora.js';
+import { ehTelaDeFora, ampliacao, cabeNaTelaDeFora } from '../public/js/tela-de-fora.js';
 
 const tela = (largura, altura, densidade, toque = true) => ehTelaDeFora({ largura, altura, densidade, toque });
 
@@ -21,13 +21,6 @@ test('modo curto não liga no celular aberto nem no computador', () => {
   assert.ok(!tela(360, 420, 3), 'tela dividida entre dois apps');
   assert.ok(!tela(375, 667, 2), 'celular pequeno comum');
   assert.ok(!tela(1920, 1080, 1, false), 'computador');
-});
-
-test('faixa das câmeras só é reservada quando o app passa por trás delas', () => {
-  assert.equal(faixaDasCameras({ largura: 592, altura: 524 }), 0, 'captura do Z Flip 8');
-  assert.equal(faixaDasCameras({ largura: 592, altura: 654 }), 131, 'expandido');
-  assert.equal(faixaDasCameras({ largura: 524, altura: 524 }), 0, 'quadrado');
-  assert.equal(faixaDasCameras({ largura: 330, altura: 524 }), 0, 'vertical');
 });
 
 test('a letra volta ao tamanho de leitura na tela de fora', () => {

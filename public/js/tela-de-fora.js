@@ -11,15 +11,10 @@ export function ehTelaDeFora({ largura, altura, densidade, toque }) {
     && (largura >= LARGURA_CERTA || largura * densidade <= LARGURA_FISICA);
 }
 
+// A faixa das câmeras fica sempre fora da página, mesmo pedindo tela cheia: testado no aparelho.
 // Na tela de fora do Z Flip 8 a janela não segue a tela: a página recebe 592 x 524 e a tela diz 396 x 437.
-// Por isso, a ampliação e a faixa das câmeras saem só da janela. O layout é desenhado para uns 400 de largura.
+// Por isso, a ampliação sai só da janela. O layout é desenhado para uns 400 de largura.
 export const ampliacao = largura => Math.min(2, Math.max(1, largura / 400));
-
-// Em tela cheia, o app fica mais alto que largo e chega à faixa de baixo, onde estão as câmeras, à direita.
-export function faixaDasCameras({ largura, altura }) {
-  const p = altura / largura;
-  return p > 1.02 && p < 1.3 ? Math.ceil(largura * .22) : 0;
-}
 
 export function cabeNaTelaDeFora(q) {
   if (q.texto || q.enunciado.includes('```')) return false;

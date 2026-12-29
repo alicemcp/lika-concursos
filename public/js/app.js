@@ -257,11 +257,6 @@ function abrir(qs) {
   E.passeio = { c: aj().c, qs, i: 0, pick: null, inicio: novoId() };
   tela.v = 'questao';
 }
-// Só em tela cheia o Android deixa a página ocupar a faixa ao lado das câmeras. Se ele negar, o modo segue no espaço de antes.
-function telaCheia() {
-  if (fora() && !document.fullscreenElement) document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {});
-}
-function sairDaTelaCheia() { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
 const ACOES = {
   comecar() { abrir(N.montarPasseio(bancoDoPasseio(), E.respostas, N.TAMANHOS[aj().en][1], Date.now())); },
   refazer() { abrir(N.erradas(banco(), E.respostas).slice(0, BLOCO)); },
@@ -279,12 +274,11 @@ const ACOES = {
     sincronizar();
   },
   curto() {
-    telaCheia();
     const n = b => b.filter(F.cabeNaTelaDeFora), estudo = n(bancoDoPasseio());
     E.curto = { c: aj().c, qs: N.montarPasseio(estudo.length ? estudo : n(banco()), E.respostas, BLOCO, Date.now()), i: 0, pick: null, inicio: novoId() };
     tela.fora = 'foraQuestao';
   },
-  seguirCurto() { telaCheia(); tela.fora = 'foraQuestao'; },
+  seguirCurto() { tela.fora = 'foraQuestao'; },
   proximaCurto() {
     const p = E.curto;
     if (p.i + 1 >= p.qs.length) return ACOES.pararCurto();
@@ -296,7 +290,7 @@ const ACOES = {
     E.curto = null; tela.fora = 'foraFim';
     sincronizar();
   },
-  inteiro() { tela.inteiro = true; sairDaTelaCheia(); },
+  inteiro() { tela.inteiro = true; },
   voltar() { tela.v = 'questao'; },
   anotar() { tela.v = 'nota'; },
   pausar() { tela.v = 'pausa'; sincronizar(); },
@@ -420,15 +414,11 @@ function medir() {
   const m = { largura: screen.width, altura: screen.height, densidade: devicePixelRatio, toque: navigator.maxTouchPoints > 0 };
   const antes = tela.pequena;
   tela.pequena = F.ehTelaDeFora(m);
-  const raiz = document.documentElement, z = F.ampliacao(innerWidth), util = innerWidth / z, faixa = F.faixaDasCameras({ largura: innerWidth, altura: innerHeight });
-  raiz.style.setProperty('--cameras', `${faixa}px`);
+  const raiz = document.documentElement, z = F.ampliacao(innerWidth), util = innerWidth / z;
   raiz.style.setProperty('--z', z);
   raiz.classList.toggle('estreita', util <= 340);
-  raiz.classList.toggle('cameras', faixa > 0);
-  $('meta[name=viewport]').content = `width=device-width,initial-scale=1${tela.pequena ? ',viewport-fit=cover' : ''}`;
   if (tela.pequena === antes) return;
   tela.inteiro = false;
-  if (!tela.pequena) sairDaTelaCheia();
   return true;
 }
 addEventListener('resize', () => { if (medir()) { guardar(); desenhar(); } else encaixar(); });

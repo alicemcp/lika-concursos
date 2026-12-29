@@ -212,8 +212,8 @@ th, td { padding: 8px 0; border-top: 1px solid var(--linha); text-align: right; 
 }
 
 /* Tela de fora do celular que dobra. A classe vem de tela-de-fora.js. A Nocciola fica por trás, no canto que cada arranjo deixa livre. */
-.fora .casca { position: relative; zoom: var(--z, 1); height: calc(100dvh / var(--z, 1)); min-height: 0; padding: 0 0 calc(var(--cameras, 0px) / var(--z, 1)); display: flex; background: radial-gradient(60% 70% at 20% 85%, var(--luz), transparent), var(--palco); overflow: hidden; }
-.fora .palco { position: absolute; z-index: 0; inset: 0 0 calc(var(--cameras, 0px) / var(--z, 1)); height: auto; display: block; padding: 0; background: none; overflow: hidden; pointer-events: none; }
+.fora .casca { position: relative; zoom: var(--z, 1); height: calc(100dvh / var(--z, 1)); min-height: 0; padding: 0; display: flex; background: radial-gradient(60% 70% at 20% 85%, var(--luz), transparent), var(--palco); overflow: hidden; }
+.fora .palco { position: absolute; z-index: 0; inset: 0; height: auto; display: block; padding: 0; background: none; overflow: hidden; pointer-events: none; }
 .fora .say { position: absolute; top: 0; left: 14px; right: 80px; height: 38px; max-width: none; min-height: 0; padding: 0; font-size: 15px; line-height: 38px; text-align: start; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .fora header { position: absolute; z-index: 2; top: 0; right: 0; height: 38px; padding: 0 10px; }
 .fora nav { display: none; }
@@ -269,11 +269,3 @@ th, td { padding: 8px 0; border-top: 1px solid var(--linha); text-align: right; 
 .fora .opt button:hover:not(:disabled) { border-color: var(--linha); }
 .fora .pe.ce button:hover:not(:disabled) { border-color: var(--suave); }
 .fora .pe .link:hover:not(:disabled) { border-color: transparent; }
-/* Tela cheia: a Nocciola desce para a faixa ao lado das câmeras, à esquerda, e o texto e os botões ficam com a largura toda. */
-.fora.cameras .palco { bottom: 0; }
-.fora.cameras :is(.f-pe, .f-opcoes) .palco { z-index: 0; }
-.fora.cameras :is(.f-pe, .f-res, .f-opcoes) .palco .noc { height: 118px; bottom: -34px; left: 14px; right: auto; }
-.fora.cameras :is(.f-pe, .f-res, .f-opcoes) .bola { transform: translate(-90px, -590px); }
-.fora.cameras .pe { height: 112px; margin-left: 0; padding: 10px 12px 6px; }
-.fora.cameras .f-res .pe { height: 78px; margin-left: 0; padding: 10px 12px; grid-template-columns: 90px 1fr; }
-.fora.cameras .opt button:last-child { grid-column: 1 / -1; }
