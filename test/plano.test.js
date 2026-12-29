@@ -31,7 +31,7 @@ test('a classe vem do conteúdo, não do nome da matéria', () => {
 });
 
 for (const divisao of Object.keys(P.DIVISOES)) test(`cronograma completo com a divisão ${divisao}`, () => {
-  const cfg = { ...P.ajustesPadrao(), divisao }, ss = P.sessoes(P.novoPlano(D0, cfg));
+  const cfg = { ...P.ajustesPadrao(), divisao, reforco: [] }, ss = P.sessoes(P.novoPlano(D0, cfg));
   const dias = new Map(); for (const s of ss) dias.set(s.d, (dias.get(s.d) ?? 0) + s.h);
   for (let d = D0; d <= P.fim(cfg); d = P.somar(d, 1)) assert.equal(dias.get(d) ?? 0, P.util(d, cfg) ? 4 : 0, d);
   assert.ok(ss.every(s => s.h === 1 || s.h === 2));
@@ -63,6 +63,32 @@ test('os pontos de cada edital se repartem inteiros, e o que mais cai pesa mais'
     assert.ok(SEM_AMOSTRA[c].every(u => !CAIU[c][u]));
   }
   assert.ok(v('x3', 'receita') > 2 * v('x1', 'receita')); assert.ok(v('a11', 'receita') > v('a2', 'receita'));
+});
+
+test('reforço dobra as horas das matérias escolhidas e tira das maiores', () => {
+  const cfg = P.ajustesPadrao(), por = c => { const m = {}; for (const s of P.sessoes(P.novoPlano(D0, c))) if (s.d < c.receita) m[s.a.d] = (m[s.a.d] ?? 0) + s.h; return m; };
+  const sem = por({ ...cfg, reforco: [] }), com = por(cfg);
+  for (const m of cfg.reforco) assert.ok(Math.abs(com[m] - 2 * sem[m]) <= 2, `${m} ${com[m]}`);
+  for (const m of Object.keys(sem)) if (!cfg.reforco.includes(m) && !/^Legislação/.test(m)) assert.ok(Math.abs(com[m] - sem[m]) <= 2, `${m} ${sem[m]} ${com[m]}`);
+  const ss = P.sessoes(P.novoPlano(D0));
+  for (const m of cfg.reforco) {
+    const ds = ss.filter(s => s.a.d === m).map(s => s.d);
+    assert.ok(ds[0] < '2027-01-08' && P.entre(ds.at(-1), cfg.receita) < 14, m);
+  }
+  assert.doesNotThrow(() => P.gerar({ ...cfg, reforco: P.MATERIAS }, D0));
+});
+
+test('plano guardado antes do reforço se refaz e mantém o que foi marcado', () => {
+  const { reforco, ...velho } = P.ajustesPadrao();
+  let p = P.novoPlano(D0, { ...velho, reforco: [] });
+  const b = JSON.parse(p.base); b.splice(6, 1);
+  p = { ...p, cfg: velho, base: JSON.stringify(b) };
+  p = marcar(p, s => s.d === D0, 'c'); p = marcar(p, s => s.d === '2026-12-29' && s.k === 't' && s.h === 1, 'p');
+  const r = structuredClone(p.r), hoje = '2026-12-29', n = P.atualizar(p, hoje, nada, 20), ss = P.sessoes(n);
+  assert.deepEqual(n.r, r); assert.deepEqual(n.cfg.reforco, reforco);
+  for (const id of Object.keys(r)) assert.equal(ss.find(s => s.id === id)?.r.st, r[id].st);
+  for (let d = hoje; d < P.fim(n.cfg); d = P.somar(d, 1)) assert.equal(horas(ss, s => s.d === d), P.util(d, n.cfg) ? 4 : 0, d);
+  assert.equal(P.atualizar(n, hoje, nada, 30), n);
 });
 
 test('a teoria de um assunto vem antes das questões dele', () => {

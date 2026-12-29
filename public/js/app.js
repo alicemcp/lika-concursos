@@ -309,7 +309,7 @@ document.addEventListener('submit', ev => {
     const s = P.sessoes(E.plano).find(x => x.id === f.dataset.id);
     E.plano = P.registrar(E.plano, s, { min: +v.get('min'), q: +v.get('q'), a: +v.get('a'), obs: v.get('obs') }, Date.now());
   } else if (f.id === 'ajustes-plano') {
-    E.plano = { ...E.plano, cfg: { folga: +v.get('folga'), divisao: v.get('divisao'), receita: v.get('receita'), anpd: v.get('anpd'), fora: v.has('fora'), sem: P.MATERIAS.filter(m => !v.getAll('materia').includes(m)) } };
+    E.plano = { ...E.plano, cfg: { folga: +v.get('folga'), divisao: v.get('divisao'), receita: v.get('receita'), anpd: v.get('anpd'), fora: v.has('fora'), sem: P.MATERIAS.filter(m => !v.getAll('materia').includes(m)), reforco: v.getAll('reforco') } };
     tela.plano.sem = 0;
   } else return;
   ev.preventDefault();
