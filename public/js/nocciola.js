@@ -18,7 +18,7 @@ const MIMOS = {
   oculos: `<g fill="#fff" fill-opacity=".1" stroke="#a62a35" stroke-width="24" stroke-linejoin="round"><path d="M548 836L612 800 688 812 724 880 716 984 664 1044 586 1034 540 960Z"/><path d="M944 834L1030 794 1146 800 1222 858 1230 966 1170 1062 1056 1086 962 1034 926 940Z"/><path d="M724 890Q826 834 928 896M1226 890L1352 872" fill="none"/></g>
 <path d="M560 842L616 812M958 842L1034 808" stroke="#e2676a" stroke-width="8" stroke-linecap="round"/>`,
   laco: `<g transform="translate(1176 636) rotate(16)"><path d="M0 0L-66 -84 -158 -78 -186 -6 -150 72 -62 66Z" fill="#c9353b"/><path d="M0 0L66 -84 158 -78 186 -6 150 72 62 66Z" fill="#b02a33"/><path d="M0 0L-150 72 -62 66ZM0 0L150 72 62 66Z" fill="#8a1d28"/><path d="M-34 -14L-128 -34M34 -14L128 -34" stroke="#e2676a" stroke-width="9" stroke-linecap="round"/><path d="M-34 -34L30 -38 40 26 -26 36Z" fill="#7a1722"/></g>`,
-  bola: `<circle cx="566" cy="1752" r="132" fill="#b9c93d"/><path d="M462 1670A132 132 0 0 1 690 1702Q640 1790 520 1784 456 1766 462 1670Z" fill="#d3df62"/><path d="M468 1664Q580 1722 546 1880M664 1664Q590 1730 640 1858" fill="none" stroke="#f6f4df" stroke-width="16" stroke-linecap="round"/>`,
+  bola: `<g class="bola"><circle cx="566" cy="1752" r="132" fill="#b9c93d"/><path d="M462 1670A132 132 0 0 1 690 1702Q640 1790 520 1784 456 1766 462 1670Z" fill="#d3df62"/><path d="M468 1664Q580 1722 546 1880M664 1664Q590 1730 640 1858" fill="none" stroke="#f6f4df" stroke-width="16" stroke-linecap="round"/></g>`,
 };
 
 function desenho(humor, on) {

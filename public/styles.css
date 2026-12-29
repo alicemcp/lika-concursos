@@ -62,6 +62,7 @@ nav button[aria-pressed=true] { color: var(--tinta); font-weight: 600; backgroun
 .noc.happy svg { animation: pulo .5s ease-out 3; }
 .noc.ops svg { animation: susto .5s ease-out; }
 .noc.think svg { animation: inclina .5s cubic-bezier(.3, 1.6, .5, 1) both; }
+.bola { transform-box: fill-box; transform-origin: center; }
 .palpebra { opacity: 0; animation: pisca 5.4s step-end infinite; }
 .zz { animation: sono 2.8s ease-in-out infinite; }
 @keyframes respira { 50% { transform: scaleY(1.012); } }
@@ -115,10 +116,13 @@ form label { display: grid; gap: 6px; font-weight: 500; }
 @media (max-width: 860px) {
   .casca { display: block; padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
   .palco { position: relative; height: 232px; grid-template: minmax(0, 1fr) / 186px minmax(0, 1fr); align-items: center; padding: 12px 16px 0; background: radial-gradient(44% 90% at 25% 60%, var(--luz), transparent), var(--palco); }
-  .noc { position: absolute; top: 8px; left: 0; height: 292px; max-width: none; }
+  .noc { position: absolute; top: 8px; left: 6px; height: 256px; max-width: none; }
+  /* O palco corta a parte de baixo dela: a bolinha sobe para ficar inteira à vista. */
+  .bola { transform: translate(-40px, -230px); }
   .say { grid-area: 1 / 2; text-align: start; font-size: 20px; min-height: 0; padding-right: 4px; }
-  .s .palco { height: 132px; }
-  .s .noc { height: 204px; top: -44px; left: 14px; }
+  .s .palco, .pl .palco { height: 148px; grid-template-columns: 146px minmax(0, 1fr); }
+  .s .noc, .pl .noc { height: 172px; top: 6px; left: 14px; }
+  .s .bola, .pl .bola { transform: translate(-60px, -320px) scale(1.2); }
   .s .say { font-size: 17px; }
   .lado { display: block; }
   header { position: absolute; z-index: 2; top: 0; right: 0; padding: 12px 16px; }
@@ -133,9 +137,9 @@ form label { display: grid; gap: 6px; font-weight: 500; }
   .en button { padding: 10px 4px; }
 }
 /* No celular, a reação dela fica à vista enquanto a pessoa lê a explicação. */
-@media (max-width: 860px) and (min-height: 700px) {
-  .s .palco { position: sticky; top: 0; z-index: 1; height: 116px; }
-  .s .fb { scroll-margin-bottom: 90px; }
+@media (max-width: 860px) and (min-height: 560px) {
+  .s .palco { position: sticky; top: 0; z-index: 1; }
+  .s .fb { scroll-margin-block: 160px 90px; }
 }
 .calm *, .calm *::before { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; } }
@@ -193,10 +197,16 @@ th, td { padding: 8px 0; border-top: 1px solid var(--linha); text-align: right; 
 .pl .panel { align-content: start; }
 .pl .bar .st { flex: none; }
 @media (max-width: 860px) {
-  .pl .palco { height: 132px; }
-  .pl .noc { height: 204px; top: -44px; left: 14px; }
   .pl .say { font-size: 17px; }
   nav button { font-size: 12px; }
   .grafico text { font-size: 20px; }
 }
 @media (min-width: 861px) and (max-width: 1240px) { nav { gap: 0; } nav button { padding: 8px 9px; font-size: 16px; } header { padding-inline: 16px; gap: 8px; } .treat em { display: none; } }
+/* Tela estreita ou zoom do celular aumentado: a fala cabe ao lado dela. */
+@media (max-width: 330px) {
+  .palco { grid-template-columns: 158px minmax(0, 1fr); padding-right: 10px; }
+  .noc { height: 226px; top: 14px; left: 2px; }
+  .say, .s .say, .pl .say { font-size: 16px; padding-top: 30px; }
+  .s .palco, .pl .palco { grid-template-columns: 128px minmax(0, 1fr); }
+  .s .noc, .pl .noc { left: 9px; }
+}

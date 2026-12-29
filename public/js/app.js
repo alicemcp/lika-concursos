@@ -95,6 +95,7 @@ const contagem = x => `${plu(x.a, 'acerto', 'acertos')}, ${plu(x.e, 'erro', 'err
 const doPasseio = () => E.respostas.filter(x => x.p === E.passeio?.inicio);
 const barra = (p, max = 100) => `<div><i style="width:${p / max * 100}%"></i></div>`;
 
+const FALA_MIMO = { bandana: 'Olha a minha bandana!', oculos: 'Agora leio até a letra miúda.', laco: 'Fiquei chique de laço?', bola: 'Minha bolinha! Joga para mim?' };
 const TELAS = {
   home() {
     const p = E.passeio, dias = N.semana(E.respostas, Date.now()), k = dias.filter(Boolean).length;
@@ -181,7 +182,7 @@ ${rf ? `${PESOS.Analista.map(([n, p]) => `<div class="bar"><b><span>${n}</span><
 
   casa() {
     const tem = N.petiscos(E);
-    return ['happy', 'Fico bem de óculos?', `<h2>Casinha da Nocciola</h2><p>Troque petiscos por mimos. O que você ganha não se perde.</p>
+    return ['happy', FALA_MIMO[tela.mimo] ?? 'Fico bem de óculos?', `<h2>Casinha da Nocciola</h2><p>Troque petiscos por mimos. O que você ganha não se perde.</p>
 <div class="shop">${N.LOJA.map(([k, n, p]) => { const meu = E.comprados.includes(k), usa = aj().on.includes(k); return `<button data-item="${k}" aria-pressed="${meu && usa}" ${!meu && tem < p ? 'disabled' : ''}>${n}<small style="color:inherit">${meu ? (usa ? 'Usando' : 'Guardado') : `${p} petiscos`}</small></button>`; }).join('')}</div>
 <button data-do="calma" aria-pressed="${aj().calm}">Menos movimento na tela</button>
 <h2>Conta</h2>${!nuvem.ligada ? '<p>O progresso fica salvo só neste navegador.</p>' : tela.conta ? `<p>${esc(tela.aviso || 'Conectando…')}</p><label class="arquivo">Carregar questões de um arquivo<input id="arquivo" type="file"></label>${tela.carga ? `<p role="status">${esc(tela.carga)}</p>` : ''}<button data-do="sair">Sair da conta</button>`
@@ -250,7 +251,7 @@ document.addEventListener('click', async ev => {
   if (!b || b.disabled) return;
   const d = b.dataset;
   if (b.type === 'submit' && b.form) return;
-  if (d.go) tela.v = d.go;
+  if (d.go) { tela.v = d.go; tela.mimo = ''; }
   else if (d.plano) { tela.plano = { ...tela.plano, [d.plano]: d.val, ...d.plano === 'mc' ? { classe: '', mat: '' } : {} }; }
   else if (d.semana != null) tela.plano.sem = +d.semana && tela.plano.sem + +d.semana;
   else if (d.st) {
@@ -273,6 +274,9 @@ document.addEventListener('click', async ev => {
     const k = d.item, on = aj().on;
     if (!E.comprados.includes(k)) { E.comprados.push(k); ajustar({ on: [...on, k] }); }
     else ajustar({ on: on.includes(k) ? on.filter(x => x !== k) : [...on, k] });
+    tela.mimo = aj().on.includes(k) ? k : '';
+    // No celular ela fica no topo da tela: sobe para mostrar o mimo novo.
+    if (tela.mimo) scrollTo({ top: 0, behavior: aj().calm || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     sincronizar();
   } else return;
   guardar();
