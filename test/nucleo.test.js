@@ -17,6 +17,9 @@ test('banco de questões é válido', () => {
       assert.equal(q.alternativas?.length, c === 'anpd' ? undefined : 5, q.id);
       assert.ok(q.gabarito >= 0 && q.gabarito < n, q.id);
       for (const k of ['disciplina', 'enunciado', 'explicacao', 'fonte']) assert.ok(q[k]?.trim(), `${q.id} ${k}`);
+      if (q.alternativas) assert.equal(new Set(q.alternativas).size, 5, `${q.id} alternativa repetida`);
+      // Este texto vai direto para a página: o sinal de menor precisa estar escapado.
+      for (const x of [q.enunciado, q.explicacao, ...(q.alternativas ?? [])]) assert.ok(!x.includes('<'), `${q.id} <`);
     }
   }
   for (const p of Object.values(PESOS)) assert.ok(Math.abs(p.reduce((s, x) => s + x[1], 0) - 100) < 0.5);

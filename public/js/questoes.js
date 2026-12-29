@@ -2050,6 +2050,1206 @@ export const BANK = {
       "explicacao": "É a primeira classe. Pais e irmãos precisam comprovar a dependência.",
       "fonte": "Lei 8.213/1991, art. 16"
     },
+    {
+      "id": "rf-137",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "Considere a afirmação: “Se o contribuinte retificou a declaração, então a multa foi reduzida.”\nA negação lógica dessa afirmação é:",
+      "alternativas": [
+        "O contribuinte não retificou a declaração e a multa foi reduzida.",
+        "Se o contribuinte não retificou a declaração, então a multa não foi reduzida.",
+        "O contribuinte não retificou a declaração ou a multa foi reduzida.",
+        "Se a multa não foi reduzida, então o contribuinte não retificou a declaração.",
+        "O contribuinte retificou a declaração e a multa não foi reduzida."
+      ],
+      "gabarito": 4,
+      "explicacao": "Para negar “se P, então Q”, mantenha P e negue Q, ligados por “e”. A negação de uma condicional não é outra condicional.",
+      "fonte": "Negação da condicional"
+    },
+    {
+      "id": "rf-138",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "Um fiscal sai de um ponto, caminha 300 m para o norte, 400 m para o leste e, depois, 600 m para o sul. A distância em linha reta entre o ponto de partida e o de chegada é:",
+      "alternativas": [
+        "300 m.",
+        "400 m.",
+        "500 m.",
+        "700 m.",
+        "1.300 m."
+      ],
+      "gabarito": 2,
+      "explicacao": "No eixo norte-sul, ele termina 300 m ao sul. No leste, 400 m. Por Pitágoras, a distância é a raiz de 300² + 400², ou seja, 500 m.",
+      "fonte": "Orientação espacial e Pitágoras"
+    },
+    {
+      "id": "rf-139",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "A tabela classifica 400 declarações.\n```\n                  Malha   Fora da malha\nPessoa física       30         270\nPessoa jurídica     20          80\n```\nSorteia-se uma declaração e verifica-se que ela está na malha. A probabilidade de ser de pessoa física é:",
+      "alternativas": [
+        "7,5%.",
+        "10%.",
+        "30%.",
+        "60%.",
+        "75%."
+      ],
+      "gabarito": 3,
+      "explicacao": "A condição reduz o universo às 50 declarações na malha. Dessas, 30 são de pessoa física: 30 ÷ 50 = 60%. O valor 10% responde à pergunta inversa.",
+      "fonte": "Probabilidade condicional"
+    },
+    {
+      "id": "rf-140",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "A um modelo de regressão linear múltipla, estimado por mínimos quadrados com intercepto, acrescenta-se uma nova variável explicativa, sem mudar a amostra. O coeficiente de determinação (R²):",
+      "alternativas": [
+        "não diminui, mesmo que a nova variável seja irrelevante.",
+        "permanece igual, pois depende só da variável resposta.",
+        "passa a ser igual ao R² ajustado.",
+        "aumenta apenas se a nova variável é significativa.",
+        "diminui sempre que a nova variável é irrelevante."
+      ],
+      "gabarito": 0,
+      "explicacao": "O R² nunca cai quando entra uma variável. Por isso, para comparar modelos de tamanhos diferentes, usa-se o R² ajustado, que penaliza variáveis a mais.",
+      "fonte": "Regressão linear múltipla"
+    },
+    {
+      "id": "rf-141",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "Uma norma fictícia diz: “Só há restituição se houver pagamento indevido.”\nEssa frase equivale a:",
+      "alternativas": [
+        "Há restituição se, e somente se, houve pagamento indevido.",
+        "Se não há restituição, então não houve pagamento indevido.",
+        "Houve pagamento indevido e não há restituição.",
+        "Se houve pagamento indevido, então há restituição.",
+        "Se há restituição, então houve pagamento indevido."
+      ],
+      "gabarito": 4,
+      "explicacao": "“Só há A se houver B” indica que B é condição necessária: se A, então B. O pagamento indevido, sozinho, não garante a restituição.",
+      "fonte": "Condição necessária e suficiente"
+    },
+    {
+      "id": "rf-142",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "Em um conjunto de dados, o primeiro quartil é 20 e o terceiro quartil é 36. No boxplot usual, são marcados como atípicos os valores acima de Q3 + 1,5 × IQR, em que IQR é o intervalo interquartil. O limite superior é:",
+      "alternativas": [
+        "44.",
+        "52.",
+        "60.",
+        "68.",
+        "90."
+      ],
+      "gabarito": 2,
+      "explicacao": "IQR = 36 − 20 = 16. Limite: 36 + 1,5 × 16 = 60.",
+      "fonte": "Quartis e boxplot"
+    },
+    {
+      "id": "rf-143",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "Em uma regressão logística para a chance (odds) de atraso, o coeficiente da variável x é 0,693. Considere e^0,693 = 2. Mantidas as demais variáveis, o aumento de uma unidade em x:",
+      "alternativas": [
+        "aumenta em 69,3 pontos percentuais a probabilidade de atraso.",
+        "soma 2 à chance (odds) de atraso.",
+        "multiplica por 0,693 a chance (odds) de atraso.",
+        "multiplica por 2 a chance (odds) de atraso.",
+        "multiplica por 2 a probabilidade de atraso."
+      ],
+      "gabarito": 3,
+      "explicacao": "O coeficiente age no logaritmo da chance. Exponenciado, vira a razão de chances: e^0,693 = 2. Chance é p ÷ (1 − p), diferente de probabilidade.",
+      "fonte": "Regressão logística"
+    },
+    {
+      "id": "rf-144",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "Dos 80 servidores de uma unidade, 45 fizeram o curso de SQL, 38 fizeram o de Python e 12 não fizeram nenhum dos dois. O número de servidores que fizeram apenas o curso de SQL é:",
+      "alternativas": [
+        "15.",
+        "23.",
+        "30.",
+        "33.",
+        "45."
+      ],
+      "gabarito": 2,
+      "explicacao": "Fizeram ao menos um curso 80 − 12 = 68. Os dois cursos: 45 + 38 − 68 = 15. Só SQL: 45 − 15 = 30.",
+      "fonte": "Conjuntos"
+    },
+    {
+      "id": "rf-145",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "No setor A, o tempo de análise tem média de 50 min e desvio padrão de 10 min. No setor B, a média é de 200 min e o desvio padrão, de 20 min. Comparando os coeficientes de variação, conclui-se que:",
+      "alternativas": [
+        "B tem maior dispersão relativa, com 10% contra 5% de A.",
+        "os dois setores têm a mesma dispersão relativa.",
+        "A tem maior dispersão relativa, com 5% contra 10% de B.",
+        "B tem maior dispersão relativa, com 20% contra 10% de A.",
+        "A tem maior dispersão relativa, com 20% contra 10% de B."
+      ],
+      "gabarito": 4,
+      "explicacao": "O coeficiente de variação é o desvio dividido pela média: 10 ÷ 50 = 20% em A e 20 ÷ 200 = 10% em B. O desvio absoluto maior de B engana.",
+      "fonte": "Coeficiente de variação"
+    },
+    {
+      "id": "rf-146",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "Entre duas variáveis, o coeficiente de correlação linear de Pearson é −0,9. É correto afirmar que:",
+      "alternativas": [
+        "a associação linear é forte e negativa, e isso não prova causa.",
+        "as duas variáveis tendem a crescer juntas.",
+        "o aumento de uma variável causa a queda da outra.",
+        "uma regressão linear simples entre elas explicaria 90% da variação.",
+        "a associação linear é fraca, porque o coeficiente é negativo."
+      ],
+      "gabarito": 0,
+      "explicacao": "A força vem do módulo, 0,9, e o sentido vem do sinal. O R² seria 0,81, não 0,90. Correlação não demonstra causalidade.",
+      "fonte": "Correlação"
+    },
+    {
+      "id": "rf-147",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "Hoje é quarta-feira. Um prazo vence exatamente daqui a 100 dias corridos. O vencimento cairá em:",
+      "alternativas": [
+        "uma quinta-feira.",
+        "uma sexta-feira.",
+        "um sábado.",
+        "um domingo.",
+        "uma segunda-feira."
+      ],
+      "gabarito": 1,
+      "explicacao": "A cada 7 dias o dia da semana se repete. Como 100 = 7 × 14 + 2, basta andar 2 dias a partir de quarta: sexta-feira.",
+      "fonte": "Orientação temporal"
+    },
+    {
+      "id": "rf-148",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "Todos os servidores de um setor receberam um aumento de R$ 500,00. Em relação à distribuição dos salários do setor, é correto afirmar que:",
+      "alternativas": [
+        "a média aumentou R$ 500,00 e o desvio padrão não mudou.",
+        "a média aumentou R$ 500,00 e o coeficiente de variação não mudou.",
+        "a média e a variância aumentaram R$ 500,00.",
+        "a média e o desvio padrão aumentaram R$ 500,00.",
+        "a média não mudou e o desvio padrão aumentou R$ 500,00."
+      ],
+      "gabarito": 0,
+      "explicacao": "Somar uma constante desloca todos os valores juntos: a média sobe, a dispersão fica igual. O coeficiente de variação cai, porque o desvio é o mesmo e a média é maior.",
+      "fonte": "Propriedades da média e do desvio padrão"
+    },
+    {
+      "id": "rf-149",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "Uma regressão linear simples estimou ŷ = 120 + 8x. Para x = 15, o valor observado de y foi 228. O resíduo dessa observação, definido como observado menos previsto, é:",
+      "alternativas": [
+        "−108.",
+        "−12.",
+        "0.",
+        "12.",
+        "108."
+      ],
+      "gabarito": 1,
+      "explicacao": "Previsto: 120 + 8 × 15 = 240. Resíduo: 228 − 240 = −12. O sinal negativo indica que a reta superestimou o valor.",
+      "fonte": "Regressão linear simples"
+    },
+    {
+      "id": "rf-150",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "As letras da palavra RECEITA são escritas em sequência, repetidas sem espaço: RECEITARECEITAREC...\nA letra que ocupa a posição 2.027 é:",
+      "alternativas": [
+        "R.",
+        "E.",
+        "C.",
+        "I.",
+        "T."
+      ],
+      "gabarito": 1,
+      "explicacao": "A palavra tem 7 letras. Como 2.027 = 7 × 289 + 4, a letra é a quarta de RECEITA: E.",
+      "fonte": "Raciocínio sequencial"
+    },
+    {
+      "id": "rf-151",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "A tabela mostra declarações analisadas em três portos.\n```\nPorto     Analisadas   Irregulares\nSantos       500           60\nItajaí       300           45\nSuape        200           36\n```\nConsiderados os três portos em conjunto, a porcentagem de declarações irregulares é:",
+      "alternativas": [
+        "12,0%.",
+        "14,1%.",
+        "15,0%.",
+        "16,5%.",
+        "18,0%."
+      ],
+      "gabarito": 1,
+      "explicacao": "Some antes de dividir: 141 irregulares em 1.000 analisadas, ou 14,1%. A média simples das taxas (12%, 15% e 18%) daria 15%, mas os portos têm tamanhos diferentes.",
+      "fonte": "Leitura de tabelas e média ponderada"
+    },
+    {
+      "id": "rf-152",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "Em uma amostra aleatória de 400 contribuintes, 50% usam o aplicativo. Com 1,96 como valor crítico e a aproximação normal, o intervalo de 95% de confiança para a proporção é, aproximadamente:",
+      "alternativas": [
+        "(40,2%; 59,8%).",
+        "(45,1%; 54,9%).",
+        "(47,5%; 52,5%).",
+        "(48,0%; 52,0%).",
+        "(49,8%; 50,2%)."
+      ],
+      "gabarito": 1,
+      "explicacao": "Erro padrão: √(0,5 × 0,5 ÷ 400) = 0,025. Margem: 1,96 × 0,025 = 0,049. Intervalo: 50% ± 4,9%. Quem esquece o 1,96 chega a 47,5% e 52,5%.",
+      "fonte": "Intervalo de confiança para proporção"
+    },
+    {
+      "id": "rf-153",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "Cinco processos, P, Q, R, S e T, serão analisados um por vez. Sabe-se que:\n• T é o terceiro;\n• Q é analisado imediatamente depois de P;\n• R é analisado antes de P;\n• S é o primeiro ou o último.\nO segundo processo analisado é:",
+      "alternativas": [
+        "P.",
+        "Q.",
+        "R.",
+        "S.",
+        "T."
+      ],
+      "gabarito": 2,
+      "explicacao": "P e Q precisam de duas posições seguidas: 1 e 2 ou 4 e 5. Como R vem antes de P, são 4 e 5. S não pode ser o último, então é o primeiro, e R é o segundo.",
+      "fonte": "Ordenação"
+    },
+    {
+      "id": "rf-154",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "Uma matriz A, de 3 linhas e 3 colunas, tem elementos dados por a(i, j) = 2i − j, em que i é a linha e j é a coluna. A soma de todos os elementos de A é:",
+      "alternativas": [
+        "6.",
+        "9.",
+        "12.",
+        "18.",
+        "36."
+      ],
+      "gabarito": 3,
+      "explicacao": "As linhas são (1, 0, −1), (3, 2, 1) e (5, 4, 3). As somas são 0, 6 e 12, e o total é 18. O valor 6 é a soma só da diagonal principal.",
+      "fonte": "Matrizes"
+    },
+    {
+      "id": "rf-155",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "Em um teste de hipóteses, a probabilidade do erro tipo II, para certo valor do parâmetro, é 0,20. O poder do teste para esse valor é:",
+      "alternativas": [
+        "0,20, a probabilidade de rejeitar a hipótese nula quando ela é verdadeira.",
+        "0,20, a probabilidade de não rejeitar a hipótese nula quando ela é falsa.",
+        "0,80, a probabilidade de não rejeitar a hipótese nula quando ela é verdadeira.",
+        "0,95, a probabilidade de não rejeitar a hipótese nula quando ela é verdadeira.",
+        "0,80, a probabilidade de rejeitar a hipótese nula quando ela é falsa."
+      ],
+      "gabarito": 4,
+      "explicacao": "Erro tipo II é não rejeitar uma hipótese nula falsa. O poder é o complemento: 1 − 0,20 = 0,80, a chance de detectar que ela é falsa.",
+      "fonte": "Poder do teste"
+    },
+    {
+      "id": "rf-156",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "Ana, Beto e Caio visitaram, cada um, um porto diferente (Santos, Itajaí e Suape), em dias diferentes (segunda, terça e quarta). Sabe-se que:\n• Ana não foi a Santos;\n• quem foi a Itajaí viajou na terça;\n• Beto viajou na segunda;\n• Caio não foi a Suape nem viajou na terça.\nÉ correto afirmar que:",
+      "alternativas": [
+        "Caio foi a Santos na terça.",
+        "Ana foi a Suape na terça.",
+        "Beto foi a Santos na segunda.",
+        "Beto foi a Suape na segunda.",
+        "Caio foi a Itajaí na quarta."
+      ],
+      "gabarito": 3,
+      "explicacao": "Itajaí é terça, dia que não é de Beto nem de Caio: é de Ana. Caio fica com a quarta e, como não foi a Suape, foi a Santos. Sobra Suape, na segunda, para Beto.",
+      "fonte": "Associação lógica"
+    },
+    {
+      "id": "rf-157",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "No plano cartesiano, um triângulo tem vértices A(1, 1), B(7, 1) e C(4, 5). O perímetro desse triângulo é:",
+      "alternativas": [
+        "12.",
+        "14.",
+        "16.",
+        "18.",
+        "24."
+      ],
+      "gabarito": 2,
+      "explicacao": "AB mede 6. AC e BC são hipotenusas de triângulos com catetos 3 e 4, e medem 5 cada. Perímetro: 6 + 5 + 5 = 16. O valor 12 é a área.",
+      "fonte": "Distância no plano cartesiano"
+    },
+    {
+      "id": "rf-158",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "Um teste de hipóteses resultou em valor-p igual a 0,03. É correto afirmar que a hipótese nula:",
+      "alternativas": [
+        "é rejeitada aos níveis de 5% e de 1%.",
+        "tem 3% de probabilidade de ser verdadeira.",
+        "não é rejeitada ao nível de 5% nem ao de 1%.",
+        "é rejeitada ao nível de 5%, mas não ao de 1%.",
+        "é rejeitada ao nível de 1%, mas não ao de 5%."
+      ],
+      "gabarito": 3,
+      "explicacao": "Rejeita-se quando o valor-p é menor ou igual ao nível de significância: 0,03 é menor que 0,05 e maior que 0,01. O valor-p não é a probabilidade de a hipótese nula ser verdadeira.",
+      "fonte": "Valor-p"
+    },
+    {
+      "id": "rf-159",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "Ana, Bruno e Carla fizeram uma declaração cada um:\n• Ana: “Bruno mente.”\n• Bruno: “Carla mente.”\n• Carla: “Ana e Bruno mentem.”\nSabe-se que exatamente um dos três diz a verdade. Quem diz a verdade é:",
+      "alternativas": [
+        "Ana.",
+        "Bruno.",
+        "Carla.",
+        "Ana ou Carla, sem que se possa decidir.",
+        "qualquer um dos três, sem que se possa decidir."
+      ],
+      "gabarito": 1,
+      "explicacao": "Teste cada caso. Se só Ana fosse verdadeira, Bruno mentiria e Carla diria a verdade, o que dá dois. Se só Carla fosse verdadeira, a mentira de Ana tornaria Bruno verdadeiro. Só Bruno funciona.",
+      "fonte": "Verdades e mentiras"
+    },
+    {
+      "id": "rf-160",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "Um código é formado por 2 letras distintas, escolhidas entre A, B, C, D e E, seguidas de 2 algarismos distintos, de 0 a 9. O número de códigos possíveis é:",
+      "alternativas": [
+        "900.",
+        "1.800.",
+        "2.000.",
+        "2.250.",
+        "2.500."
+      ],
+      "gabarito": 1,
+      "explicacao": "São 5 × 4 escolhas para as letras e 10 × 9 para os algarismos: 20 × 90 = 1.800. Com repetição seriam 2.500.",
+      "fonte": "Princípio multiplicativo"
+    },
+    {
+      "id": "rf-161",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "Uma pesquisa usou amostra aleatória simples de 400 pessoas. Mantidos o nível de confiança e a variabilidade, para reduzir a margem de erro à metade, o tamanho da amostra deve ser:",
+      "alternativas": [
+        "200.",
+        "566.",
+        "800.",
+        "1.200.",
+        "1.600."
+      ],
+      "gabarito": 4,
+      "explicacao": "A margem de erro depende de 1 ÷ √n. Para cair à metade, n precisa ser 4 vezes maior: 1.600. Dobrar a amostra não basta.",
+      "fonte": "Tamanho da amostra"
+    },
+    {
+      "id": "rf-162",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "São verdadeiras as afirmações:\n• Se Ana viaja, então Bruno trabalha.\n• Se Bruno trabalha, então Carla folga.\n• Carla não folgou.\nLogo:",
+      "alternativas": [
+        "Ana não viajou e Bruno não trabalhou.",
+        "Ana viajou e Bruno não trabalhou.",
+        "Ana viajou e Bruno trabalhou.",
+        "Bruno não trabalhou, mas nada se conclui sobre Ana.",
+        "Ana não viajou e Bruno trabalhou."
+      ],
+      "gabarito": 0,
+      "explicacao": "Volte pela cadeia: Carla não folgou, então Bruno não trabalhou; se Bruno não trabalhou, Ana não viajou.",
+      "fonte": "Contrapositiva em cadeia"
+    },
+    {
+      "id": "rf-163",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "De um grupo de 5 auditores e 4 analistas, será formada uma comissão de 3 pessoas com pelo menos um analista. O número de comissões possíveis é:",
+      "alternativas": [
+        "40.",
+        "60.",
+        "70.",
+        "74.",
+        "84."
+      ],
+      "gabarito": 3,
+      "explicacao": "Do total de C(9,3) = 84 comissões, tire as que só têm auditores, C(5,3) = 10. Restam 74.",
+      "fonte": "Combinação com restrição"
+    },
+    {
+      "id": "rf-164",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "O tempo de atendimento segue distribuição normal com média de 100 s e desvio padrão de 15 s. Se P(Z &lt; 2) = 0,977, em que Z é a normal padrão, a probabilidade de um atendimento passar de 130 s é:",
+      "alternativas": [
+        "0,023.",
+        "0,046.",
+        "0,159.",
+        "0,477.",
+        "0,977."
+      ],
+      "gabarito": 0,
+      "explicacao": "Padronize: (130 − 100) ÷ 15 = 2. P(Z &gt; 2) = 1 − 0,977 = 0,023. O valor 0,046 soma as duas caudas.",
+      "fonte": "Distribuição normal"
+    },
+    {
+      "id": "rf-165",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "Sobre as proposições P, Q e R, sabe-se que:\n• “Se P, então Q” é falsa;\n• “Q ou R” é verdadeira.\nÉ necessariamente verdadeira a proposição:",
+      "alternativas": [
+        "Q ou não R.",
+        "Se R, então Q.",
+        "Não P ou Q.",
+        "P se, e somente se, Q.",
+        "P e R."
+      ],
+      "gabarito": 4,
+      "explicacao": "A condicional só é falsa com P verdadeira e Q falsa. Como “Q ou R” é verdadeira e Q é falsa, R é verdadeira. Logo, “P e R” é verdadeira.",
+      "fonte": "Tabela-verdade"
+    },
+    {
+      "id": "rf-166",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "Um contêiner tem dimensões internas de 12 m, 2,5 m e 2,4 m (altura). Caixas cúbicas rígidas com 50 cm de aresta serão empilhadas nele, com as faces paralelas às paredes. O número máximo de caixas é:",
+      "alternativas": [
+        "480.",
+        "500.",
+        "576.",
+        "600.",
+        "720."
+      ],
+      "gabarito": 0,
+      "explicacao": "Cabem 24 no comprimento, 5 na largura e só 4 na altura, pois 2,4 ÷ 0,5 = 4,8. Total: 24 × 5 × 4 = 480. Dividir os volumes daria 576, mas caixa não se corta.",
+      "fonte": "Volume"
+    },
+    {
+      "id": "rf-167",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "Um canal recebe, em média, 3 denúncias por hora, segundo uma distribuição de Poisson. Use e⁻¹ = 0,37 e e⁻³ = 0,05. A probabilidade de chegar pelo menos uma denúncia em 20 minutos é:",
+      "alternativas": [
+        "0,05.",
+        "0,37.",
+        "0,63.",
+        "0,67.",
+        "0,95."
+      ],
+      "gabarito": 2,
+      "explicacao": "Ajuste a média ao intervalo: 20 min é 1/3 de hora, então a média é 1. P(nenhuma) = e⁻¹ = 0,37. P(pelo menos uma) = 1 − 0,37 = 0,63.",
+      "fonte": "Distribuição de Poisson"
+    },
+    {
+      "id": "rf-168",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "Em um órgão, são verdadeiras as afirmações:\n• Todo auditor do setor A fala inglês.\n• Algum membro da comissão não fala inglês.\nÉ correto concluir que:",
+      "alternativas": [
+        "algum auditor do setor A não é membro da comissão.",
+        "algum auditor do setor A é membro da comissão.",
+        "nenhum membro da comissão é auditor do setor A.",
+        "algum membro da comissão não é auditor do setor A.",
+        "todo membro da comissão que fala inglês é auditor do setor A."
+      ],
+      "gabarito": 3,
+      "explicacao": "Quem não fala inglês não pode ser auditor do setor A. Existe um membro da comissão assim, e só sobre ele há certeza.",
+      "fonte": "Quantificadores e diagramas"
+    },
+    {
+      "id": "rf-169",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "Uma verba de R$ 72.000,00 será dividida entre três unidades em partes diretamente proporcionais a 2, 3 e 4. A diferença entre a maior e a menor parte é:",
+      "alternativas": [
+        "R$ 8.000,00.",
+        "R$ 12.000,00.",
+        "R$ 16.000,00.",
+        "R$ 24.000,00.",
+        "R$ 32.000,00."
+      ],
+      "gabarito": 2,
+      "explicacao": "São 9 partes de R$ 8.000,00. A maior e a menor diferem em 4 − 2 = 2 partes: R$ 16.000,00. R$ 32.000,00 é o valor da maior parte.",
+      "fonte": "Divisão proporcional"
+    },
+    {
+      "id": "rf-170",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "Em uma importadora, 20% das cargas são selecionadas para conferência, de forma independente. Em 4 cargas, a probabilidade de exatamente uma ser selecionada é:",
+      "alternativas": [
+        "0,1024.",
+        "0,2000.",
+        "0,4096.",
+        "0,5904.",
+        "0,8000."
+      ],
+      "gabarito": 2,
+      "explicacao": "Binomial: 4 × 0,2 × 0,8³ = 0,4096. Sem o fator 4, que conta qual das cargas foi a escolhida, o resultado seria 0,1024.",
+      "fonte": "Distribuição binomial"
+    },
+    {
+      "id": "rf-171",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "A sentença “Se a carga é perecível, então ela tem prioridade” é logicamente equivalente a:",
+      "alternativas": [
+        "A carga não é perecível ou ela tem prioridade.",
+        "Se a carga não é perecível, então ela não tem prioridade.",
+        "A carga é perecível e ela tem prioridade.",
+        "Se a carga tem prioridade, então ela é perecível.",
+        "A carga é perecível ou ela não tem prioridade."
+      ],
+      "gabarito": 0,
+      "explicacao": "“Se P, então Q” equivale a “não P ou Q”. As opções que trocam a ordem ou só negam as duas partes são a recíproca e a inversa, que não equivalem.",
+      "fonte": "Equivalência entre condicional e disjunção"
+    },
+    {
+      "id": "rf-172",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "Seis servidores, no mesmo ritmo, analisam 240 processos em 8 dias. Mantido o ritmo, dez servidores analisarão 450 processos em:",
+      "alternativas": [
+        "6 dias.",
+        "8 dias.",
+        "9 dias.",
+        "12 dias.",
+        "15 dias."
+      ],
+      "gabarito": 2,
+      "explicacao": "Cada servidor analisa 240 ÷ (6 × 8) = 5 processos por dia. Dez analisam 50 por dia. Então, 450 ÷ 50 = 9 dias.",
+      "fonte": "Regra de três composta"
+    },
+    {
+      "id": "rf-173",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "Os eventos A e B são independentes, com P(A) = 0,5 e P(B) = 0,4. A probabilidade de ocorrer pelo menos um deles é:",
+      "alternativas": [
+        "0,20.",
+        "0,50.",
+        "0,70.",
+        "0,80.",
+        "0,90."
+      ],
+      "gabarito": 2,
+      "explicacao": "Pela independência, P(A e B) = 0,5 × 0,4 = 0,20. Então, P(A ou B) = 0,5 + 0,4 − 0,2 = 0,70. Somar direto daria 0,90, que conta a interseção duas vezes.",
+      "fonte": "Independência e união de eventos"
+    },
+    {
+      "id": "rf-174",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "A negação de “O sistema está no ar ou o prazo foi prorrogado” é:",
+      "alternativas": [
+        "O sistema não está no ar ou o prazo não foi prorrogado.",
+        "O sistema está no ar e o prazo foi prorrogado.",
+        "O sistema está no ar e o prazo não foi prorrogado.",
+        "Se o sistema não está no ar, então o prazo foi prorrogado.",
+        "O sistema não está no ar e o prazo não foi prorrogado."
+      ],
+      "gabarito": 4,
+      "explicacao": "Pela lei de De Morgan, negue as duas partes e troque “ou” por “e”. Quem só nega as partes e mantém o “ou” erra.",
+      "fonte": "Leis de De Morgan"
+    },
+    {
+      "id": "rf-175",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "Um capital de R$ 10.000,00 é aplicado a juros compostos de 2% ao mês. Após 3 meses, o montante é, aproximadamente:",
+      "alternativas": [
+        "R$ 10.600,00.",
+        "R$ 10.612,08.",
+        "R$ 10.620,00.",
+        "R$ 10.630,20.",
+        "R$ 10.824,32."
+      ],
+      "gabarito": 1,
+      "explicacao": "Montante = 10.000 × 1,02³ = 10.612,08. O valor de R$ 10.600,00 é o dos juros simples.",
+      "fonte": "Juros compostos"
+    },
+    {
+      "id": "rf-176",
+      "disciplina": "Raciocínio Lógico",
+      "enunciado": "Em certa base, 2% das operações são fraudulentas. Um sistema emite alerta em 90% das fraudulentas e em 10% das regulares. Se uma operação gerou alerta, a probabilidade de ela ser fraudulenta é, aproximadamente:",
+      "alternativas": [
+        "1,8%.",
+        "15,5%.",
+        "18,0%.",
+        "81,0%.",
+        "90,0%."
+      ],
+      "gabarito": 1,
+      "explicacao": "Em 1.000 operações, 20 são fraudes e 18 geram alerta. Das 980 regulares, 98 também geram. Logo, 18 ÷ 116 = 15,5%. Como fraude é rara, a maioria dos alertas é falsa.",
+      "fonte": "Teorema de Bayes"
+    },
+    {
+      "id": "rf-177",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Em uma base de fiscalização, cada contribuinte recebe uma faixa de risco: baixo, médio ou alto. Esse atributo é classificado como:",
+      "alternativas": [
+        "quantitativo contínuo.",
+        "qualitativo nominal.",
+        "quantitativo intervalar.",
+        "quantitativo discreto.",
+        "qualitativo ordinal."
+      ],
+      "gabarito": 4,
+      "explicacao": "As faixas são categorias, mas têm ordem: baixo, médio, alto. Se não houvesse ordem, como em cor ou UF, seria nominal.",
+      "fonte": "Tipos de atributos"
+    },
+    {
+      "id": "rf-178",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Analise o código Python a seguir.\n```\nv = [12, 7, 20, 5, 18]\nr = [x * 2 for x in v if x &gt; 10]\nprint(r[-1], len(r))\n```\nO código exibe:",
+      "alternativas": [
+        "40 3",
+        "10 5",
+        "36 5",
+        "36 3",
+        "18 3"
+      ],
+      "gabarito": 3,
+      "explicacao": "O filtro mantém 12, 20 e 18, que dobrados viram [24, 40, 36]. O índice −1 pega o último: 36. São 3 elementos.",
+      "fonte": "Python, compreensão de listas"
+    },
+    {
+      "id": "rf-179",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Um classificador de fraude foi testado em 200 operações.\n```\n                 Previu fraude   Previu regular\nEra fraude            40               40\nEra regular           10              110\n```\nA revocação (recall) para a classe fraude é:",
+      "alternativas": [
+        "50,0%.",
+        "61,5%.",
+        "75,0%.",
+        "80,0%.",
+        "91,7%."
+      ],
+      "gabarito": 0,
+      "explicacao": "Revocação: das 80 fraudes reais, 40 foram encontradas, ou 50%. Os 80% são a precisão (40 de 50 alertas), e os 75% são a acurácia, que esconde as fraudes perdidas.",
+      "fonte": "Matriz de confusão"
+    },
+    {
+      "id": "rf-180",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Um modelo foi treinado com fiscalizações passadas, concentradas em poucos municípios, e passou a apontar risco alto quase só nesses lugares. A medida mais adequada para mitigar o problema é:",
+      "alternativas": [
+        "treinar de novo com os mesmos dados, por mais tempo.",
+        "ocultar dos usuários os critérios usados pelo modelo.",
+        "retirar a supervisão humana para evitar opiniões pessoais.",
+        "aumentar o número de decisões automáticas nos mesmos municípios.",
+        "avaliar os erros por grupo e corrigir a representatividade dos dados."
+      ],
+      "gabarito": 4,
+      "explicacao": "O modelo repetiu o viés de seleção do histórico. É preciso medir o desempenho por grupo e rever os dados. Repetir o treino com a mesma base reproduz o viés.",
+      "fonte": "Mitigação de vieses"
+    },
+    {
+      "id": "rf-181",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "A coluna multa da tabela T tem cinco linhas, com os valores 10, NULL, 20, NULL e 30. A consulta a seguir é executada.\n```\nSELECT COUNT(*), COUNT(multa), AVG(multa)\nFROM T;\n```\nO resultado é, respectivamente:",
+      "alternativas": [
+        "5, 3 e 12.",
+        "3, 3 e 20.",
+        "5, 5 e 12.",
+        "5, 3 e 20.",
+        "5, 5 e 20."
+      ],
+      "gabarito": 3,
+      "explicacao": "COUNT(*) conta linhas; COUNT(coluna) e AVG ignoram NULL. A média é 60 ÷ 3 = 20, não 60 ÷ 5.",
+      "fonte": "SQL, funções de agregação e NULL"
+    },
+    {
+      "id": "rf-182",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Um modelo acerta 99% dos casos de treinamento e 71% dos casos novos, vindos da mesma população. O problema mais provável e uma medida adequada são:",
+      "alternativas": [
+        "sobreajuste (overfitting); reduzir a complexidade ou usar regularização.",
+        "sobreajuste (overfitting); treinar por mais tempo com os mesmos dados.",
+        "subajuste (underfitting); retirar variáveis relevantes.",
+        "subajuste (underfitting); aumentar a complexidade do modelo.",
+        "desempenho adequado; nenhuma medida é necessária."
+      ],
+      "gabarito": 0,
+      "explicacao": "O modelo decorou o treino e generaliza mal: é sobreajuste. No subajuste, o desempenho já seria ruim no próprio treino.",
+      "fonte": "Aprendizado de máquina"
+    },
+    {
+      "id": "rf-183",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Uma equipe avaliou um modelo com registros que também tinham sido usados no treinamento. A principal consequência é que a avaliação:",
+      "alternativas": [
+        "garante que o modelo não sofre de sobreajuste.",
+        "superestima o desempenho do modelo em dados novos.",
+        "corrige o viés existente nos dados de treinamento.",
+        "torna desnecessária a etapa de validação.",
+        "subestima o desempenho do modelo em dados novos."
+      ],
+      "gabarito": 1,
+      "explicacao": "O modelo já viu as respostas, então a nota fica otimista. Treino, validação e teste devem ser separados.",
+      "fonte": "Bases de treinamento, validação e teste"
+    },
+    {
+      "id": "rf-184",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Considere as tabelas a seguir. Nem todo importador tem declaração.\n```\nIMPORTADOR        DECLARACAO\nid  nome          id  id_importador\n1   Alfa          10       1\n2   Beta          11       1\n3   Gama          12       3\n```\nA consulta a seguir é executada.\n```\nSELECT i.nome, d.id\nFROM IMPORTADOR i\nLEFT JOIN DECLARACAO d\n  ON d.id_importador = i.id;\n```\nO número de linhas do resultado é:",
+      "alternativas": [
+        "2.",
+        "3.",
+        "4.",
+        "6.",
+        "9."
+      ],
+      "gabarito": 2,
+      "explicacao": "Alfa aparece duas vezes, Gama uma, e Beta aparece uma vez com NULL, porque o LEFT JOIN mantém quem não tem par. Total: 4. Um INNER JOIN daria 3.",
+      "fonte": "SQL, LEFT JOIN"
+    },
+    {
+      "id": "rf-185",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "No CRISP-DM, a equipe já treinou o modelo e agora verifica se ele atende aos objetivos do negócio, antes de colocá-lo em uso. A fase descrita é a de:",
+      "alternativas": [
+        "implantação.",
+        "modelagem.",
+        "avaliação.",
+        "entendimento dos dados.",
+        "preparação dos dados."
+      ],
+      "gabarito": 2,
+      "explicacao": "A avaliação confronta o resultado com o objetivo do negócio. A modelagem treina e ajusta o modelo; a implantação vem depois.",
+      "fonte": "Ciclo de vida da ciência de dados"
+    },
+    {
+      "id": "rf-186",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Com criptografia assimétrica, Ana quer enviar a Bruno um arquivo que só ele consiga ler. Ela deve cifrar o arquivo com:",
+      "alternativas": [
+        "a chave pública de Ana.",
+        "a chave privada de Ana.",
+        "a chave pública de Bruno.",
+        "a chave privada de Bruno.",
+        "as chaves públicas de Ana e de Bruno, nessa ordem."
+      ],
+      "gabarito": 2,
+      "explicacao": "O que é cifrado com a chave pública de Bruno só abre com a chave privada dele. A chave privada de Ana serviria para assinar, não para dar sigilo.",
+      "fonte": "Noções de criptografia"
+    },
+    {
+      "id": "rf-187",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Considere a tabela AUTOS.\n```\nuf   valor\nSP    100\nSP    300\nRJ    200\nRJ     50\nMG    500\nMG     80\n```\nA consulta a seguir é executada.\n```\nSELECT uf, SUM(valor)\nFROM AUTOS\nWHERE valor &gt;= 100\nGROUP BY uf\nHAVING SUM(valor) &gt; 250;\n```\nO resultado contém:",
+      "alternativas": [
+        "apenas MG, com 500.",
+        "SP, com 400, RJ, com 200, e MG, com 500.",
+        "SP, com 400, e MG, com 580.",
+        "SP, com 400, e MG, com 500.",
+        "SP, com 400, RJ, com 250, e MG, com 580."
+      ],
+      "gabarito": 3,
+      "explicacao": "O WHERE age antes: saem as linhas de 50 e 80. Os grupos ficam SP 400, RJ 200 e MG 500. Depois, o HAVING elimina RJ, que não passa de 250.",
+      "fonte": "SQL, ordem de WHERE, GROUP BY e HAVING"
+    },
+    {
+      "id": "rf-188",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Um sistema precisa receber eventos continuamente e emitir alertas segundos depois de cada operação suspeita. A solução mais adequada é:",
+      "alternativas": [
+        "carga semanal em um data warehouse, com relatórios agendados.",
+        "processamento de fluxo (streaming), com uma plataforma de eventos como o Apache Kafka.",
+        "cópia diária do banco para um data mart, com consultas OLAP.",
+        "exportação mensal para planilhas, com tabela dinâmica.",
+        "processamento em lote noturno, com MapReduce sobre o HDFS."
+      ],
+      "gabarito": 1,
+      "explicacao": "Alerta em segundos pede streaming. As outras opções processam em lote e só mostrariam a suspeita horas ou dias depois.",
+      "fonte": "Processamento em lote e em fluxo"
+    },
+    {
+      "id": "rf-189",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Uma servidora recebe um e-mail que cita seu nome, seu cargo e um processo real em que atua. A mensagem parece vir da chefia e pede a senha com urgência. O ataque descrito é:",
+      "alternativas": [
+        "spear phishing.",
+        "smishing.",
+        "negação de serviço.",
+        "força bruta.",
+        "ransomware."
+      ],
+      "gabarito": 0,
+      "explicacao": "É phishing dirigido a uma pessoa específica, com dados dela para parecer legítimo. No smishing, o meio seria mensagem de texto.",
+      "fonte": "Engenharia social"
+    },
+    {
+      "id": "rf-190",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "No Git, o comando que baixa as novidades do repositório remoto sem mesclá-las à branch atual é:",
+      "alternativas": [
+        "git pull.",
+        "git push.",
+        "git merge.",
+        "git checkout.",
+        "git fetch."
+      ],
+      "gabarito": 4,
+      "explicacao": "git fetch só atualiza as referências remotas. git pull faz o fetch e, em seguida, integra as mudanças à branch atual.",
+      "fonte": "Comandos do Git"
+    },
+    {
+      "id": "rf-191",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Uma equipe quer publicar sua aplicação de análise sem administrar servidores, sistema operacional nem ambiente de execução, cuidando apenas do código e dos dados. O modelo de serviço em nuvem adequado é:",
+      "alternativas": [
+        "SaaS.",
+        "colocation.",
+        "PaaS.",
+        "IaaS.",
+        "nuvem privada."
+      ],
+      "gabarito": 2,
+      "explicacao": "No PaaS, o provedor cuida da plataforma, e o cliente, da aplicação. No IaaS, o cliente ainda administra o sistema operacional. No SaaS, ele usa um programa pronto. Nuvem privada é modelo de implantação.",
+      "fonte": "Modelos de serviço em nuvem"
+    },
+    {
+      "id": "rf-192",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Um painel com dados de contribuintes será compartilhado com uma equipe que só precisa consultar os totais da própria região. A configuração mais adequada ao princípio do menor privilégio é:",
+      "alternativas": [
+        "acesso de leitura à base completa, com aviso de sigilo.",
+        "acesso só de leitura, individual, restrito aos totais da região.",
+        "link aberto a qualquer pessoa que tenha o endereço.",
+        "uma senha única compartilhada por toda a equipe.",
+        "acesso de edição para a equipe, com registro de alterações."
+      ],
+      "gabarito": 1,
+      "explicacao": "Menor privilégio: cada pessoa recebe só o acesso de que precisa. Senha compartilhada e link aberto impedem saber quem acessou.",
+      "fonte": "Controle de acesso e compartilhamento seguro"
+    },
+    {
+      "id": "rf-193",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Em um cadastro, o CPF de Maria está preenchido, no formato correto e com dígitos verificadores certos, sem repetição na base. Porém, o número pertence a outra pessoa. A dimensão de qualidade violada é a:",
+      "alternativas": [
+        "completude.",
+        "unicidade.",
+        "validade.",
+        "tempestividade.",
+        "acurácia."
+      ],
+      "gabarito": 4,
+      "explicacao": "O dado existe, segue a regra de formato e não se repete, mas não corresponde à realidade. Isso é falta de acurácia. Validade trata só de respeitar o formato e as regras.",
+      "fonte": "Dimensões da qualidade de dados"
+    },
+    {
+      "id": "rf-194",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Um órgão guarda dados brutos em vários formatos e só define a estrutura no momento da leitura, conforme a análise. Essa abordagem é típica de um:",
+      "alternativas": [
+        "data mart, com esquema na escrita.",
+        "data lake, com esquema na escrita.",
+        "banco relacional transacional, com esquema na leitura.",
+        "data lake, com esquema na leitura.",
+        "data warehouse, com esquema na leitura."
+      ],
+      "gabarito": 3,
+      "explicacao": "O data lake aceita dados brutos e aplica o esquema na leitura (schema-on-read). O data warehouse tradicional estrutura os dados antes de gravar.",
+      "fonte": "Arquitetura de Big Data"
+    },
+    {
+      "id": "rf-195",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Um notebook institucional desligado foi furtado. A medida que protege de forma mais direta os dados gravados no disco contra a leitura por terceiros é:",
+      "alternativas": [
+        "a criptografia do armazenamento.",
+        "a assinatura digital dos documentos.",
+        "a conexão por VPN à rede do órgão.",
+        "o uso de HTTPS nos sites acessados.",
+        "a cópia de segurança em outro local."
+      ],
+      "gabarito": 0,
+      "explicacao": "Dados gravados são dados em repouso, protegidos pela criptografia do disco. HTTPS e VPN protegem dados em trânsito. O backup recupera os dados, mas não impede a leitura.",
+      "fonte": "Criptografia em repouso e em trânsito"
+    },
+    {
+      "id": "rf-196",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Em um órgão, um comitê central define padrões e políticas comuns de dados, e cada área aplica essas regras com autonomia sobre os dados do seu domínio. O modelo de governança descrito é:",
+      "alternativas": [
+        "descentralizado, sem coordenação.",
+        "hierárquico de banco de dados.",
+        "terceirizado.",
+        "federado.",
+        "centralizado."
+      ],
+      "gabarito": 3,
+      "explicacao": "No modelo federado, há regras comuns no centro e autonomia nos domínios. No centralizado, uma única equipe decide e executa tudo.",
+      "fonte": "Tipos de governança de dados"
+    },
+    {
+      "id": "rf-197",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Um projeto de Big Data reúne postagens, sensores e notas fiscais. A equipe percebe que parte dos dados é imprecisa e de origem duvidosa. O “V” do Big Data mais afetado é:",
+      "alternativas": [
+        "volume.",
+        "velocidade.",
+        "veracidade.",
+        "visualização.",
+        "variedade."
+      ],
+      "gabarito": 2,
+      "explicacao": "Veracidade trata de confiança e precisão. Variedade seria a mistura de formatos, que existe no caso, mas não é o problema apontado.",
+      "fonte": "Características do Big Data"
+    },
+    {
+      "id": "rf-198",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Um arquivo foi enviado com o resumo criptográfico (hash) calculado na origem. No destino, o hash recalculado é diferente do informado. Isso indica que foi afetada a:",
+      "alternativas": [
+        "confidencialidade do arquivo.",
+        "disponibilidade do arquivo.",
+        "classificação do arquivo.",
+        "compressão do arquivo.",
+        "integridade do arquivo."
+      ],
+      "gabarito": 4,
+      "explicacao": "Hash diferente mostra que o conteúdo mudou, logo a integridade foi afetada. O hash não esconde o conteúdo nem revela quem o leu.",
+      "fonte": "Fundamentos de segurança da informação"
+    },
+    {
+      "id": "rf-199",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Na governança de dados de um órgão, uma pessoa da área de negócio cuida do dia a dia de um conjunto de dados: mantém definições, acompanha a qualidade e encaminha correções. Esse papel é o de:",
+      "alternativas": [
+        "curador de dados (data steward).",
+        "encarregado pela proteção de dados (DPO).",
+        "cientista de dados.",
+        "engenheiro de dados.",
+        "administrador de banco de dados (DBA)."
+      ],
+      "gabarito": 0,
+      "explicacao": "O data steward zela pela definição e pela qualidade do dado no cotidiano. O DBA cuida da operação técnica do banco, e o encarregado, da comunicação sobre dados pessoais.",
+      "fonte": "Papéis da governança de dados"
+    },
+    {
+      "id": "rf-200",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Assinale a opção que associa corretamente os SGBDs não relacionais aos seus modelos principais.",
+      "alternativas": [
+        "MongoDB: chave-valor; Redis: documentos; Neo4j: grafos.",
+        "MongoDB: documentos; Redis: chave-valor; Neo4j: grafos.",
+        "MongoDB: chave-valor; Redis: grafos; Neo4j: documentos.",
+        "MongoDB: documentos; Redis: grafos; Neo4j: chave-valor.",
+        "MongoDB: grafos; Redis: documentos; Neo4j: chave-valor."
+      ],
+      "gabarito": 1,
+      "explicacao": "MongoDB guarda documentos parecidos com JSON, Redis guarda pares de chave e valor, e Neo4j guarda nós e relações.",
+      "fonte": "SGBDs NoSQL"
+    },
+    {
+      "id": "rf-201",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Em processamento de linguagem natural, um sistema reduz “declarou”, “declarando” e “declaramos” à forma de dicionário “declarar”. Essa etapa é a:",
+      "alternativas": [
+        "tokenização.",
+        "análise de sentimentos.",
+        "remoção de stopwords.",
+        "vetorização por contagem.",
+        "lematização."
+      ],
+      "gabarito": 4,
+      "explicacao": "A lematização leva a palavra ao lema, que é a forma de dicionário. A tokenização apenas divide o texto em unidades.",
+      "fonte": "Processamento de linguagem natural"
+    },
+    {
+      "id": "rf-202",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Assinale a opção que associa corretamente a biblioteca de visualização à linguagem em que ela é usada de forma nativa.",
+      "alternativas": [
+        "ggplot2: Python; Seaborn: JavaScript; D3.js: R.",
+        "ggplot2: R; Seaborn: JavaScript; D3.js: Python.",
+        "ggplot2: R; Seaborn: Python; D3.js: JavaScript.",
+        "ggplot2: JavaScript; Seaborn: Python; D3.js: R.",
+        "ggplot2: Python; Seaborn: R; D3.js: JavaScript."
+      ],
+      "gabarito": 2,
+      "explicacao": "ggplot2 é do R. Seaborn é do Python, construída sobre a Matplotlib. D3.js é do JavaScript, como o “.js” indica.",
+      "fonte": "Bibliotecas de visualização"
+    },
+    {
+      "id": "rf-203",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Uma transação debita um valor na conta A e credita o mesmo valor na conta B. O sistema falha depois do débito e antes do crédito, e o SGBD desfaz o débito. A propriedade que exige esse “tudo ou nada” é a:",
+      "alternativas": [
+        "atomicidade.",
+        "isolamento entre transações.",
+        "disponibilidade.",
+        "durabilidade.",
+        "consistência."
+      ],
+      "gabarito": 0,
+      "explicacao": "Atomicidade: a transação ocorre inteira ou não ocorre. Durabilidade só garante o que já foi confirmado. Disponibilidade não faz parte do ACID.",
+      "fonte": "Propriedades ACID"
+    },
+    {
+      "id": "rf-204",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Um servidor quer colar dados sigilosos de um contribuinte em uma solução de IA para resumir um processo. Pela Portaria RFB nº 647/2026, a inserção desses dados em soluções de IA, no uso regular, é:",
+      "alternativas": [
+        "permitida em qualquer ferramenta, desde que gratuita.",
+        "vedada, salvo se expressamente autorizada.",
+        "permitida, desde que o contribuinte não seja identificado pelo nome.",
+        "permitida, desde que o servidor apague a conversa depois.",
+        "vedada em todos os casos, sem exceção."
+      ],
+      "gabarito": 1,
+      "explicacao": "A regra é a vedação, e a exceção é a autorização expressa. Apagar a conversa ou só retirar o nome não supre a autorização.",
+      "fonte": "Portaria RFB 647/2026, art. 16"
+    },
+    {
+      "id": "rf-205",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "No Microsoft Fabric, o repositório de dados único e unificado para toda a organização, usado em comum pelas diferentes cargas de trabalho da plataforma, é o:",
+      "alternativas": [
+        "Power Query.",
+        "Data Factory.",
+        "Power BI Desktop.",
+        "OneLake.",
+        "Data Activator."
+      ],
+      "gabarito": 3,
+      "explicacao": "O OneLake é o data lake unificado que acompanha cada locatário do Fabric. O Data Factory integra e movimenta dados; o Power BI cuida da visualização.",
+      "fonte": "Documentação do Microsoft Fabric, visão geral do OneLake"
+    },
+    {
+      "id": "rf-206",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "A tabela SERVIDOR tem chave primária matricula e as colunas nome, cod_unidade e nome_unidade. O nome da unidade depende apenas de cod_unidade. Todos os atributos são atômicos. A tabela viola:",
+      "alternativas": [
+        "a segunda forma normal, por dependência parcial da chave.",
+        "a terceira forma normal, por dependência transitiva.",
+        "a integridade de entidade, por chave primária nula.",
+        "a primeira forma normal, por atributo multivalorado.",
+        "a integridade referencial, por chave estrangeira sem par."
+      ],
+      "gabarito": 1,
+      "explicacao": "matricula determina cod_unidade, que determina nome_unidade: dependência transitiva. Dependência parcial só existe com chave composta, e aqui a chave é simples.",
+      "fonte": "Normalização"
+    },
+    {
+      "id": "rf-207",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Segundo a Política de Inteligência Artificial da Receita Federal (Portaria RFB nº 647/2026), quando uma solução de IA sugere o resultado de uma análise, a decisão final:",
+      "alternativas": [
+        "é da solução de IA, se ela tiver sido homologada pela instituição.",
+        "é do agente público, que fica vinculado ao resultado gerado pela solução.",
+        "compete exclusivamente ao agente público responsável, com juízo crítico e independente.",
+        "é do fornecedor da solução, que responde pelo ato administrativo.",
+        "é automática nos casos de baixo valor e humana nos demais."
+      ],
+      "gabarito": 2,
+      "explicacao": "As soluções de IA não substituem, não condicionam nem vinculam a competência do agente. Homologar a ferramenta não transfere a decisão para ela.",
+      "fonte": "Portaria RFB 647/2026, art. 5º"
+    },
+    {
+      "id": "rf-208",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "A série mensal de importações de um produto sobe em todos os meses de novembro e cai em todos os meses de fevereiro, há dez anos, em torno de um nível médio estável. O componente que explica esse padrão é:",
+      "alternativas": [
+        "a tendência.",
+        "o ruído aleatório.",
+        "o ciclo econômico de duração variável.",
+        "a quebra estrutural.",
+        "a sazonalidade."
+      ],
+      "gabarito": 4,
+      "explicacao": "Padrão que se repete em período fixo, como o ano, é sazonalidade. Tendência é o movimento de longo prazo, que aqui é estável.",
+      "fonte": "Séries temporais"
+    },
+    {
+      "id": "rf-209",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Em um modelo relacional, um auditor pode atuar em vários processos, e um processo pode ter vários auditores. A forma adequada de representar esse relacionamento é:",
+      "alternativas": [
+        "criar uma tabela associativa com chaves estrangeiras para as duas tabelas.",
+        "usar a mesma chave primária para AUDITOR e PROCESSO.",
+        "repetir em PROCESSO uma coluna para cada auditor possível.",
+        "colocar a chave do processo como única chave estrangeira em AUDITOR.",
+        "colocar a chave do auditor como única chave estrangeira em PROCESSO."
+      ],
+      "gabarito": 0,
+      "explicacao": "Relacionamento de muitos para muitos pede uma tabela intermediária. Uma única chave estrangeira em um dos lados só representa um para muitos.",
+      "fonte": "Modelagem de dados"
+    },
+    {
+      "id": "rf-210",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Um servidor pede a uma ferramenta de IA que classifique mensagens e inclui no prompt três mensagens já classificadas, como modelo. Essa técnica de engenharia de prompts é chamada de:",
+      "alternativas": [
+        "web scraping.",
+        "zero-shot.",
+        "tokenização.",
+        "few-shot.",
+        "fine-tuning."
+      ],
+      "gabarito": 3,
+      "explicacao": "Few-shot dá alguns exemplos no próprio prompt. Zero-shot pede sem exemplos. Fine-tuning ajusta os parâmetros do modelo com novos dados.",
+      "fonte": "Engenharia de prompts"
+    },
+    {
+      "id": "rf-211",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "A arrecadação de um tributo caiu em março. A equipe cruza dados por setor, região e tipo de contribuinte para descobrir por que a queda ocorreu. Essa etapa corresponde à análise:",
+      "alternativas": [
+        "diagnóstica.",
+        "preditiva.",
+        "descritiva.",
+        "prescritiva.",
+        "cognitiva."
+      ],
+      "gabarito": 0,
+      "explicacao": "Descritiva diz o que houve; diagnóstica, por que houve; preditiva, o que deve ocorrer; prescritiva, o que fazer.",
+      "fonte": "Tipos de analytics"
+    },
+    {
+      "id": "rf-212",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Analise o código R a seguir.\n```\nx &lt;- c(4, NA, 10)\na &lt;- mean(x)\nb &lt;- mean(x, na.rm = TRUE)\n```\nAo final, os valores de a e b são, respectivamente:",
+      "alternativas": [
+        "NA e 14.",
+        "0 e 7.",
+        "7 e 7.",
+        "NA e 7.",
+        "14 e 7."
+      ],
+      "gabarito": 3,
+      "explicacao": "Em R, NA contamina o cálculo: a média vira NA. Com na.rm = TRUE, o valor ausente é retirado, e a média de 4 e 10 é 7.",
+      "fonte": "R, tratamento de valores ausentes"
+    },
+    {
+      "id": "rf-213",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Para reduzir alucinações, um assistente passou a buscar trechos de normas em uma base oficial e a incluí-los no contexto antes de responder (RAG). Sobre essa técnica, é correto afirmar que ela:",
+      "alternativas": [
+        "elimina o risco de alucinação, o que dispensa a conferência humana.",
+        "refaz o treinamento completo do modelo a cada pergunta recebida.",
+        "reduz o risco de alucinação, mas a resposta ainda precisa ser conferida na fonte.",
+        "impede que o modelo use qualquer conhecimento do treinamento.",
+        "só funciona quando o modelo não recebe instruções no prompt."
+      ],
+      "gabarito": 2,
+      "explicacao": "A geração aumentada por recuperação apoia a resposta em documentos, sem treinar o modelo de novo. Ele ainda pode interpretar mal ou citar errado. Desconfie de “elimina” e “dispensa”.",
+      "fonte": "IA generativa, limitações e verificação"
+    },
+    {
+      "id": "rf-214",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Um atributo tem valor mínimo 20 e valor máximo 120 na base. Aplicada a normalização min-max para o intervalo de 0 a 1, o valor 70 passa a ser:",
+      "alternativas": [
+        "0,42.",
+        "0,50.",
+        "0,58.",
+        "0,70.",
+        "1,71."
+      ],
+      "gabarito": 1,
+      "explicacao": "Min-max: (70 − 20) ÷ (120 − 20) = 0,50. Dividir só pelo máximo, sem tirar o mínimo, daria 0,58.",
+      "fonte": "Transformação de dados"
+    },
+    {
+      "id": "rf-215",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Analise o código Python a seguir, que usa a biblioteca pandas.\n```\nimport pandas as pd\ndf = pd.DataFrame({\n  'uf': ['SP', 'RJ', 'SP', 'RJ'],\n  'valor': [10, 40, 30, 20]\n})\ns = df.groupby('uf')['valor'].mean()\nprint(s['SP'], s['RJ'])\n```\nO código exibe:",
+      "alternativas": [
+        "10.0 40.0",
+        "20.0 30.0",
+        "25.0 25.0",
+        "30.0 20.0",
+        "40 60"
+      ],
+      "gabarito": 1,
+      "explicacao": "O groupby separa por UF, e mean calcula a média: SP = (10 + 30) ÷ 2 = 20 e RJ = (40 + 20) ÷ 2 = 30. Os valores 40 e 60 seriam as somas.",
+      "fonte": "Python, pandas e groupby"
+    },
+    {
+      "id": "rf-216",
+      "disciplina": "Fluência em Dados",
+      "enunciado": "Um modelo de linguagem de grande escala (LLM) respondeu de duas formas diferentes à mesma pergunta, feita em conversas separadas. A explicação mais adequada é que o modelo:",
+      "alternativas": [
+        "executa regras fixas escritas por especialistas para cada assunto.",
+        "consulta a cada resposta um banco de fatos verificados e atualizados.",
+        "aprende de forma permanente com cada pergunta e altera seus parâmetros.",
+        "só varia a resposta quando a primeira continha um erro factual.",
+        "gera o texto por amostragem de probabilidades sobre os próximos tokens."
+      ],
+      "gabarito": 4,
+      "explicacao": "O LLM estima probabilidades para o próximo token e pode sortear entre elas. Por isso a saída varia, e a variação não indica qual resposta está certa.",
+      "fonte": "Modelos de linguagem"
+    },
   ],
   anpd: [
     {
