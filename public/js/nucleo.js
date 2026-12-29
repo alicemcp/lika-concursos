@@ -13,6 +13,7 @@ export function estadoInicial() {
     notas: [], // { id, texto, t, fora }
     plano: null, // cronograma, em plano.js
     passeio: null, // { c, qs, i, pick, inicio }
+    curto: null, // o mesmo, para a tela de fora: não mexe no passeio que ficou aberto dentro
   };
 }
 
