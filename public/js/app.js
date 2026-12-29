@@ -5,6 +5,7 @@ import * as nuvem from './nuvem.js';
 import * as P from './plano.js';
 import * as TP from './telas-plano.js';
 import { materia, valeu } from './matriz.js';
+import * as F from './tela-de-fora.js';
 
 const CHAVE = 'passeio-v1', BLOCO = 5;
 const $ = (q, e = document) => e.querySelector(q);
@@ -27,7 +28,11 @@ const comando = q => { const { comando: c } = N.separarComando(q.enunciado); ret
 const apoio = q => q.texto ? `<details class="apoio"><summary>Ler o texto de apoio</summary><div>${q.texto}</div></details>` : '';
 
 let E = N.estadoInicial();
-const tela = { v: 'home', rascunho: '', disc: '', fim: null, conta: null, aviso: '', erro: '', carga: '', plano: TP.estadoTela() };
+const tela = { v: 'home', rascunho: '', disc: '', fim: null, conta: null, aviso: '', erro: '', carga: '', plano: TP.estadoTela(), fora: 'foraInicio', pequena: false, inteiro: false };
+// Na tela de fora, o passeio curto tem estado próprio. As respostas, os petiscos e a revisão são os mesmos.
+const fora = () => tela.pequena && !tela.inteiro;
+const vista = () => fora() ? tela.fora : tela.v;
+const emCurso = () => fora() ? E.curto : E.passeio;
 
 // ---------- guardar ----------
 function carregar() {
@@ -37,7 +42,7 @@ function carregar() {
     if (!o) return;
     const base = N.estadoInicial();
     E = { ...base, ...o, ajustes: { ...base.ajustes, ...o.ajustes } };
-    if (E.passeio && !E.passeio.qs.every(id => QUESTAO.has(id))) E.passeio = null;
+    for (const k of ['passeio', 'curto']) if (E[k] && !E[k].qs.every(id => QUESTAO.has(id))) E[k] = null;
   } catch { /* sem armazenamento: segue só na memória */ }
 }
 function guardar() {
@@ -75,13 +80,14 @@ async function sincronizar() {
     if (qs && tela.conta) {
       usarPrivadas(qs);
       try { localStorage.setItem(PRIVADAS, JSON.stringify(qs)); } catch { /* sem espaço: ficam só na memória */ }
+      if (E.curto && !E.curto.qs.every(id => QUESTAO.has(id))) { E.curto = null; if (tela.fora === 'foraQuestao') { tela.fora = 'foraInicio'; if (fora()) desenhar(); } }
       if (E.passeio && !E.passeio.qs.every(id => QUESTAO.has(id))) { E.passeio = null; if (['questao', 'parada', 'nota', 'pausa'].includes(tela.v)) { tela.v = 'home'; desenhar(); } }
     }
     tela.aviso = 'Progresso salvo na conta.';
     ok = true;
   } catch { tela.aviso = 'Sem conexão com a conta. O progresso está salvo aqui e será enviado depois.'; }
   rodando = false;
-  if (['home', 'caderno', 'casa', 'plano'].includes(tela.v) && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) desenhar();
+  if (['home', 'caderno', 'casa', 'plano', 'foraInicio'].includes(vista()) && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) desenhar();
   if (denovo) { denovo = false; return sincronizar(); }
   return ok;
 }
@@ -165,6 +171,31 @@ ${er ? `<button class="go" data-do="refazer">${er === 1 ? 'Refazer a que errei' 
 <small>A disciplina ganha avaliação a partir de 5 respostas: abaixo de 60% pede foco, de 60% a 79% está quase lá e de 80% em diante vai bem. Em branco não conta como erro.</small>`];
   },
 
+  // ---------- tela de fora ----------
+  foraInicio() {
+    const p = E.curto;
+    return ['idle', 'Uma voltinha de 5?', `<div class="miolo">${concurso()}
+${p ? `<button data-do="curto">Começar outra</button>` : ''}
+<p class="soft">Só questões curtas. O progresso é o mesmo. <button class="link" data-do="inteiro">Abrir o app completo</button></p></div>
+<div class="pe">${p ? `<button class="go" data-do="seguirCurto">Continuar: ${p.i + 1} de ${p.qs.length}</button>` : '<button class="go" data-do="curto">Começar</button>'}</div>`];
+  },
+
+  foraQuestao() {
+    const p = E.curto, b = QUESTAO.get(p.qs[p.i]), ce = p.c === 'anpd', d = p.pick != null, r = d && N.resultado(b, p.pick);
+    const pergunta = `${comando(b)}<div class="enunciado">${enunciado(b)}</div>`, onde = `${p.i + 1} de ${p.qs.length}`;
+    if (!d) return ['think', `${onde} · ${b.disciplina}`, `<div class="miolo" tabindex="-1">${pergunta}${ce ? '' : `<div class="opt">${b.alternativas.map((x, i) => `<button data-pick="${i}"><b>${'ABCDE'[i]}</b><span>${x}</span></button>`).join('')}</div>`}</div>
+${ce ? '<div class="pe ce"><button data-pick="0">Certo</button><button data-pick="1">Errado</button><button data-pick="-1" class="link">Em branco</button></div>' : ''}`];
+    const certa = ce ? `O item está ${['certo', 'errado'][b.gabarito]}.` : `Resposta: ${'ABCDE'[b.gabarito]}, ${b.alternativas[b.gabarito]}`;
+    return [r === 'a' ? 'happy' : r === 'e' ? 'ops' : 'think', `${onde} · ${r === 'a' ? 'Boa! Mais um petisco.' : 'Petisco igual.'}`, `<div class="miolo" tabindex="-1"><div class="fb ${r === 'a' ? '' : 'n'}" role="status"><b>${r === 'a' ? 'Você acertou.' : r === 'b' ? 'Em branco, sem desconto.' : 'Ainda não.'} ${certa}</b><p>${b.explicacao}</p><small style="color:inherit">${b.fonte}</small></div><div class="soft">${pergunta}</div></div>
+<div class="pe duas"><button data-do="pararCurto">Parar</button><button class="go" data-do="proximaCurto">${p.i + 1 < p.qs.length ? 'Próxima' : 'Terminar'}</button></div>`];
+  },
+
+  foraFim() {
+    const { n, a } = tela.fimCurto;
+    return ['happy', 'Que voltinha boa.', `<div class="miolo"><h1>${plu(n, 'petisco', 'petiscos')} para nós</h1><p>${plu(a, 'acerto', 'acertos')} em ${n}. Já está tudo no caderno.</p></div>
+<div class="pe"><button class="go" data-do="curto">Mais 5</button></div>`];
+  },
+
   mapa() {
     const rf = aj().c === 'receita';
     return ['idle', rf ? 'Farejei onde estão os pontos.' : 'Aqui o edital não conta quantos itens.', `<h2>O que vale mais pontos</h2>${concurso()}
@@ -191,9 +222,10 @@ ${rf ? `${PESOS.Analista.map(([n, p]) => `<div class="bar"><b><span>${n}</span><
 };
 
 function desenhar(focar) {
-  const [st, fala, html] = TELAS[tela.v]();
-  document.body.className = `${aj().calm ? 'calm ' : ''}${tela.v === 'questao' ? 's' : tela.v === 'caderno' ? 'c' : tela.v === 'plano' ? 'pl' : ''}`;
-  const n = N.petiscos(E), on = aj().on.filter(k => E.comprados.includes(k)), d = E.passeio?.pick != null;
+  const [st, fala, html] = TELAS[vista()]();
+  document.documentElement.classList.toggle('fora', fora());
+  document.body.className = `${aj().calm ? 'calm ' : ''}${fora() ? '' : tela.v === 'questao' ? 's' : tela.v === 'caderno' ? 'c' : tela.v === 'plano' ? 'pl' : ''}`;
+  const n = N.petiscos(E), on = aj().on.filter(k => E.comprados.includes(k)), d = emCurso()?.pick != null;
   $('#treats').innerHTML = `${n}<em> ${n === 1 ? 'petisco' : 'petiscos'}</em>`;
   const dica = fala || (!d ? 'Uma de cada vez. Estou aqui.' : st === 'happy' ? 'Boa! Petisco para nós duas.' : st === 'ops' ? 'Opa! Agora a gente sabe. Petisco igual.' : 'Tudo bem pular. Petisco igual.');
   $('#fala').textContent = dica;
@@ -201,6 +233,7 @@ function desenhar(focar) {
   $('#app').innerHTML = `${tela.erro ? `<p role="alert" class="fb n">${tela.erro}</p>` : ''}${html}`;
   document.querySelectorAll('nav [data-go]').forEach(b => b.setAttribute('aria-pressed', b.dataset.go === tela.v));
   if (!focar) return;
+  if (fora()) return $('.miolo').focus({ preventScroll: true });
   const respondeu = tela.v === 'questao' && d;
   const alvo = tela.v === 'nota' ? $('#nota') : respondeu ? $('.panel > .go') : $('.panel h1,.panel h2');
   if (alvo) { if (/^H/.test(alvo.tagName)) alvo.tabIndex = -1; alvo.focus({ preventScroll: true }); }
@@ -228,6 +261,24 @@ const ACOES = {
     E.passeio = null; tela.v = 'fim';
     sincronizar();
   },
+  curto() {
+    const n = b => b.filter(F.cabeNaTelaDeFora), estudo = n(bancoDoPasseio());
+    E.curto = { c: aj().c, qs: N.montarPasseio(estudo.length ? estudo : n(banco()), E.respostas, BLOCO, Date.now()), i: 0, pick: null, inicio: novoId() };
+    tela.fora = 'foraQuestao';
+  },
+  seguirCurto() { tela.fora = 'foraQuestao'; },
+  proximaCurto() {
+    const p = E.curto;
+    if (p.i + 1 >= p.qs.length) return ACOES.pararCurto();
+    p.pick = null; p.i++;
+  },
+  pararCurto() {
+    const r = E.respostas.filter(x => x.p === E.curto.inicio);
+    tela.fimCurto = { n: r.length, a: r.filter(x => x.r === 'a').length };
+    E.curto = null; tela.fora = 'foraFim';
+    sincronizar();
+  },
+  inteiro() { tela.inteiro = true; },
   voltar() { tela.v = 'questao'; },
   anotar() { tela.v = 'nota'; },
   pausar() { tela.v = 'pausa'; sincronizar(); },
@@ -266,7 +317,7 @@ document.addEventListener('click', async ev => {
   else if (d.set) ajustar({ [d.set]: d.set === 'en' ? +d.val : d.val });
   else if (d.do) await ACOES[d.do]();
   else if (d.pick != null) {
-    const p = E.passeio;
+    const p = emCurso();
     if (p.pick != null) return;
     p.pick = +d.pick;
     E.respostas.push({ id: novoId(), q: p.qs[p.i], r: N.resultado(QUESTAO.get(p.qs[p.i]), p.pick), t: Date.now(), p: p.inicio });
@@ -346,6 +397,23 @@ document.addEventListener('submit', async ev => {
 addEventListener('online', sincronizar);
 document.addEventListener('visibilitychange', () => { if (document.hidden) sincronizar(); });
 
+// Abrir ou fechar o celular troca de modo na hora, sem perder o lugar em nenhum dos dois.
+function medir() {
+  const m = { largura: screen.width, altura: screen.height, janela: innerHeight, densidade: devicePixelRatio, toque: navigator.maxTouchPoints > 0 };
+  const antes = tela.pequena;
+  tela.pequena = F.ehTelaDeFora(m);
+  const raiz = document.documentElement, z = F.ampliacao(m), util = innerWidth / z;
+  raiz.style.setProperty('--cameras', `${F.faixaDasCameras(m)}px`);
+  raiz.style.setProperty('--z', z);
+  raiz.classList.toggle('estreita', util <= 300);
+  raiz.classList.toggle('fina', util <= 220);
+  if (tela.pequena === antes) return;
+  tela.inteiro = false;
+  return true;
+}
+addEventListener('resize', () => { if (medir()) { guardar(); desenhar(); } });
+
 carregar();
+medir();
 desenhar();
 if (nuvem.ligada) nuvem.usuario().then(u => { tela.conta = u; return sincronizar(); }).catch(() => {});

@@ -210,3 +210,45 @@ th, td { padding: 8px 0; border-top: 1px solid var(--linha); text-align: right; 
   .s .palco, .pl .palco { grid-template-columns: 128px minmax(0, 1fr); }
   .s .noc, .pl .noc { left: 9px; }
 }
+
+/* Tela de fora do celular que dobra. A classe vem de tela-de-fora.js. Só o meio rola; os botões ficam parados embaixo. */
+.fora .casca { display: flex; flex-direction: column; zoom: var(--z, 1); height: calc(100dvh / var(--z, 1)); min-height: 0; padding: 0 0 calc(var(--cameras, 0px) / var(--z, 1)); background: var(--palco); overflow: hidden; }
+.fora .palco { position: relative; flex: none; height: 64px; display: flex; align-items: center; padding: 0 76px 0 88px; overflow: hidden; background: var(--palco); }
+.fora .palco .noc { position: absolute; top: -3px; left: 8px; height: 92px; max-width: none; }
+.fora .palco .say { padding: 0; font-size: 15px; line-height: 1.25; min-height: 0; max-width: none; text-align: start; }
+.fora header { position: absolute; z-index: 2; top: 0; right: 0; height: 64px; padding: 0 12px; }
+.fora nav { display: none; }
+.fora .treat { padding: 4px 10px; border-radius: 20px; background: var(--fundo); font-size: 15px; gap: 5px; }
+.fora .treat em { display: none; }
+.fora .lado { flex: 1; min-height: 0; display: flex; }
+.fora .panel { flex: 1; width: auto; max-width: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; background: var(--fundo); }
+.fora .miolo { flex: 1; min-height: 0; overflow-y: auto; display: grid; gap: 10px; align-content: start; padding: 12px 14px; }
+.fora .miolo:focus { outline: none; }
+.fora .pe { flex: none; display: grid; gap: 8px; padding: 8px 14px 12px; border-top: 1px solid var(--linha); }
+.fora .pe button { min-height: 56px; padding: 6px 8px; font-size: 18px; font-weight: 600; }
+.fora .pe.ce { grid-template-columns: 1fr 1fr auto; }
+.fora .pe.ce .link { font-size: 15px; font-weight: 500; }
+.fora .pe.duas { grid-template-columns: auto 1fr; }
+.fora .pe.duas button:first-child { padding-inline: 16px; font-weight: 500; }
+.fora h1 { font-size: 26px; }
+.fora .enunciado { margin: 0; font-size: 18px; line-height: 1.4; }
+.fora .comando { margin: 0 0 6px; font-size: 15px; }
+.fora .soft { font-size: 15px; }
+.fora .soft .enunciado { font-size: 16px; }
+.fora .miolo .link { min-height: 44px; padding: 4px 0; }
+.fora .fb { padding: 12px 14px; font-size: 16px; line-height: 1.45; }
+.fora.estreita .pe.ce { grid-template-columns: 1fr 1fr; }
+.fora.estreita .pe.ce .link { grid-column: 1 / -1; min-height: 44px; }
+.fora .opt { gap: 6px; }
+.fora .opt button { min-height: 44px; padding: 8px 14px; font-size: 16px; line-height: 1.3; }
+.fora.fina .pe.duas { grid-template-columns: 1fr; }
+.fora.fina .pe.duas .go { order: -1; }
+.fora.fina .pe.duas button { min-height: 44px; }
+/* No toque, o "hover" fica preso no lugar do último dedo e pareceria resposta já marcada na questão seguinte. */
+.fora :is(.opt, .pe.ce) button:hover:not(:disabled) { border-color: var(--linha); }
+.fora .pe.ce .link:hover:not(:disabled) { border-color: transparent; }
+.fora.estreita .palco { padding: 0 64px 0 68px; }
+.fora.estreita .palco .noc { left: 2px; }
+.fora.estreita .palco .say { font-size: 13px; line-height: 1.2; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; }
+.fora.fina .treat { display: none; }
+.fora.fina .palco { padding-right: 8px; }

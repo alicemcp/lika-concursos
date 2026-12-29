@@ -30,6 +30,10 @@ As horas seguem os pontos de cada matéria nas duas provas. Dentro da matéria, 
 
 As datas das provas são as prováveis e mudam em Plano, Agenda, Ajustar o cronograma.
 
+## Tela de fora
+
+No celular que dobra, fechado, o app troca sozinho para um modo curto: 5 questões sem texto de apoio, tabela ou enunciado longo. As regras estão em `tela-de-fora.js`. As respostas são as mesmas do app; só o passeio em andamento é separado, para não perder o que ficou aberto dentro.
+
 ## Questões
 
 Ficam em `public/js/questoes.js`. São autorais, feitas para os cargos de Analista-Tributário (Receita) e Especialista, Cargo 2 Direito (ANPD), com base em fontes públicas, sem revisão de professor. O `id` de uma questão nunca muda, porque o histórico depende dele.
