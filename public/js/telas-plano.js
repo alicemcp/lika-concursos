@@ -56,6 +56,7 @@ function agenda(p, x) {
 <div class="dois"><label>Prova da ATRFB<input type="date" name="receita" required min="2027-01-04" max="2027-12-31" value="${c.receita}"></label><label>Prova da ANPD<input type="date" name="anpd" required min="2027-01-04" max="2027-12-31" value="${c.anpd}"></label></div>
 <label class="caixa"><input type="checkbox" name="fora" ${c.fora ? 'checked' : ''}><span>Incluir Civil, Empresarial, Processo Civil e Trabalho, que não têm programa próprio nos dois editais</span></label>
 <fieldset><legend>Matérias para estudar</legend>${P.MATERIAS.map(m => `<label class="caixa"><input type="checkbox" name="materia" value="${m}" ${P.estuda(c, m) ? 'checked' : ''}><span>${m}</span></label>`).join('')}</fieldset>
+<details><summary>Matérias com reforço</summary><fieldset><small>Dobra as horas da matéria e tira das que têm mais. Vale nas divisões por matéria.</small>${P.MATERIAS.map(m => `<label class="caixa"><input type="checkbox" name="reforco" value="${m}" ${c.reforco?.includes(m) ? 'checked' : ''}><span>${m}</span></label>`).join('')}</fieldset></details>
 <button class="go">Refazer o cronograma</button><small>O que já foi registrado continua guardado.</small></form></details>`;
 }
 

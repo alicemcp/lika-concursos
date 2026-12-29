@@ -16,7 +16,7 @@ export const meta = s => META[s.k] * s.h;
 // Matérias com mais pontos entram antes quando o resto empata.
 const ANTES = ['Legislação Tributária', 'Legislação Aduaneira', 'Contabilidade Geral', 'Direito Tributário', 'Direito Previdenciário', 'Proteção de Dados Pessoais'];
 
-export const ajustesPadrao = () => ({ folga: 0, divisao: 'pesos', receita: '2027-03-21', anpd: '2027-04-18', fora: false, sem: ['Língua Portuguesa', 'Língua Inglesa'] });
+export const ajustesPadrao = () => ({ folga: 0, divisao: 'pesos', receita: '2027-03-21', anpd: '2027-04-18', fora: false, sem: ['Língua Portuguesa', 'Língua Inglesa'], reforco: ['Raciocínio Lógico-Matemático e Estatística', 'Fluência em Dados'] });
 export const MATERIAS = [...new Set(ASSUNTOS.map(a => a.d))];
 // Matérias que a pessoa já domina ficam fora do cronograma, das porcentagens e das questões novas do passeio.
 export const estuda = (cfg, d) => !cfg.sem.includes(d);
@@ -71,6 +71,16 @@ export const idDe = s => `${s.d}|${s.u}|${s.k}`;
 // Horas que contam como conteúdo visto: concluída vale o planejado; parcial, só o que foi feito.
 export const vistas = (s, r) => r?.st === 'c' ? s.h : r?.st === 'p' ? Math.min(s.h, r.min / 60) : 0;
 
+// Dobra a parte das matérias com reforço, tirando das que têm mais horas. No máximo metade do tempo.
+function reforcar(ps, ms) {
+  const alvo = ms.filter(m => ps[m]), outras = Object.keys(ps).filter(m => !alvo.includes(m)), antes = alvo.reduce((s, m) => s + ps[m], 0);
+  if (!antes || !outras.length) return;
+  const cresce = Math.max(1, Math.min(2, 0.5 / antes)), cabe = 1 - antes * cresce;
+  for (const m of alvo) ps[m] *= cresce;
+  let baixo = 0, teto = 1; // corta as maiores num mesmo teto, até a soma fechar
+  for (let i = 0; i < 50; i++) { const t = (baixo + teto) / 2; if (outras.reduce((s, m) => s + Math.min(ps[m], t), 0) > cabe) teto = t; else baixo = t; }
+  for (const m of outras) ps[m] = Math.min(ps[m], baixo);
+}
 const soma1 = o => Object.values(o).reduce((s, x) => s + x, 0);
 // Divide n horas inteiras pelos pesos, com pelo menos uma para cada.
 function repartir(us, n, peso) {
@@ -113,6 +123,7 @@ export function gerar(cfg, desde, antes = [], reg = {}, criticas = new Set()) {
     const t = soma1(ps);
     for (const g in ps) ps[g] /= t;
   });
+  if (porMateria) for (const ps of partes) reforcar(ps, cfg.reforco);
   for (const g of Object.keys(total)) {
     const es = [...est.values()].filter(e => grupo(e.a) === g), depois = es.every(e => e.a.classe === ultima);
     // Matéria com assunto da primeira prova fecha a teoria até ela, se ainda der tempo.
@@ -178,7 +189,7 @@ const abrir = p => p.s.map(([d, u, k, h]) => ({ d, u, k, h }));
 const fechar = ss => ss.map(s => [s.d, s.u, s.k, s.h]);
 // f: quantas sessões passadas estavam sem registro quando o cronograma foi refeito.
 // base muda quando algo pede um cronograma novo: ajuste trocado ou sessão que não foi concluída.
-const base = (cfg, r) => JSON.stringify([cfg.folga, cfg.divisao, cfg.receita, cfg.anpd, !!cfg.fora, [...cfg.sem].sort(), ...Object.values(r).filter(x => x.st && x.st !== 'c').map(x => `${idDe(x)}${x.st}${x.min}`).sort()]);
+const base = (cfg, r) => JSON.stringify([cfg.folga, cfg.divisao, cfg.receita, cfg.anpd, !!cfg.fora, [...cfg.sem].sort(), [...cfg.reforco].sort(), ...Object.values(r).filter(x => x.st && x.st !== 'c').map(x => `${idDe(x)}${x.st}${x.min}`).sort()]);
 
 export function novoPlano(hoje, cfg = ajustesPadrao()) {
   return { t: 1, cfg, rev: hoje, base: base(cfg, {}), f: 0, s: fechar(gerar(cfg, hoje)), r: {} };
@@ -194,11 +205,11 @@ export const pendentes = (ss, hoje) => ss.filter(s => s.r ? s.r.st !== 'c' : s.d
 
 // Refaz do dia seguinte em diante. Quando os ajustes mudam ou o dia virou, refaz também o que falta de hoje.
 export function atualizar(p, hoje, criticas, agora) {
-  if (!p.cfg.sem) p = { ...p, cfg: { ...ajustesPadrao(), ...p.cfg } };
+  if (!p.cfg.sem || !p.cfg.reforco) p = { ...p, cfg: { ...ajustesPadrao(), ...p.cfg } };
   const b = base(p.cfg, p.r), virou = hoje > p.rev, ss = sessoes(p);
   const f = ss.filter(s => s.d < hoje && !s.r).length, perdeu = f !== p.f;
   if (b === p.base && !perdeu) return virou ? { ...p, rev: hoje } : p;
-  const ajuste = JSON.stringify(JSON.parse(b).slice(0, 6)) !== JSON.stringify(JSON.parse(p.base).slice(0, 6));
+  const ajuste = JSON.stringify(JSON.parse(b).slice(0, 7)) !== JSON.stringify(JSON.parse(p.base).slice(0, 7));
   const comHoje = ajuste || perdeu, desde = comHoje ? hoje : somar(hoje, 1);
   const antes = ss.filter(s => s.d < desde || s.r).map(s => ({ ...s, aberta: !s.r && s.d === hoje }));
   const novas = gerar(p.cfg, desde, antes, p.r, criticas);

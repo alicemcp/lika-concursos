@@ -26,7 +26,7 @@ Sem o passo 4, o app funciona e guarda o progresso só no navegador.
 - `plano.js`: gera as sessões de 28/12/2026 até as provas, seis dias por semana, e refaz o que ficou para trás. O progresso fica na coluna `progresso.dados`, sem tabela nova.
 - `telas-plano.js`: as telas Hoje, Agenda, Painel e Matriz.
 
-As horas seguem os pontos de cada matéria nas duas provas. Dentro da matéria, o que mais caiu na banca leva mais tempo. Português e Inglês começam fora do estudo. Dá para religar em Plano, Agenda, Ajustar o cronograma, onde também mudam a folga e a divisão das horas.
+As horas seguem os pontos de cada matéria nas duas provas. Dentro da matéria, o que mais caiu na banca leva mais tempo. Raciocínio Lógico e Fluência em Dados têm reforço: o dobro das horas, tiradas das matérias com mais tempo. Português e Inglês começam fora do estudo. Dá para religar em Plano, Agenda, Ajustar o cronograma, onde também mudam a folga e a divisão das horas.
 
 As datas das provas são as prováveis e mudam em Plano, Agenda, Ajustar o cronograma.
 
