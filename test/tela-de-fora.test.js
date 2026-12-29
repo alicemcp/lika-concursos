@@ -7,6 +7,7 @@ const tela = (largura, altura, densidade, toque = true) => ehTelaDeFora({ largur
 
 test('modo curto liga na tela de fora, em qualquer proporção e tamanho de letra', () => {
   for (const d of [1.583, 1.8, 2, 2.25, 2.625]) assert.ok(tela(948 / d, 1048 / d, d), `cheia ${d}`);
+  assert.ok(tela(396, 437, 2.4), 'o que o Z Flip 8 informa');
   assert.ok(tela(599, 530, 1.583), 'acima das câmeras');
   assert.ok(tela(530, 530, 1.583), 'quadrada');
   assert.ok(tela(599, 662, 3), 'aparelho que informa a densidade da tela de dentro');
@@ -23,16 +24,16 @@ test('modo curto não liga no celular aberto nem no computador', () => {
 });
 
 test('faixa das câmeras só é reservada quando o app passa por trás delas', () => {
-  assert.equal(faixaDasCameras({ largura: 599, altura: 662, janela: 630 }), 133);
-  assert.equal(faixaDasCameras({ largura: 599, altura: 662, janela: 530 }), 0);
-  assert.equal(faixaDasCameras({ largura: 599, altura: 530, janela: 530 }), 0);
-  assert.equal(faixaDasCameras({ largura: 360, altura: 840, janela: 789 }), 0);
+  assert.equal(faixaDasCameras({ largura: 592, altura: 524 }), 0, 'captura do Z Flip 8');
+  assert.equal(faixaDasCameras({ largura: 592, altura: 654 }), 131, 'expandido');
+  assert.equal(faixaDasCameras({ largura: 524, altura: 524 }), 0, 'quadrado');
+  assert.equal(faixaDasCameras({ largura: 330, altura: 524 }), 0, 'vertical');
 });
 
 test('a letra volta ao tamanho de leitura na tela de fora', () => {
-  assert.ok(Math.abs(ampliacao({ largura: 599, densidade: 1.583 }) - 1.516) < .01);
-  assert.equal(ampliacao({ largura: 360, densidade: 3 }), 1);
-  assert.equal(ampliacao({ largura: 700, densidade: 1 }), 1.6);
+  assert.equal(ampliacao(592), 1.48);
+  assert.equal(ampliacao(396), 1);
+  assert.equal(ampliacao(948), 2);
 });
 
 test('só entra questão curta, e sobra banco para os dois concursos', () => {

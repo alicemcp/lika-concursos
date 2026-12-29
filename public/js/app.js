@@ -174,26 +174,24 @@ ${er ? `<button class="go" data-do="refazer">${er === 1 ? 'Refazer a que errei' 
   // ---------- tela de fora ----------
   foraInicio() {
     const p = E.curto;
-    return ['idle', 'Uma voltinha de 5?', `<div class="miolo">${concurso()}
-${p ? `<button data-do="curto">Começar outra</button>` : ''}
-<p class="soft">Só questões curtas. O progresso é o mesmo. <button class="link" data-do="inteiro">Abrir o app completo</button></p></div>
-<div class="pe">${p ? `<button class="go" data-do="seguirCurto">Continuar: ${p.i + 1} de ${p.qs.length}</button>` : '<button class="go" data-do="curto">Começar</button>'}</div>`];
+    return ['idle', 'Só questões curtas aqui.', `<div class="miolo"><h1>Uma voltinha de 5?</h1>${concurso()}
+${p ? `<button class="go" data-do="seguirCurto">Continuar: ${p.i + 1} de ${p.qs.length}</button><button data-do="curto">Começar outra</button>` : '<button class="go" data-do="curto">Começar</button>'}
+<button class="link" data-do="inteiro">Abrir o app completo</button></div>`, 'f-lado'];
   },
 
   foraQuestao() {
     const p = E.curto, b = QUESTAO.get(p.qs[p.i]), ce = p.c === 'anpd', d = p.pick != null, r = d && N.resultado(b, p.pick);
     const pergunta = `${comando(b)}<div class="enunciado">${enunciado(b)}</div>`, onde = `${p.i + 1} de ${p.qs.length}`;
     if (!d) return ['think', `${onde} · ${b.disciplina}`, `<div class="miolo" tabindex="-1">${pergunta}${ce ? '' : `<div class="opt">${b.alternativas.map((x, i) => `<button data-pick="${i}"><b>${'ABCDE'[i]}</b><span>${x}</span></button>`).join('')}</div>`}</div>
-${ce ? '<div class="pe ce"><button data-pick="0">Certo</button><button data-pick="1">Errado</button><button data-pick="-1" class="link">Em branco</button></div>' : ''}`];
+${ce ? '<div class="pe ce"><button data-pick="0">Certo</button><button data-pick="1">Errado</button><button data-pick="-1" class="link">Deixar em branco</button></div>' : ''}`, ce ? 'f-pe' : 'f-opcoes'];
     const certa = ce ? `O item está ${['certo', 'errado'][b.gabarito]}.` : `Resposta: ${'ABCDE'[b.gabarito]}, ${b.alternativas[b.gabarito]}`;
     return [r === 'a' ? 'happy' : r === 'e' ? 'ops' : 'think', `${onde} · ${r === 'a' ? 'Boa! Mais um petisco.' : 'Petisco igual.'}`, `<div class="miolo" tabindex="-1"><div class="fb ${r === 'a' ? '' : 'n'}" role="status"><b>${r === 'a' ? 'Você acertou.' : r === 'b' ? 'Em branco, sem desconto.' : 'Ainda não.'} ${certa}</b><p>${b.explicacao}</p><small style="color:inherit">${b.fonte}</small></div><div class="soft">${pergunta}</div></div>
-<div class="pe duas"><button data-do="pararCurto">Parar</button><button class="go" data-do="proximaCurto">${p.i + 1 < p.qs.length ? 'Próxima' : 'Terminar'}</button></div>`];
+<div class="pe"><button class="link" data-do="pararCurto">Parar</button><button class="go" data-do="proximaCurto">${p.i + 1 < p.qs.length ? 'Próxima' : 'Terminar'}</button></div>`, 'f-pe f-res'];
   },
 
   foraFim() {
     const { n, a } = tela.fimCurto;
-    return ['happy', 'Que voltinha boa.', `<div class="miolo"><h1>${plu(n, 'petisco', 'petiscos')} para nós</h1><p>${plu(a, 'acerto', 'acertos')} em ${n}. Já está tudo no caderno.</p></div>
-<div class="pe"><button class="go" data-do="curto">Mais 5</button></div>`];
+    return ['happy', 'Que voltinha boa.', `<div class="miolo"><h1>${plu(n, 'petisco', 'petiscos')} para nós</h1><p>${plu(a, 'acerto', 'acertos')} em ${n}. Já está tudo no caderno.</p><button class="go" data-do="curto">Mais 5</button></div>`, 'f-lado'];
   },
 
   mapa() {
@@ -221,10 +219,23 @@ ${rf ? `${PESOS.Analista.map(([n, p]) => `<div class="bar"><b><span>${n}</span><
   },
 };
 
+// Na tela de fora, a letra cresce até a questão ocupar o espaço. Só rola quando nem a menor cabe.
+// No resultado, a explicação tem que caber; a questão repetida embaixo pode ficar para quem rolar.
+function encaixar() {
+  const m = fora() && !document.body.classList.contains('f-lado') && $('.miolo');
+  if (!m) return;
+  const fb = $('.fb', m), teto = fb ? 19 : 30;
+  for (let px = teto; px >= 16; px--) {
+    m.style.setProperty('--letra', `${px}px`);
+    const alto = fb ? fb.offsetHeight + 20 : m.scrollHeight;
+    if (alto <= m.clientHeight + 1 && m.scrollWidth <= m.clientWidth + 1) return;
+  }
+}
+
 function desenhar(focar) {
-  const [st, fala, html] = TELAS[vista()]();
+  const [st, fala, html, arranjo = ''] = TELAS[vista()]();
   document.documentElement.classList.toggle('fora', fora());
-  document.body.className = `${aj().calm ? 'calm ' : ''}${fora() ? '' : tela.v === 'questao' ? 's' : tela.v === 'caderno' ? 'c' : tela.v === 'plano' ? 'pl' : ''}`;
+  document.body.className = `${aj().calm ? 'calm ' : ''}${fora() ? arranjo : tela.v === 'questao' ? 's' : tela.v === 'caderno' ? 'c' : tela.v === 'plano' ? 'pl' : ''}`;
   const n = N.petiscos(E), on = aj().on.filter(k => E.comprados.includes(k)), d = emCurso()?.pick != null;
   $('#treats').innerHTML = `${n}<em> ${n === 1 ? 'petisco' : 'petiscos'}</em>`;
   const dica = fala || (!d ? 'Uma de cada vez. Estou aqui.' : st === 'happy' ? 'Boa! Petisco para nós duas.' : st === 'ops' ? 'Opa! Agora a gente sabe. Petisco igual.' : 'Tudo bem pular. Petisco igual.');
@@ -232,6 +243,7 @@ function desenhar(focar) {
   mostrar($('#nocciola'), st, on);
   $('#app').innerHTML = `${tela.erro ? `<p role="alert" class="fb n">${tela.erro}</p>` : ''}${html}`;
   document.querySelectorAll('nav [data-go]').forEach(b => b.setAttribute('aria-pressed', b.dataset.go === tela.v));
+  encaixar();
   if (!focar) return;
   if (fora()) return $('.miolo').focus({ preventScroll: true });
   const respondeu = tela.v === 'questao' && d;
@@ -245,6 +257,11 @@ function abrir(qs) {
   E.passeio = { c: aj().c, qs, i: 0, pick: null, inicio: novoId() };
   tela.v = 'questao';
 }
+// Só em tela cheia o Android deixa a página ocupar a faixa ao lado das câmeras. Se ele negar, o modo segue no espaço de antes.
+function telaCheia() {
+  if (fora() && !document.fullscreenElement) document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {});
+}
+function sairDaTelaCheia() { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
 const ACOES = {
   comecar() { abrir(N.montarPasseio(bancoDoPasseio(), E.respostas, N.TAMANHOS[aj().en][1], Date.now())); },
   refazer() { abrir(N.erradas(banco(), E.respostas).slice(0, BLOCO)); },
@@ -262,11 +279,12 @@ const ACOES = {
     sincronizar();
   },
   curto() {
+    telaCheia();
     const n = b => b.filter(F.cabeNaTelaDeFora), estudo = n(bancoDoPasseio());
     E.curto = { c: aj().c, qs: N.montarPasseio(estudo.length ? estudo : n(banco()), E.respostas, BLOCO, Date.now()), i: 0, pick: null, inicio: novoId() };
     tela.fora = 'foraQuestao';
   },
-  seguirCurto() { tela.fora = 'foraQuestao'; },
+  seguirCurto() { telaCheia(); tela.fora = 'foraQuestao'; },
   proximaCurto() {
     const p = E.curto;
     if (p.i + 1 >= p.qs.length) return ACOES.pararCurto();
@@ -278,7 +296,7 @@ const ACOES = {
     E.curto = null; tela.fora = 'foraFim';
     sincronizar();
   },
-  inteiro() { tela.inteiro = true; },
+  inteiro() { tela.inteiro = true; sairDaTelaCheia(); },
   voltar() { tela.v = 'questao'; },
   anotar() { tela.v = 'nota'; },
   pausar() { tela.v = 'pausa'; sincronizar(); },
@@ -399,19 +417,22 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) sincr
 
 // Abrir ou fechar o celular troca de modo na hora, sem perder o lugar em nenhum dos dois.
 function medir() {
-  const m = { largura: screen.width, altura: screen.height, janela: innerHeight, densidade: devicePixelRatio, toque: navigator.maxTouchPoints > 0 };
+  const m = { largura: screen.width, altura: screen.height, densidade: devicePixelRatio, toque: navigator.maxTouchPoints > 0 };
   const antes = tela.pequena;
   tela.pequena = F.ehTelaDeFora(m);
-  const raiz = document.documentElement, z = F.ampliacao(m), util = innerWidth / z;
-  raiz.style.setProperty('--cameras', `${F.faixaDasCameras(m)}px`);
+  const raiz = document.documentElement, z = F.ampliacao(innerWidth), util = innerWidth / z, faixa = F.faixaDasCameras({ largura: innerWidth, altura: innerHeight });
+  raiz.style.setProperty('--cameras', `${faixa}px`);
   raiz.style.setProperty('--z', z);
-  raiz.classList.toggle('estreita', util <= 300);
-  raiz.classList.toggle('fina', util <= 220);
+  raiz.classList.toggle('estreita', util <= 340);
+  raiz.classList.toggle('cameras', faixa > 0);
+  $('meta[name=viewport]').content = `width=device-width,initial-scale=1${tela.pequena ? ',viewport-fit=cover' : ''}`;
   if (tela.pequena === antes) return;
   tela.inteiro = false;
+  if (!tela.pequena) sairDaTelaCheia();
   return true;
 }
-addEventListener('resize', () => { if (medir()) { guardar(); desenhar(); } });
+addEventListener('resize', () => { if (medir()) { guardar(); desenhar(); } else encaixar(); });
+document.fonts?.addEventListener('loadingdone', encaixar);
 
 carregar();
 medir();
