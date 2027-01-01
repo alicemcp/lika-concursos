@@ -120,16 +120,27 @@ nav button[aria-pressed=true] { color: var(--tinta); font-weight: 600; backgroun
 .alts { display: grid; gap: 6px; margin: 4px 0 14px; padding: 0; list-style: none; }
 .alts li { display: flex; gap: 12px; padding: 8px 12px; border: 1px solid var(--linha); border-radius: 10px; line-height: 1.4; overflow-wrap: anywhere; }
 .alts .right { background: var(--certo-fundo); border-color: var(--certo); }
-.sessao.erros { gap: 20px; }
-.sessao.erros .go { margin-top: 2px; }
-.periodos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.periodos button { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 18px; border-color: transparent; border-radius: 24px; background: var(--papel); white-space: nowrap; }
-.periodos b { color: var(--vinho); font-size: 19px; font-variant-numeric: tabular-nums; }
-.periodos [aria-pressed=true] { background: var(--tinta); color: var(--fundo); font-weight: 600; }
-.periodos [aria-pressed=true] b { color: inherit; }
+.erros { display: grid; gap: 20px; padding: 18px 16px 22px; border: 2px solid var(--papel); border-radius: 26px; box-shadow: 0 6px 20px light-dark(#18211f14, #0000); }
+.erros h3 { margin: 0; font-size: 21px; }
+.cabeca { display: flex; align-items: center; gap: 18px; }
+.calendario { position: relative; flex: none; width: 68px; }
+.calendario svg { display: block; width: 100%; }
+.calendario b { position: absolute; top: -5px; right: -9px; display: grid; place-items: center; min-width: 28px; height: 28px; padding: 0 7px; border: 2px solid var(--fundo); border-radius: 14px; background: #e9b44c; color: #18211f; font-size: 15px; line-height: 1; }
+.calendario .base { fill: #661329; } .calendario .capa { fill: #a82846; } .calendario .folha-c { fill: #fbfcfb; } .calendario .dias { fill: #cfd8d5; }
+.calendario .visto { fill: none; stroke: #2f8a61; stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; }
+.calendario .argola { stroke: #d9a03a; stroke-width: 5; stroke-linecap: round; }
+.periodos { display: flex; align-items: center; gap: 5px; }
+.periodos i { flex: 1; min-width: 8px; height: 5px; border-radius: 3px; background: var(--linha); }
+.periodos i.on { background: var(--vinho); }
+.periodos button { flex: none; padding: 8px; border: 2px solid transparent; border-radius: 24px; background: var(--papel); font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+.periodos b { margin-left: 1px; color: var(--vinho); font-weight: 700; }
+.periodos button:hover:not(:disabled) { border-color: transparent; }
+.periodos button[aria-pressed=true]:not(:disabled) { border-color: var(--vinho); }
 .periodos :disabled { color: var(--suave); }
-.periodos :disabled b { color: inherit; font-weight: 500; }
-@media (max-width: 330px) { .periodos { grid-template-columns: 1fr; gap: 8px; } }
+.erros .go { --base: color-mix(in srgb, var(--vinho), #000 32%); border: 0; border-radius: 20px; box-shadow: 0 5px 0 var(--base); }
+.erros .go:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--base); }
+.erros .link { min-height: 44px; margin: -2px 0 -12px; padding: 4px; }
+@media (max-width: 330px) { .periodos { flex-wrap: wrap; } .periodos i { display: none; } .cabeca { gap: 14px; } }
 .shop { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .shop button { display: grid; gap: 2px; justify-items: start; text-align: start; padding: 14px 16px; }
 .shop button:disabled { opacity: .6; }

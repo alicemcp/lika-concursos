@@ -159,14 +159,17 @@ const ha = t => { const h = Math.floor((Date.now() - t) / 36e5); return h < 1 ? 
 const resposta = q => q.alternativas ? `${'ABCDE'[q.gabarito]}, ${q.alternativas[q.gabarito]}` : ['Certo', 'Errado'][q.gabarito];
 // Questão para ler, sem responder. Fechada mostra um resumo; aberta, tudo.
 const paraLer = (q, chave, nota, certa = '') => `<details data-q="${chave}${q.id}"><summary><span class="soft">${q.disciplina}</span><span class="resumo">${enunciado(q).replace(/<pre[\s\S]*?<\/pre>/g, ' […] ')}</span>${certa}<span class="cnt">${nota}</span></summary>${apoio(q)}${comando(q)}<div class="inteiro">${enunciado(q)}</div>${q.alternativas ? `<ul class="alts">${q.alternativas.map((x, i) => `<li${i === q.gabarito ? ' class="right"' : ''}><b>${'ABCDE'[i]}</b><span>${x}</span></li>`).join('')}</ul>` : ''}<div class="fb"><b>Resposta certa: ${resposta(q)}</b><p>${q.explicacao}</p><small style="color:inherit">${q.fonte}</small></div></details>`;
+const CALENDARIO = '<svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-4 32 32)"><rect x="5" y="12" width="54" height="48" rx="9" class="base"/><rect x="5" y="9" width="54" height="47" rx="9" class="capa"/><path d="M9 23h46v23a7 7 0 0 1-7 7H16a7 7 0 0 1-7-7z" class="folha-c"/><path d="M15 28h7v6h-7zM25 28h7v6h-7zM35 28h7v6h-7zM45 28h6v6h-6zM15 37h7v6h-7zM45 37h6v6h-6zM15 46h7v4h-7zM25 46h7v4h-7z" class="dias"/><path d="M26 39l6 6 11-13" class="visto"/><path d="M18 5v10M46 5v10" class="argola"/></g></svg>';
 const REFAZ = 20, MOSTRA = 5;
 const errosAgora = () => N.errosPorPeriodo(N.erros(banco(), E.respostas), tela.periodo, Date.now());
 function meusErros() {
   const { i, grupos, lista } = errosAgora(), n = lista.length, ver = tela.todosErros ? lista : lista.slice(0, MOSTRA);
   if (!n) return '<section class="sessao"><h3>Meus erros</h3><p>Nenhum erro esperando por você.</p></section>';
-  return `<section class="sessao erros"><div><h3>Meus erros</h3><p class="soft">Escolha quando você errou.</p></div>
-<div class="periodos" role="group" aria-label="Quando errei">${N.PERIODOS.map(([nome], k) => `<button data-periodo="${k}" aria-pressed="${k === i}" ${grupos[k].length ? '' : 'disabled'}><span>${nome}</span> <b>${grupos[k].length}</b></button>`).join('')}</div>
-<button class="go" data-do="refazer">${n === 1 ? 'Refazer a que errei' : n <= REFAZ ? `Refazer as ${n} que errei` : `Refazer ${REFAZ} das ${n}`}</button></section>
+  const antigos = grupos[3].length > grupos[2].length;
+  return `<section class="erros"><div class="cabeca"><div class="calendario">${CALENDARIO}<b aria-hidden="true">${n}</b></div><div><h3>Meus erros</h3><p class="soft">${plu(n, 'erro', 'erros')} em ${['24&nbsp;h', '7&nbsp;dias', '30&nbsp;dias', 'todo o caderno'][i]}</p></div></div>
+<div class="periodos" role="group" aria-label="Quando errei">${N.PERIODOS.slice(0, 3).map(([nome], k) => `${k ? `<i class="${k <= i ? 'on' : ''}"></i>` : ''}<button data-periodo="${k}" aria-pressed="${k === i}" ${grupos[k].length ? '' : 'disabled'}>${nome}${grupos[k].length ? ` <b>${grupos[k].length}</b>` : ''}</button>`).join('')}</div>
+<button class="go" data-do="refazer">${n === 1 ? 'Refazer a que errei' : n <= REFAZ ? `Refazer as ${n} que errei` : `Refazer ${REFAZ} das ${n}`}</button>
+${antigos ? `<button class="link" data-periodo="3" aria-pressed="${i === 3}">${i === 3 ? 'Mostrando todos os erros' : `Ver todos os ${grupos[3].length} erros`}</button>` : ''}</section>
 <div><h3>Ver sem responder</h3><p class="soft">Toque na questão para ler tudo e a explicação.</p></div>
 <div class="qs">${ver.map(({ q, t }) => paraLer(q, 'e-', `Errou ${ha(t)}`, `<span class="certa"><b>Certa:</b> ${resposta(q)}</span>`)).join('')}</div>
 ${n > ver.length ? `<button data-do="maisErros">Mostrar mais ${n - ver.length}</button>` : ''}
