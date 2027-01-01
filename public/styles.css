@@ -119,6 +119,9 @@ nav button[aria-pressed=true] { color: var(--tinta); font-weight: 600; backgroun
 .qs details[open] > summary > :is(.resumo, .certa) { display: none; }
 .alts { display: grid; gap: 6px; margin: 4px 0 14px; padding: 0; list-style: none; }
 .alts li { display: flex; gap: 12px; padding: 8px 12px; border: 1px solid var(--linha); border-radius: 10px; line-height: 1.4; overflow-wrap: anywhere; }
+.certa.marcou { -webkit-line-clamp: 2; color: var(--vinho); }
+.fb .marcou { margin: 0 0 10px; }
+.alts .wrong { background: var(--erro-fundo); border-color: var(--vinho); }
 .alts .right { background: var(--certo-fundo); border-color: var(--certo); }
 .erros { display: grid; gap: 20px; padding: 18px 16px 22px; border: 2px solid var(--papel); border-radius: 26px; box-shadow: 0 6px 20px light-dark(#18211f14, #0000); }
 .erros h3 { margin: 0; font-size: 21px; }

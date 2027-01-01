@@ -9,7 +9,7 @@ export const INTERVALOS = [3, 7, 16, 35];
 
 export function estadoInicial() {
   return {
-    respostas: [], // { id, q, r: 'a' acerto | 'e' erro | 'b' em branco, t, s: já enviada }
+    respostas: [], // { id, q, r: 'a' acerto | 'e' erro | 'b' em branco, t, m: alternativa marcada, s: já enviada }. Em branco e nas respostas de antes de 01/2027 não há m.
     ajustes: { c: 'enap', en: 0, calm: false, on: [], t: 0 },
     comprados: [],
     notas: [], // { id, texto, t, fora }
@@ -22,6 +22,7 @@ export function estadoInicial() {
 }
 
 export const resultado = (questao, escolha) => escolha < 0 ? 'b' : escolha === questao.gabarito ? 'a' : 'e';
+export const responder = (questao, escolha) => ({ r: resultado(questao, escolha), ...escolha >= 0 && { m: escolha } });
 
 // O ENAP usa as questões próprias e as da Receita que cobram a mesma matéria, também com cinco alternativas.
 // As outras da Receita saem do treino, mas continuam existindo para o histórico.
@@ -44,7 +45,7 @@ export function historico(respostas) {
     h[x.r]++;
     h.ultimo = x.r;
     h.t = x.t;
-    if (x.r === 'e') h.erro = x.t;
+    if (x.r === 'e') { h.erro = x.t; h.marcada = x.m; }
     if (x.r === 'a') {
       h.nivel = Math.min(h.nivel + 1, INTERVALOS.length);
       h.volta = x.t + INTERVALOS[h.nivel - 1] * DIA;
@@ -82,11 +83,14 @@ export function vencidas(banco, respostas, agora) {
   return banco.filter(q => h.has(q.id) && h.get(q.id).volta <= agora).length;
 }
 
+// O que ela marcou no último erro. Se o gabarito foi corrigido depois e agora é a marcada, não há o que mostrar.
+export const marcada = (questao, h) => h?.marcada === questao.gabarito ? undefined : h?.marcada;
+
 // Erros que ainda não viraram acerto, do mais recente para o mais antigo. Deixar em branco depois não resolve o erro.
 export function erros(banco, respostas) {
   const h = historico(respostas);
   return banco.filter(q => h.get(q.id)?.erro && h.get(q.id).ultimo !== 'a')
-    .map(q => ({ q, t: h.get(q.id).erro })).sort((a, b) => b.t - a.t);
+    .map(q => ({ q, t: h.get(q.id).erro, m: marcada(q, h.get(q.id)) })).sort((a, b) => b.t - a.t);
 }
 
 // Cada período inclui os menores. Sem escolha, ou se o escolhido esvaziou, vale o menor que tem erro.
