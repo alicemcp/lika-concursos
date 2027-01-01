@@ -26,11 +26,18 @@ function desenho(humor, on) {
   const pisca = humor === 'sleep' || humor === 'birra' ? '' : `<g class="palpebra" mask="url(#olhos)">${foto('sleep')}</g>`;
   return `<svg viewBox="400 150 1300 1750" aria-hidden="true"><defs><filter id="macio"><feGaussianBlur stdDeviation="9"/></filter><mask id="olhos" maskUnits="userSpaceOnUse" ${AREA}><g fill="#fff" filter="url(#macio)"><ellipse cx="622" cy="918" rx="104" ry="112"/><ellipse cx="1072" cy="942" rx="142" ry="122"/></g></mask></defs>
 ${foto(humor)}${pisca}${mimo('bandana')}${mimo('oculos')}${mimo('laco')}${mimo('bola')}
-${humor === 'sleep' ? '<g class="zz" fill="currentColor" font-family="inherit" font-weight="700"><text x="1420" y="400" font-size="140">z</text><text x="1530" y="270" font-size="96">z</text></g>' : ''}</svg>`;
+<rect class="pingente" x="680" y="1320" width="520" height="580" fill="none"/>${humor === 'sleep' ? '<g class="zz" fill="currentColor" font-family="inherit" font-weight="700"><text x="1420" y="400" font-size="140">z</text><text x="1530" y="270" font-size="96">z</text></g>' : ''}</svg>`;
 }
 
 // Carrega todas de uma vez, para a troca de expressão não piscar em branco.
 export const prontas = Object.keys(HUMOR).map(h => Object.assign(new Image(), { src: `img/${h}.webp` }));
+
+// A outra só é baixada quando vai aparecer. Sem rede, a promessa falha e ela não vem.
+export async function buscarPistache(expressao) {
+  const img = Object.assign(new Image(), { src: `img/pistache/${expressao}.webp` });
+  await img.decode();
+  return img.src;
+}
 
 let atual = '';
 export function mostrar(palco, humor, mimos) {

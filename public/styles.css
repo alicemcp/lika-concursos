@@ -278,3 +278,32 @@ th, td { padding: 8px 0; border-top: 1px solid var(--linha); text-align: right; 
 .fora .opt button:hover:not(:disabled) { border-color: var(--linha); }
 .fora .pe.ce button:hover:not(:disabled) { border-color: var(--suave); }
 .fora .pe .link:hover:not(:disabled) { border-color: transparent; }
+
+/* Visita rara: as duas lado a lado, com a fala embaixo. A faixa da fala cobre o corte reto da ilustração. */
+.palco, .fora .casca { touch-action: manipulation; }
+.palco { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.pis { display: none; }
+:is(.dupla, .despede) { --alto: min(62dvh, 29vw); --faixa: 110px; --pe: calc(var(--faixa) - .12 * var(--alto)); --meio: 50%; }
+:is(.dupla, .despede) .pis { display: block; position: absolute; right: calc(100% - var(--meio)); bottom: var(--pe); height: var(--alto); animation: espia 1.1s ease-out; }
+.despede .pis { transform: translateX(-130%); animation: despede .4s ease-in; }
+.dupla .palco .noc { position: absolute; left: var(--meio); top: auto; bottom: var(--pe); height: var(--alto); max-width: none; }
+.dupla .palco .say { grid-area: auto; position: absolute; z-index: 1; inset: auto 0 0; display: grid; place-content: center; height: var(--faixa); max-width: none; min-height: 0; padding: 0 16px; background: var(--fundo); text-align: center; }
+.dupla .palco .bola { transform: translate(-40px, -230px); }
+@keyframes espia { 0% { transform: translateX(-130%); } 40%, 65% { transform: translateX(-58%); } }
+@keyframes despede { 0% { transform: none; } }
+@media (max-width: 860px) {
+  :is(.dupla, .despede) { --p: 232px; --meio: calc(50% - 14px); --faixa: 42px; --alto: min(212px, 64vw); }
+  :is(.dupla, .despede).pl { --p: 148px; --faixa: 36px; --alto: 122px; }
+  .dupla .palco .noc { bottom: auto; top: calc(var(--p) - var(--faixa) - .88 * var(--alto)); }
+  .dupla .palco .say { font-size: 17px; line-height: 1.2; }
+}
+@media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
+  :is(.dupla, .despede):not(.calm) .noc { transition: left .4s ease-out, top .4s ease-out, height .4s ease-out; }
+}
+/* Na tela de fora elas ficam na coluna que já era da Nocciola, sem empurrar os botões. */
+.fora .f-lado:is(.dupla, .despede) { --faixa: 48px; --alto: 142px; }
+.fora .f-lado:is(.dupla, .despede) .palco .pis { left: -14px; right: auto; }
+.fora .f-lado.dupla .palco .noc { left: 76px; top: auto; bottom: var(--pe); height: var(--alto); }
+.fora .f-lado.dupla .palco .bola { transform: translate(60px, -230px); }
+.fora .f-lado.dupla .palco .say { right: auto; width: 176px; height: var(--faixa); font-size: 15px; line-height: 1.25; white-space: normal; padding: 0 6px; border-radius: 0 12px 0 0; }
+@media (max-width: 330px) { .dupla .palco .say { font-size: 15px; } }

@@ -1,5 +1,6 @@
 import { juntarPlanos } from './plano.js';
 import { juntarAvisos } from './datas.js';
+import { contador, juntarPistache } from './pistache.js';
 // Regras do app, sem tela e sem rede, para poder testar.
 const MIN = 60e3, DIA = 864e5;
 export const TAMANHOS = [['Pouca', 5], ['Média', 10], ['Muita', 20]];
@@ -13,6 +14,7 @@ export function estadoInicial() {
     comprados: [],
     notas: [], // { id, texto, t, fora }
     avisos: {}, // datas importantes já resolvidas: { id: { f, t } }, em datas.js
+    pistache: contador(), // aparições raras, em pistache.js
     plano: null, // cronograma, em plano.js
     passeio: null, // { c, qs, i, pick, inicio }
     curto: null, // o mesmo, para a tela de fora: não mexe no passeio que ficou aberto dentro
@@ -138,7 +140,7 @@ export function lerArquivo(texto) {
 // Junta o que está neste aparelho com o que veio do servidor, sem perder nada.
 export function juntar(local, remoto) {
   const r = new Map(local.respostas.map(x => [x.id, x]));
-  for (const x of remoto.respostas) r.set(x.id, { ...x, s: true });
+  for (const x of remoto.respostas) r.set(x.id, { ...r.get(x.id), ...x, s: true });
   const notas = new Map(local.notas.map(x => [x.id, x]));
   for (const x of remoto.notas ?? []) if (x.fora || !notas.has(x.id)) notas.set(x.id, x);
   return {
@@ -147,6 +149,7 @@ export function juntar(local, remoto) {
     notas: [...notas.values()].sort((a, b) => a.t - b.t),
     comprados: [...new Set([...local.comprados, ...(remoto.comprados ?? [])])],
     avisos: juntarAvisos(local.avisos, remoto.avisos),
+    pistache: juntarPistache(local.pistache, remoto.pistache),
     plano: juntarPlanos(local.plano, remoto.plano),
     ajustes: (remoto.ajustes?.t ?? -1) > local.ajustes.t ? { ...local.ajustes, ...remoto.ajustes } : local.ajustes,
   };
