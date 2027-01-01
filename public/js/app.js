@@ -1,10 +1,11 @@
-import { BANK, PESOS, PROVAS } from './questoes.js';
+import { BANK, PROVAS } from './questoes.js';
 import { mostrar } from './nocciola.js';
 import * as N from './nucleo.js';
 import * as nuvem from './nuvem.js';
 import * as P from './plano.js';
 import * as TP from './telas-plano.js';
 import { materia, valeu } from './matriz.js';
+import { EDITAL } from './edital.js';
 import * as F from './tela-de-fora.js';
 
 const CHAVE = 'passeio-v1', BLOCO = 5;
@@ -17,8 +18,9 @@ let TODAS, QUESTAO, CONCURSO;
 // As questões da conta vêm primeiro. O texto delas é escapado porque não passa pelo repositório.
 function usarPrivadas(qs) {
   const limpas = qs.map(q => ({ ...q, ...Object.fromEntries(['disciplina', 'enunciado', 'explicacao', 'fonte', 'texto'].map(k => [k, esc(q[k] ?? '')])), alternativas: q.alternativas?.map(esc) }));
-  TODAS = Object.fromEntries(Object.entries(BANK).map(([c, b]) => [c, [...limpas.filter(q => q.c === c), ...b]]));
-  QUESTAO = new Map(Object.values(TODAS).flat().map(q => [q.id, q]));
+  const tudo = Object.fromEntries(Object.entries(BANK).map(([c, b]) => [c, [...limpas.filter(q => q.c === c), ...b]]));
+  TODAS = N.bancos(tudo);
+  QUESTAO = new Map(Object.values(tudo).flat().map(q => [q.id, q]));
   CONCURSO = new Map(Object.entries(TODAS).flatMap(([c, qs]) => qs.map(q => [q.id, c])));
 }
 usarPrivadas([]);
@@ -51,7 +53,7 @@ function guardar() {
 }
 // ---------- cronograma ----------
 const hoje = () => P.diaLocal(Date.now());
-const respondidas = () => E.respostas.flatMap(x => { const q = QUESTAO.get(x.q); return q ? [{ c: CONCURSO.get(x.q), d: q.disciplina, r: x.r }] : []; });
+const respondidas = () => E.respostas.flatMap(x => { const q = QUESTAO.get(x.q); return q && CONCURSO.has(x.q) ? [{ c: CONCURSO.get(x.q), d: q.disciplina, r: x.r }] : []; });
 function emDia() {
   E.plano ??= P.novoPlano(hoje());
   const novo = P.atualizar(E.plano, hoje(), P.criticasDe(respondidas(), E.plano), Date.now());
@@ -63,7 +65,7 @@ function bancoDoPasseio() {
   const qs = banco().filter(q => h.has(q.id) || P.estuda(cfg, materia(q.disciplina)));
   return qs.length ? qs : banco();
 }
-const doBanco = s => ['receita', 'anpd'].filter(c => valeu(s.a, c)).sort((a, b) => valeu(s.a, b) - valeu(s.a, a))
+const doBanco = s => ['enap', 'anpd'].filter(c => valeu(s.a, c)).sort((a, b) => valeu(s.a, b) - valeu(s.a, a))
   .map(c => [c, TODAS[c].filter(q => materia(q.disciplina) === s.a.d)]).find(x => x[1].length);
 const ctxPlano = () => ({ hoje: hoje(), estado: tela.plano, esc, respostas: respondidas(), temQuestoes: s => !!doBanco(s) });
 function ajustar(o) { E.ajustes = { ...E.ajustes, ...o, t: Date.now() }; }
@@ -93,10 +95,11 @@ async function sincronizar() {
 }
 
 // ---------- telas ----------
-const aj = () => E.ajustes, banco = () => TODAS[aj().c];
+// Ajuste guardado quando o outro concurso ainda era a Receita.
+const aj = () => TODAS[E.ajustes.c] ? E.ajustes : { ...E.ajustes, c: 'enap' }, banco = () => TODAS[aj().c];
 const total = () => E.passeio.qs.length;
 const botao = (k, v, t, n) => `<button data-set="${k}" data-val="${v}" aria-pressed="${aj()[k] == v}">${t}${n ? `<br><small style="color:inherit">${n}</small>` : ''}</button>`;
-const concurso = () => `<div class="row" role="group" aria-label="Concurso">${botao('c', 'receita', 'Receita')}${botao('c', 'anpd', 'ANPD')}</div>`;
+const concurso = () => `<div class="row" role="group" aria-label="Concurso">${botao('c', 'enap', 'ENAP')}${botao('c', 'anpd', 'ANPD')}</div>`;
 const contagem = x => `${plu(x.a, 'acerto', 'acertos')}, ${plu(x.e, 'erro', 'erros')}${x.b ? `, ${x.b} em branco` : ''}`;
 const doPasseio = () => E.respostas.filter(x => x.p === E.passeio?.inicio);
 const barra = (p, max = 100) => `<div><i style="width:${p / max * 100}%"></i></div>`;
@@ -195,12 +198,12 @@ ${ce ? '<div class="pe ce"><button data-pick="0">Certo</button><button data-pick
   },
 
   mapa() {
-    const rf = aj().c === 'receita';
-    return ['idle', rf ? 'Farejei onde estão os pontos.' : 'Aqui o edital não conta quantos itens.', `<h2>O que vale mais pontos</h2>${concurso()}
-<p>${rf ? 'Analista-Tributário, banca FGV.' : 'Especialista, Cargo 2 (Direito), banca Cebraspe.'}</p>
-${rf ? `${PESOS.Analista.map(([n, p]) => `<div class="bar"><b><span>${n}</span><span>${String(p).replace('.', ',')}%</span></b>${barra(p, 28)}</div>`).join('')}<small>Parte dos 220 pontos da prova objetiva, pelo edital de 2026.</small>`
-      : `<h3>Parte específica, 70 itens</h3>${['Direito Constitucional', 'Direito Administrativo', 'Proteção de Dados Pessoais', 'Crianças e Adolescentes no Ambiente Digital', 'Direito Digital'].map(x => `<p class="item">${x}</p>`).join('')}<h3>Parte básica, 50 itens</h3>${['Proteção de Dados, Crianças no Ambiente Digital e Plataformas', 'Regulação e Agências Reguladoras', 'Direito Administrativo', 'Língua Portuguesa', 'Ética Pública'].map(x => `<p class="item">${x}</p>`).join('')}<small>Matérias do edital de 2026. Item errado desconta um ponto.</small>`}
-<h3>Provas oficiais para treinar</h3>${PROVAS[aj().c].map(([n, u]) => `<p class="item"><a href="${u}" target="_blank" rel="noopener">${n}</a></p>`).join('')}<small>${rf ? 'A prova é de 2023. Leis tributárias mudaram desde então: confira o texto atual ao corrigir.' : 'A ANPD ainda não tem prova anterior. Esta é a da Anatel de 2024, da mesma banca e com cargo de Direito.'}</small>`];
+    const en = aj().c === 'enap', lista = xs => xs.map(x => `<p class="item">${x}</p>`).join('');
+    return ['idle', en ? 'Precisamos de 48 acertos em 80.' : 'Aqui o edital não conta quantos itens.', `<h2>O que cai na prova</h2>${concurso()}
+<p>${en ? 'Exame Nacional da Advocacia Pública, banca Cebraspe.' : 'Especialista, Cargo 2 (Direito), banca Cebraspe.'}</p>
+${en ? `${lista(['21/03/2027, à tarde, 4 horas.', '80 questões de cinco alternativas. Errar não desconta.', 'Habilita com 48 acertos. São 40 para quem se declara pessoa preta, parda, indígena, quilombola ou com deficiência.', 'Inscrição de 6 a 28/01. Pagamento de R$ 96 até 01/02.'])}<h3>Matérias</h3>${lista(EDITAL.enap.map(d => d.nome))}<small>O edital não diz quantas questões vêm de cada matéria. Confira datas e turno no site da banca.</small>`
+      : `<h3>Parte específica, 70 itens</h3>${lista(['Direito Constitucional', 'Direito Administrativo', 'Proteção de Dados Pessoais', 'Crianças e Adolescentes no Ambiente Digital', 'Direito Digital'])}<h3>Parte básica, 50 itens</h3>${lista(['Proteção de Dados, Crianças no Ambiente Digital e Plataformas', 'Regulação e Agências Reguladoras', 'Direito Administrativo', 'Língua Portuguesa', 'Ética Pública'])}<small>Matérias do edital de 2026. Item errado desconta um ponto.</small>`}
+<h3>${en ? 'Páginas oficiais' : 'Provas oficiais para treinar'}</h3>${PROVAS[aj().c].map(([n, u]) => `<p class="item"><a href="${u}" target="_blank" rel="noopener">${n}</a></p>`).join('')}<small>${en ? 'É a primeira edição do exame: ainda não há prova anterior.' : 'A ANPD ainda não tem prova anterior. Esta é a da Anatel de 2024, da mesma banca e com cargo de Direito.'}</small>`];
   },
 
   plano() {
@@ -376,7 +379,7 @@ document.addEventListener('submit', ev => {
     const s = P.sessoes(E.plano).find(x => x.id === f.dataset.id);
     E.plano = P.registrar(E.plano, s, { min: +v.get('min'), q: +v.get('q'), a: +v.get('a'), obs: v.get('obs') }, Date.now());
   } else if (f.id === 'ajustes-plano') {
-    E.plano = { ...E.plano, cfg: { folga: +v.get('folga'), divisao: v.get('divisao'), receita: v.get('receita'), anpd: v.get('anpd'), fora: v.has('fora'), sem: P.MATERIAS.filter(m => !v.getAll('materia').includes(m)), reforco: v.getAll('reforco') } };
+    E.plano = { ...E.plano, cfg: { folga: +v.get('folga'), divisao: v.get('divisao'), enap: v.get('enap'), anpd: v.get('anpd'), fora: v.has('fora'), sem: P.MATERIAS.filter(m => !v.getAll('materia').includes(m)), reforco: v.getAll('reforco') } };
     tela.plano.sem = 0;
   } else return;
   ev.preventDefault();

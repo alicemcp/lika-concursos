@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BANK } from '../public/js/questoes.js';
+import { bancos } from '../public/js/nucleo.js';
 import { ehTelaDeFora, ampliacao, cabeNaTelaDeFora } from '../public/js/tela-de-fora.js';
 
 const tela = (largura, altura, densidade, toque = true) => ehTelaDeFora({ largura, altura, densidade, toque });
@@ -36,5 +37,5 @@ test('só entra questão curta, e sobra banco para os dois concursos', () => {
   assert.ok(!cabeNaTelaDeFora({ enunciado: 'a\n```\nb\n```' }));
   assert.ok(!cabeNaTelaDeFora({ enunciado: 'x'.repeat(241) }));
   assert.ok(!cabeNaTelaDeFora({ ...curta, alternativas: ['x'.repeat(41)] }));
-  for (const [c, qs] of Object.entries(BANK)) assert.ok(qs.filter(cabeNaTelaDeFora).length >= 100, c);
+  for (const [c, qs] of Object.entries(bancos(BANK))) assert.ok(qs.filter(cabeNaTelaDeFora).length >= 100, c);
 });
