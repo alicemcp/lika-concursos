@@ -60,9 +60,9 @@ export async function sincronizar(ler, gravar, db) {
   db ??= await conectar();
   const respostas = [];
   for (let de = 0; ; de += LOTE) {
-    const parte = certo(await db.from('respostas').select('id,questao_id,resultado,respondida_em')
+    const parte = certo(await db.from('respostas').select('id,questao_id,resultado,respondida_em,marcada')
       .order('respondida_em').order('id').range(de, de + LOTE - 1));
-    respostas.push(...parte.map(x => ({ id: x.id, q: x.questao_id, r: x.resultado, t: Date.parse(x.respondida_em) })));
+    respostas.push(...parte.map(x => ({ id: x.id, q: x.questao_id, r: x.resultado, t: Date.parse(x.respondida_em), ...x.marcada != null && { m: x.marcada } })));
     if (parte.length < LOTE) break;
   }
   const linha = certo(await db.from('progresso').select('dados').maybeSingle());
@@ -72,7 +72,7 @@ export async function sincronizar(ler, gravar, db) {
   for (let de = 0; de < novas.length; de += LOTE) {
     const parte = novas.slice(de, de + LOTE);
     certo(await db.from('respostas').upsert(
-      parte.map(x => ({ id: x.id, questao_id: x.q, resultado: x.r, respondida_em: new Date(x.t).toISOString() })),
+      parte.map(x => ({ id: x.id, questao_id: x.q, resultado: x.r, respondida_em: new Date(x.t).toISOString(), marcada: x.m ?? null })),
       { onConflict: 'id', ignoreDuplicates: true }));
     const ids = new Set(parte.map(x => x.id)), e = ler();
     gravar({ ...e, respostas: e.respostas.map(x => ids.has(x.id) ? { ...x, s: true } : x) });

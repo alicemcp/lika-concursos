@@ -66,12 +66,12 @@ test('semana começa na segunda', () => {
 });
 
 function bancoFalso() {
-  const linhas = new Map(); let prog = null;
+  const linhas = new Map(); let prog = null, colunas = [];
   return {
     linhas,
     from: tab => tab === 'respostas' ? {
-      select() { return this; }, order() { return this; },
-      async range(a, b) { return { data: [...linhas.values()].sort((x, y) => x.respondida_em < y.respondida_em ? -1 : 1).slice(a, b + 1) }; },
+      select(c) { colunas = c.split(','); return this; }, order() { return this; },
+      async range(a, b) { return { data: [...linhas.values()].sort((x, y) => x.respondida_em < y.respondida_em ? -1 : 1).slice(a, b + 1).map(x => Object.fromEntries(colunas.map(c => [c, x[c] ?? null]))) }; },
       async upsert(xs) { for (const x of xs) if (!linhas.has(x.id)) linhas.set(x.id, x); return {}; },
     } : {
       select() { return this; },
@@ -112,6 +112,31 @@ test('a contagem da Pistache vai para a conta', async () => {
   A.e.pistache = { n: 10, estreia: T, ultima: T };
   await A.sync(db); await B.sync(db);
   assert.deepEqual(B.e.pistache, A.e.pistache);
+});
+
+test('a resposta guarda a alternativa marcada, menos em branco', () => {
+  assert.deepEqual(N.responder({ gabarito: 0 }, 2), { r: 'e', m: 2 });
+  assert.deepEqual(N.responder({ gabarito: 0 }, 0), { r: 'a', m: 0 });
+  assert.deepEqual(N.responder({ gabarito: 0 }, -1), { r: 'b' });
+});
+
+test('a alternativa marcada chega ao outro aparelho e resposta antiga continua sem ela', async () => {
+  const db = bancoFalso(), A = aparelho(), B = aparelho();
+  A.e.respostas.push(r('velha', 'en-001', 'e', T), { ...r('nova', 'en-001', 'e', T + 1), m: 0 });
+  await A.sync(db); await B.sync(db);
+  assert.deepEqual(B.e.respostas.map(x => x.m), [undefined, 0]);
+  assert.ok(!('m' in B.e.respostas[0]));
+});
+
+test('o caderno mostra a marcada do último erro, só quando ela foi guardada', () => {
+  const q = { id: 'x', disciplina: 'D', gabarito: 0 }, marcou = rs => N.marcada(q, N.historico(rs).get('x'));
+  const e1 = { ...r('1', 'x', 'e', T), m: 2 }, e2 = { ...r('2', 'x', 'e', T + 1), m: 3 };
+  assert.equal(marcou([e1, e2]), 3);
+  assert.equal(marcou([e1, { ...r('3', 'x', 'a', T + 2), m: 0 }]), 2, 'o acerto depois não apaga');
+  assert.equal(marcou([r('0', 'x', 'e', T)]), undefined, 'resposta antiga');
+  assert.equal(marcou([e1, r('0', 'x', 'e', T + 1)]), undefined, 'não usa a marcada de outro erro');
+  assert.equal(marcou([{ ...e1, m: 0 }]), undefined, 'gabarito corrigido depois');
+  assert.equal(N.erros([q], [e1])[0].m, 2);
 });
 
 test('falha de rede não perde respostas', async () => {

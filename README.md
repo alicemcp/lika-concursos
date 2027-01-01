@@ -12,7 +12,7 @@ Não há etapa de compilação. A pasta `public/` é o site.
 ## Publicar
 
 1. Na Vercel, importar este repositório. O `vercel.json` já define a pasta.
-2. No Supabase, rodar os arquivos de `supabase/migrations/`, em ordem, no SQL Editor.
+2. No Supabase, rodar os arquivos de `supabase/migrations/`, em ordem, no SQL Editor. Migração nova roda antes de publicar o código que depende dela.
 3. Em Authentication, desligar novos cadastros e criar o usuário pelo painel.
 4. Preencher `public/js/config.js` com a URL do projeto e a chave **publishable**. Ela é pública por natureza; quem protege os dados são as regras de acesso do banco. A chave **secret** nunca entra no repositório.
 
@@ -46,7 +46,7 @@ Uma segunda cachorra aparece de vez em quando ao lado da Nocciola. `pistache.js`
 
 ## Questões
 
-Ficam em `public/js/questoes.js`. São autorais, feitas para o ENAP e para o cargo de Especialista, Cargo 2 Direito (ANPD), com base em fontes públicas, sem revisão de professor. O `id` de uma questão nunca muda, porque o histórico depende dele.
+Ficam em `public/js/questoes.js`. São autorais, feitas para o ENAP e para o cargo de Especialista, Cargo 2 Direito (ANPD), com base em fontes públicas, sem revisão de professor. O `id` de uma questão nunca muda, nem a ordem das alternativas, porque o histórico guarda o `id` e a posição da alternativa marcada.
 
 O app já foi preparado para a Receita Federal. As questões dela continuam no arquivo, e as de Constitucional e Administrativo entram no treino do ENAP. O que já foi estudado continua no histórico do plano.
 

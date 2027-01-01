@@ -168,9 +168,10 @@ const botao = (k, v, t, n) => `<button data-set="${k}" data-val="${v}" aria-pres
 const concurso = () => `<div class="row" role="group" aria-label="Concurso">${botao('c', 'enap', 'ENAP')}${botao('c', 'anpd', 'ANPD')}</div>`;
 const contagem = x => `${plu(x.a, 'acerto', 'acertos')}, ${plu(x.e, 'erro', 'erros')}${x.b ? `, ${x.b} em branco` : ''}`;
 const ha = t => { const h = Math.floor((Date.now() - t) / 36e5); return h < 1 ? 'há menos de 1 h' : h < 24 ? `há ${h} h` : `há ${plu(Math.floor(h / 24), 'dia', 'dias')}`; };
-const resposta = q => q.alternativas ? `${'ABCDE'[q.gabarito]}, ${q.alternativas[q.gabarito]}` : ['Certo', 'Errado'][q.gabarito];
-// Questão para ler, sem responder. Fechada mostra um resumo; aberta, tudo.
-const paraLer = (q, chave, nota, certa = '') => `<details data-q="${chave}${q.id}"><summary><span class="soft">${q.disciplina}</span><span class="resumo">${enunciado(q).replace(/<pre[\s\S]*?<\/pre>/g, ' […] ')}</span>${certa}<span class="cnt">${nota}</span></summary>${apoio(q)}${comando(q)}<div class="inteiro">${enunciado(q)}</div>${q.alternativas ? `<ul class="alts">${q.alternativas.map((x, i) => `<li${i === q.gabarito ? ' class="right"' : ''}><b>${'ABCDE'[i]}</b><span>${x}</span></li>`).join('')}</ul>` : ''}<div class="fb"><b>Resposta certa: ${resposta(q)}</b><p>${q.explicacao}</p><small style="color:inherit">${q.fonte}</small></div></details>`;
+const opcao = (q, i) => q.alternativas ? `${'ABCDE'[i]}, ${q.alternativas[i]}` : ['Certo', 'Errado'][i];
+const resposta = q => opcao(q, q.gabarito);
+// Questão para ler, sem responder. Fechada mostra um resumo; aberta, tudo. m: o que ela marcou no último erro, se foi guardado.
+const paraLer = (q, chave, nota, m, certa = '') => `<details data-q="${chave}${q.id}"><summary><span class="soft">${q.disciplina}</span><span class="resumo">${enunciado(q).replace(/<pre[\s\S]*?<\/pre>/g, ' […] ')}</span>${certa}<span class="cnt">${nota}</span></summary>${apoio(q)}${comando(q)}<div class="inteiro">${enunciado(q)}</div>${q.alternativas ? `<ul class="alts">${q.alternativas.map((x, i) => `<li${i === q.gabarito ? ' class="right"' : i === m ? ' class="wrong"' : ''}><b>${'ABCDE'[i]}</b><span>${x}</span></li>`).join('')}</ul>` : ''}<div class="fb">${m != null ? `<p class="marcou"><b>No último erro, você marcou:</b> ${opcao(q, m)}</p>` : ''}<b>Resposta certa: ${resposta(q)}</b><p>${q.explicacao}</p><small style="color:inherit">${q.fonte}</small></div></details>`;
 const CALENDARIO = '<svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-4 32 32)"><rect x="5" y="12" width="54" height="48" rx="9" class="base"/><rect x="5" y="9" width="54" height="47" rx="9" class="capa"/><path d="M9 23h46v23a7 7 0 0 1-7 7H16a7 7 0 0 1-7-7z" class="folha-c"/><path d="M15 28h7v6h-7zM25 28h7v6h-7zM35 28h7v6h-7zM45 28h6v6h-6zM15 37h7v6h-7zM45 37h6v6h-6zM15 46h7v4h-7zM25 46h7v4h-7z" class="dias"/><path d="M26 39l6 6 11-13" class="visto"/><path d="M18 5v10M46 5v10" class="argola"/></g></svg>';
 const REFAZ = 20, MOSTRA = 5;
 const errosAgora = () => N.errosPorPeriodo(N.erros(banco(), E.respostas), tela.periodo, Date.now());
@@ -183,7 +184,7 @@ function meusErros() {
 <button class="go" data-do="refazer">${n === 1 ? 'Refazer a que errei' : n <= REFAZ ? `Refazer as ${n} que errei` : `Refazer ${REFAZ} das ${n}`}</button>
 ${antigos ? `<button class="link" data-periodo="3" aria-pressed="${i === 3}">${i === 3 ? 'Mostrando todos os erros' : `Ver todos os ${grupos[3].length} erros`}</button>` : ''}</section>
 <div><h3>Ver sem responder</h3><p class="soft">Toque na questão para ler tudo e a explicação.</p></div>
-<div class="qs">${ver.map(({ q, t }) => paraLer(q, 'e-', `Errou ${ha(t)}`, `<span class="certa"><b>Certa:</b> ${resposta(q)}</span>`)).join('')}</div>
+<div class="qs">${ver.map(({ q, t, m }) => paraLer(q, 'e-', `Errou ${ha(t)}`, m, `${m != null ? `<span class="certa marcou"><b>Você marcou:</b> ${opcao(q, m)}</span>` : ''}<span class="certa"><b>Certa:</b> ${resposta(q)}</span>`)).join('')}</div>
 ${n > ver.length ? `<button data-do="maisErros">Mostrar mais ${n - ver.length}</button>` : ''}
 <small>Quando você acerta, a questão sai desta lista e continua em Questões respondidas.</small>`;
 }
@@ -271,7 +272,7 @@ ${meusErros()}
 <h3>Por disciplina</h3>
 ${D.map(d => `<div class="bar ${d.s === 0 ? 'foco' : ''}"><b><span>${d.nome}</span><span class="st">${N.SITUACAO[d.s]}</span></b>${barra(d.p)}<small>${d.n ? `${d.p}% de acerto: ` : ''}${contagem(d)}</small></div>`).join('')}
 <label style="font-weight:600">Questões respondidas<select id="disc" style="margin-top:8px"><option value="">Todas as disciplinas</option>${D.map(d => `<option ${d.nome === tela.disc ? 'selected' : ''}>${d.nome}</option>`).join('')}</select></label>
-<div class="qs">${Q.map(q => paraLer(q, 'r-', contagem(h.get(q.id)))).join('')}</div>
+<div class="qs">${Q.map(q => paraLer(q, 'r-', contagem(h.get(q.id)), N.marcada(q, h.get(q.id)))).join('')}</div>
 <small>A disciplina ganha avaliação a partir de 5 respostas: abaixo de 60% pede foco, de 60% a 79% está quase lá e de 80% em diante vai bem. Em branco não conta como erro.</small>`];
   },
 
@@ -464,9 +465,9 @@ document.addEventListener('click', async ev => {
     const p = emCurso();
     if (p.pick != null) return;
     p.pick = +d.pick;
-    const r = N.resultado(QUESTAO.get(p.qs[p.i]), p.pick);
-    E.respostas.push({ id: novoId(), q: p.qs[p.i], r, t: Date.now(), p: p.inicio });
-    if (p.s) E.plano = P.praticar(E.plano, p.s, { r }, Date.now());
+    const x = N.responder(QUESTAO.get(p.qs[p.i]), p.pick);
+    E.respostas.push({ id: novoId(), q: p.qs[p.i], ...x, t: Date.now(), p: p.inicio });
+    if (p.s) E.plano = P.praticar(E.plano, p.s, { r: x.r }, Date.now());
   } else if (d.item) {
     const k = d.item, on = aj().on;
     if (!E.comprados.includes(k)) { E.comprados.push(k); tela.momento = { tipo: 'mimo' }; ajustar({ on: [...on, k] }); }
