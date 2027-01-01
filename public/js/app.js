@@ -7,6 +7,7 @@ import * as TP from './telas-plano.js';
 import { materia, valeu } from './matriz.js';
 import { EDITAL } from './edital.js';
 import * as F from './tela-de-fora.js';
+import * as D from './datas.js';
 
 const CHAVE = 'passeio-v1', BLOCO = 5;
 const $ = (q, e = document) => e.querySelector(q);
@@ -70,6 +71,22 @@ const doBanco = s => ['enap', 'anpd'].filter(c => valeu(s.a, c)).sort((a, b) => 
 const ctxPlano = () => ({ hoje: hoje(), estado: tela.plano, esc, respostas: respondidas(), temQuestoes: s => !!doBanco(s) });
 function ajustar(o) { E.ajustes = { ...E.ajustes, ...o, t: Date.now() }; }
 
+// ---------- datas importantes ----------
+const datas = () => D.datas(E.plano?.cfg);
+const acoesDaData = x => `<div class="row"><a class="botao" href="${x.site}" target="_blank" rel="noopener">Abrir o site</a>${x.fazer ? `<button data-feito="${x.id}">${x.fazer}</button>` : ''}</div>`;
+// Na tela inicial entra um prazo por vez, o mais próximo. Os outros ficam na lista.
+function avisoDaVez() {
+  const xs = datas(), A = D.abertas(xs, hoje(), E.avisos), x = A[0], p = D.proxima(xs, hoje(), E.avisos);
+  const ver = t => `<button class="link" data-go="datas">${t}</button>`;
+  if (!x) return p ? ver(`Próxima data: ${p.titulo}, ${D.falta({ ate: p.inicio ?? (p.fazer ? p.de : p.ate) }, hoje())}`) : '';
+  return `<section class="aviso" aria-label="Data importante"><div class="topo"><p><b>${x.titulo}</b><br>${x.quando}, ${D.falta(x, hoje())}.</p>${ver(A.length > 1 ? `Mais ${A.length - 1}` : 'Todas')}</div>${acoesDaData(x)}</section>`;
+}
+// Na tela de fora só cabe uma linha, então ela avisa na última semana.
+function falaUrgente() {
+  const x = D.abertas(datas(), hoje(), E.avisos)[0];
+  return x && !x.inicio && P.entre(hoje(), x.ate) <= 7 ? `${x.titulo}, ${D.falta(x, hoje())}` : '';
+}
+
 let rodando = false, denovo = false;
 async function sincronizar() {
   if (!nuvem.ligada || !tela.conta) return false;
@@ -89,7 +106,7 @@ async function sincronizar() {
     ok = true;
   } catch { tela.aviso = 'Sem conexão com a conta. O progresso está salvo aqui e será enviado depois.'; }
   rodando = false;
-  if (['home', 'caderno', 'casa', 'plano', 'foraInicio'].includes(vista()) && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) desenhar();
+  if (['home', 'datas', 'caderno', 'casa', 'plano', 'foraInicio'].includes(vista()) && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) desenhar();
   if (denovo) { denovo = false; return sincronizar(); }
   return ok;
 }
@@ -109,7 +126,7 @@ const TELAS = {
   home() {
     const p = E.passeio, dias = N.semana(E.respostas, Date.now()), k = dias.filter(Boolean).length;
     const rev = N.vencidas(banco(), E.respostas, Date.now()), notas = E.notas.filter(n => !n.fora);
-    return ['idle', 'Oi. Uma volta curta já conta.', `<h1>Vamos dar uma volta?</h1>
+    return ['idle', 'Oi. Uma volta curta já conta.', `${avisoDaVez()}<h1>Vamos dar uma volta?</h1>
 ${p ? `<button class="go" data-do="voltar">Continuar: ${p.i + 1} de ${total()}</button><p class="soft">Ou comece outro. Os petiscos já ganhos ficam com você.</p>` : ''}
 ${concurso()}
 <div><p style="font-weight:600;margin-bottom:8px">Quanta energia você tem agora?</p><div class="row en">${N.TAMANHOS.map((e, i) => botao('en', i, e[0], `${e[1]} questões`)).join('')}</div></div>
@@ -118,6 +135,17 @@ ${rev ? `<p class="soft">${plu(rev, 'questão pronta', 'questões prontas')} par
 <div class="week" role="img" aria-label="Dias com passeio nesta semana: ${k}">${['S', 'T', 'Q', 'Q', 'S', 'S', 'D'].map((d, i) => `<div class="${dias[i] ? 'on' : ''}">${d}</div>`).join('')}</div>
 <p class="soft">${k ? `${plu(k, 'dia', 'dias')} com passeio nesta semana. ` : ''}Dia sem passeio não tira nada.</p>
 ${notas.length ? `<details><summary>Coisas que guardei para você (${notas.length})</summary><ul>${notas.map(n => `<li>${esc(n.texto)}</li>`).join('')}</ul><button data-do="limpar">Limpar lista</button></details>` : ''}`];
+  },
+
+  datas() {
+    const xs = datas(), de = s => xs.filter(x => s.includes(D.situacao(x, hoje(), E.avisos)));
+    const vivas = [...D.abertas(xs, hoje(), E.avisos), ...de(['futura'])], velhas = de(['feita', 'passou']);
+    return ['think', 'Eu farejo os prazos.', `<h2>Datas importantes</h2>
+<p>O app avisa na tela inicial. Para o celular avisar com o app fechado, ponha as datas na agenda: o lembrete toca às 9h nos dias finais de cada prazo.</p>
+${vivas.some(x => D.lembrete(x, hoje())) ? `<button class="go" data-do="agenda">Pôr todas na agenda</button><small>Baixa um arquivo. Abra-o e escolha a agenda do celular. Se não abrir, use o link de cada data, abaixo.</small>${tela.agenda ? '<p role="status">Arquivo baixado. Falta abrir e salvar na agenda.</p>' : ''}` : ''}
+${vivas.map(x => { const l = D.linkDaAgenda(x, hoje()), aberta = D.situacao(x, hoje(), E.avisos) === 'aberta'; return `<article class="sessao"><h3>${x.titulo}</h3><p><b>${x.quando}</b>, ${D.falta(x, hoje())}.${!aberta && x.fazer && !x.inicio && !x.depois ? ` Abre em ${x.de.slice(8)}/${x.de.slice(5, 7)}.` : ''}</p><p class="soft">${x.texto}</p>${aberta ? acoesDaData(x) : ''}${l ? `<a class="botao link" href="${esc(l)}" target="_blank" rel="noopener">Pôr no Google Agenda</a>` : ''}</article>`; }).join('') || '<p>Nenhuma data pela frente.</p>'}
+${velhas.length ? `<details><summary>Resolvidas e passadas (${velhas.length})</summary>${velhas.map(x => `<div class="item"><p><b>${x.titulo}</b>, ${D.feita(x, E.avisos) ? 'feito' : 'já passou'}.</p>${D.feita(x, E.avisos) ? `<button class="link" data-feito="${x.id}">Desfazer</button>` : ''}</div>`).join('')}</details>` : ''}
+<small>Os editais chamam estas datas de prováveis. Confira no site da banca antes de cada prazo.</small>`];
   },
 
   questao() {
@@ -177,7 +205,7 @@ ${er ? `<button class="go" data-do="refazer">${er === 1 ? 'Refazer a que errei' 
   // ---------- tela de fora ----------
   foraInicio() {
     const p = E.curto;
-    return ['idle', 'Só questões curtas aqui.', `<div class="miolo"><h1>Uma voltinha de 5?</h1>${concurso()}
+    return ['idle', falaUrgente() || 'Só questões curtas aqui.', `<div class="miolo"><h1>Uma voltinha de 5?</h1>${concurso()}
 ${p ? `<button class="go" data-do="seguirCurto">Continuar: ${p.i + 1} de ${p.qs.length}</button><button data-do="curto">Começar outra</button>` : '<button class="go" data-do="curto">Começar</button>'}
 <button class="link" data-do="inteiro">Abrir o app completo</button></div>`, 'f-lado'];
   },
@@ -303,6 +331,12 @@ const ACOES = {
     tela.rascunho = ''; tela.v = 'questao';
   },
   limpar() { E.notas = E.notas.map(n => ({ id: n.id, t: n.t, texto: '', fora: true })); sincronizar(); },
+  agenda() {
+    const a = document.createElement('a'), url = URL.createObjectURL(new Blob([D.arquivoDaAgenda(datas(), hoje(), E.avisos)], { type: 'text/calendar' }));
+    a.href = url; a.download = 'datas-da-nocciola.ics'; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 60e3);
+    tela.agenda = true;
+  },
   calma() { ajustar({ calm: !aj().calm }); },
   async sair() {
     if (!await sincronizar()) { tela.aviso = 'Não deu para enviar tudo ainda. Tente sair quando a conexão voltar.'; return; }
@@ -329,6 +363,7 @@ document.addEventListener('click', async ev => {
     ajustar({ c });
     abrir(N.montarPasseio(qs, E.respostas, N.TAMANHOS[aj().en][1], Date.now()));
   }
+  else if (d.feito) { E.avisos = { ...E.avisos, [d.feito]: { f: !E.avisos[d.feito]?.f, t: Date.now() } }; sincronizar(); }
   else if (d.set) ajustar({ [d.set]: d.set === 'en' ? +d.val : d.val });
   else if (d.do) await ACOES[d.do]();
   else if (d.pick != null) {
@@ -346,8 +381,8 @@ document.addEventListener('click', async ev => {
     sincronizar();
   } else return;
   guardar();
-  desenhar(!!(d.go || d.pick || d.praticar || d.plano === 'aba' || (d.do && d.do !== 'calma')));
-  const mesmo = d.set ? `[data-set="${d.set}"][data-val="${d.val}"]` : d.item ? `[data-item="${d.item}"]` : d.do === 'calma' ? '[data-do=calma]' : d.plano ? `[data-plano="${d.plano}"][data-val="${d.val}"]` : d.semana ? `[data-semana="${d.semana}"]` : d.st ? `[data-st="${d.st}"][data-id="${CSS.escape(d.id)}"]` : '';
+  desenhar(!!(d.go || d.pick || d.praticar || d.plano === 'aba' || d.feito || (d.do && !['calma', 'agenda'].includes(d.do))));
+  const mesmo = d.set ? `[data-set="${d.set}"][data-val="${d.val}"]` : d.item ? `[data-item="${d.item}"]` : ['calma', 'agenda'].includes(d.do) ? `[data-do=${d.do}]` : d.plano ? `[data-plano="${d.plano}"][data-val="${d.val}"]` : d.semana ? `[data-semana="${d.semana}"]` : d.st ? `[data-st="${d.st}"][data-id="${CSS.escape(d.id)}"]` : '';
   if (mesmo) $(mesmo)?.focus({ preventScroll: true });
 });
 document.addEventListener('input', ev => {
