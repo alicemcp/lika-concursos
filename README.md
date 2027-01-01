@@ -26,6 +26,8 @@ Sem o passo 4, o app funciona e guarda o progresso só no navegador.
 - `plano.js`: gera as sessões de 28/12/2026 até as provas, seis dias por semana, e refaz o que ficou para trás. O progresso fica na coluna `progresso.dados`, sem tabela nova.
 - `telas-plano.js`: as telas Hoje, Agenda, Painel e Matriz.
 
+O botão de praticar de cada bloco abre um passeio com as questões que faltam para a meta. Cada resposta e o tempo na tela entram sozinhos no registro do bloco. Chegar à meta conclui blocos de questões e de revisão; a teoria só fecha com um toque, porque o app não sabe se ela foi estudada. O formulário do bloco é para o que foi feito fora do app.
+
 As horas seguem os pontos de cada matéria nas duas provas. Dentro da matéria, o que mais caiu na banca leva mais tempo. Uma matéria pode ter reforço: o dobro das horas, tiradas das que têm mais tempo. Português começa fora do estudo. Dá para religar em Plano, Agenda, Ajustar o cronograma, onde também mudam a folga e a divisão das horas.
 
 As datas das provas são as prováveis e mudam em Plano, Agenda, Ajustar o cronograma.

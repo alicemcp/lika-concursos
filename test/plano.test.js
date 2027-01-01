@@ -219,3 +219,36 @@ test('plano da época da Receita vira ENAP sem perder o que foi estudado', () =>
   for (let x = hoje; x < P.fim(n.cfg); x = P.somar(x, 1)) assert.equal(horas(ss, y => y.d === x), P.util(x, n.cfg) ? 4 : 0, x);
   assert.equal(P.atualizar(n, hoje, nada, 10), n);
 });
+
+test('passeio aberto do plano registra questões, acertos e tempo sozinho', () => {
+  let p = P.novoPlano(D0);
+  const s = P.sessoes(p).find(x => x.k === 'q'), n = P.meta(s), ler = () => P.sessoes(p).find(x => x.id === s.id);
+  const responder = (r, seg = 30) => { p = P.praticar(p, s, { seg }, 5); p = P.praticar(p, s, { r }, 5); };
+  p = P.praticar(p, s, { seg: 10 }, 5);
+  assert.equal(ler().r, null, 'abrir sem responder não marca nada');
+  responder('a', 20); responder('e'); responder('b');
+  assert.equal(ler().r.st, 'p');
+  assert.deepEqual([ler().r.pq, ler().r.pa, ler().r.pe, ler().r.seg, ler().r.min], [3, 1, 1, 90, 2]);
+  assert.equal(P.faltamNaMeta(s, ler().r), n - 3);
+  assert.equal(P.painel(p, s.d, null, []).questoes, 0, 'o painel conta o passeio pelas respostas, não duas vezes');
+  for (let i = 3; i < n; i++) responder('a');
+  assert.equal(ler().r.st, 'c');
+  assert.equal(ler().r.min, Math.round(n / 2));
+  p = P.registrar(p, s, { min: 60 }, 6);
+  responder('a', 60);
+  assert.equal(ler().r.min, 61, 'o tempo anotado à mão não se perde');
+  assert.equal(P.faltamNaMeta(s, ler().r), 0);
+});
+
+test('praticar não conclui a teoria, e concluir à mão aproveita o tempo medido', () => {
+  let p = P.novoPlano(D0);
+  const t = P.sessoes(p).find(x => x.k === 't'), q = P.sessoes(p).find(x => x.k === 'q');
+  for (let i = 0; i < P.meta(t); i++) p = P.praticar(p, t, { r: 'a', seg: 60 }, 5);
+  const x = P.sessoes(p).find(y => y.id === t.id);
+  assert.equal(x.r, null); assert.equal(x.pratica.pq, P.meta(t));
+  assert.deepEqual(P.atualizar(p, D0, nada, 6).s, p.s, 'praticar hoje não refaz o cronograma');
+  p = P.registrar(p, t, { st: 'c' }, 7);
+  assert.equal(p.r[t.id].min, t.h * 60);
+  p = P.registrar(P.praticar(p, q, { r: 'e', seg: 600 }, 8), q, { st: 'c' }, 9);
+  assert.equal(p.r[q.id].min, 10);
+});

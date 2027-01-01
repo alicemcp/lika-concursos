@@ -108,7 +108,7 @@ export function gerar(cfg, desde, antes = [], reg = {}, criticas = new Set()) {
   for (const s of [...antes].sort((x, y) => x.d < y.d ? -1 : 1)) {
     const r = reg[idDe(s)], e = est.get(s.u);
     if (!e) continue;
-    const h = !r && s.d === somar(desde, -1) && s.aberta ? s.h : vistas(s, r);
+    const h = !r?.st && s.d === somar(desde, -1) && s.aberta ? s.h : vistas(s, r);
     if (h) { e.ultimo = s.d; if (s.k === 't') e.feita += h; else e.vezes++; }
     if (h < s.h && s.k !== 't') e.perdida = true;
     else if (h && s.k !== 't') e.perdida = false;
@@ -199,7 +199,7 @@ export function novoPlano(hoje, cfg = ajustesPadrao()) {
 export function sessoes(p) {
   const m = new Map(abrir(p).map(s => [idDe(s), s]));
   for (const x of Object.values(p.r)) if (x.st && !m.has(idDe(x))) m.set(idDe(x), { d: x.d, u: x.u, k: x.k, h: x.h });
-  return [...m].filter(([, s]) => ASSUNTO.has(s.u)).map(([id, s]) => ({ ...s, id, a: ASSUNTO.get(s.u), r: p.r[id]?.st ? p.r[id] : null })).sort((x, y) => x.d < y.d ? -1 : x.d > y.d ? 1 : 0);
+  return [...m].filter(([, s]) => ASSUNTO.has(s.u)).map(([id, s]) => ({ ...s, id, a: ASSUNTO.get(s.u), r: p.r[id]?.st ? p.r[id] : null, pratica: p.r[id]?.pq ? p.r[id] : null })).sort((x, y) => x.d < y.d ? -1 : x.d > y.d ? 1 : 0);
 }
 export const pendentes = (ss, hoje) => ss.filter(s => s.a.classe !== 'receita' && (s.r ? s.r.st !== 'c' : s.d < hoje));
 
@@ -227,13 +227,30 @@ export function atualizar(p, hoje, criticas, agora) {
 export function registrar(p, s, dados, agora) {
   const id = idDe(s), velho = p.r[id];
   const r = { d: s.d, u: s.u, k: s.k, h: s.h, st: null, min: 0, q: 0, a: 0, obs: '', ...velho, ...dados, t: agora };
-  if (dados.st && dados.min == null) r.min = dados.st === 'c' ? s.h * 60 : dados.st === 'p' ? s.h * 30 : 0;
+  // Sem tempo anotado, vale o que o passeio mediu; se não houve passeio, o planejado. A teoria é lida fora do app: vale o planejado.
+  const medido = s.k !== 't' && r.pq ? r.seg / 60 : null;
+  if (dados.st && dados.min == null) r.min = dados.st === 'n' ? 0 : medido ?? s.h * (dados.st === 'c' ? 60 : 30);
   r.min = Math.min(600, Math.max(0, Math.round(r.min) || 0));
   r.q = Math.min(500, Math.max(0, Math.round(r.q) || 0));
   r.a = Math.min(r.q, Math.max(0, Math.round(r.a) || 0));
   r.obs = String(r.obs).slice(0, 300);
   return { ...p, r: { ...p.r, [id]: r } };
 }
+
+// Passeio aberto a partir de uma sessão. Cada resposta ('a', 'e' ou 'b') e o tempo na tela entram sozinhos no registro.
+// pq, pa, pe e seg ficam separados de q e a, que são as questões de fora do app: o painel já conta as do passeio pelas respostas.
+// Chegar à meta conclui questões e revisão. Teoria não, porque o app não sabe se ela foi estudada.
+export function praticar(p, s, { r: res, seg = 0 }, agora) {
+  const v = p.r[idDe(s)] ?? {}, conta = (k, sim) => (v[k] ?? 0) + (sim ? 1 : 0);
+  const dados = { pq: conta('pq', res), pa: conta('pa', res === 'a'), pe: conta('pe', res === 'e'), seg: (v.seg ?? 0) + Math.max(0, seg) };
+  if (s.k !== 't' && dados.pq) {
+    dados.st = v.st === 'c' || dados.pq >= meta(s) ? 'c' : 'p';
+    // Soma só o tempo novo, para não apagar o que foi anotado à mão.
+    dados.min = Math.round(dados.seg / 60) + (v.st ? v.min - Math.round((v.pq ? v.seg : 0) / 60) : 0);
+  }
+  return registrar(p, s, dados, agora);
+}
+export const faltamNaMeta = (s, r) => Math.max(0, Math.ceil(meta(s)) - (r?.pq ?? 0));
 
 // Dois aparelhos: vale o cronograma mais recente, e os registros se somam.
 export function juntarPlanos(a, b) {
