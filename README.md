@@ -1,6 +1,6 @@
 # Passeio com a Nocciola
 
-App de estudo para o ENAP, Exame Nacional da Advocacia Pública, e o concurso da ANPD, os dois do Cebraspe. São passeios de 5, 10 ou 20 questões, com parada a cada 5, caderno de respostas por disciplina e revisão em 3, 7, 16 e 35 dias. Questão errada volta depois de 10 minutos.
+App de estudo para o ENAP, Exame Nacional da Advocacia Pública, e o concurso da ANPD, os dois do Cebraspe. São passeios de 5, 10 ou 20 questões, com parada a cada 5, caderno de respostas por disciplina, erros das últimas 24 horas, 7 e 30 dias para reler ou refazer, e revisão em 3, 7, 16 e 35 dias. Questão errada volta depois de 10 minutos.
 
 Não há etapa de compilação. A pasta `public/` é o site.
 
