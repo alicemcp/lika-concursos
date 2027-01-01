@@ -164,8 +164,8 @@ const errosAgora = () => N.errosPorPeriodo(N.erros(banco(), E.respostas), tela.p
 function meusErros() {
   const { i, grupos, lista } = errosAgora(), n = lista.length, ver = tela.todosErros ? lista : lista.slice(0, MOSTRA);
   if (!n) return '<section class="sessao"><h3>Meus erros</h3><p>Nenhum erro esperando por você.</p></section>';
-  return `<section class="sessao"><h3>Meus erros</h3><p class="soft">Escolha quando você errou.</p>
-<div class="row en" role="group" aria-label="Quando errei">${N.PERIODOS.map(([nome], k) => `<button data-periodo="${k}" aria-pressed="${k === i}" ${grupos[k].length ? '' : 'disabled'}>${nome}<br><b>${grupos[k].length}</b></button>`).join('')}</div>
+  return `<section class="sessao erros"><div><h3>Meus erros</h3><p class="soft">Escolha quando você errou.</p></div>
+<div class="periodos" role="group" aria-label="Quando errei">${N.PERIODOS.map(([nome], k) => `<button data-periodo="${k}" aria-pressed="${k === i}" ${grupos[k].length ? '' : 'disabled'}><span>${nome}</span> <b>${grupos[k].length}</b></button>`).join('')}</div>
 <button class="go" data-do="refazer">${n === 1 ? 'Refazer a que errei' : n <= REFAZ ? `Refazer as ${n} que errei` : `Refazer ${REFAZ} das ${n}`}</button></section>
 <div><h3>Ver sem responder</h3><p class="soft">Toque na questão para ler tudo e a explicação.</p></div>
 <div class="qs">${ver.map(({ q, t }) => paraLer(q, 'e-', `Errou ${ha(t)}`, `<span class="certa"><b>Certa:</b> ${resposta(q)}</span>`)).join('')}</div>
