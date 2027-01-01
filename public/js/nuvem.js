@@ -77,8 +77,8 @@ export async function sincronizar(ler, gravar, db) {
     const ids = new Set(parte.map(x => x.id)), e = ler();
     gravar({ ...e, respostas: e.respostas.map(x => ids.has(x.id) ? { ...x, s: true } : x) });
   }
-  const { notas, comprados, ajustes, plano, avisos } = ler();
-  const dados = { notas, comprados, ajustes, plano, avisos };
+  const { notas, comprados, ajustes, plano, avisos, pistache } = ler();
+  const dados = { notas, comprados, ajustes, plano, avisos, pistache };
   if (JSON.stringify(dados) !== JSON.stringify(linha?.dados)) {
     certo(await db.from('progresso').upsert({ dados }, { onConflict: 'user_id' }));
   }

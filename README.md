@@ -38,6 +38,10 @@ As datas das provas são as prováveis e mudam em Plano, Agenda, Ajustar o crono
 
 No celular que dobra, fechado, o app troca sozinho para um modo curto: 5 questões sem texto de apoio, tabela ou enunciado longo. As regras estão em `tela-de-fora.js`. A letra cresce até a questão ocupar o espaço. As respostas são as mesmas do app; só o passeio em andamento é separado, para não perder o que ficou aberto dentro.
 
+## Pistache
+
+Uma segunda cachorra aparece de vez em quando ao lado da Nocciola. `pistache.js` define os momentos, as chances e o intervalo mínimo de sete dias entre os sorteios. Ela nunca entra na tela de questão. Sete toques seguidos no pingente da Nocciola a chamam na hora. As imagens ficam em `img/pistache/` e só são baixadas quando ela aparece.
+
 ## Questões
 
 Ficam em `public/js/questoes.js`. São autorais, feitas para o ENAP e para o cargo de Especialista, Cargo 2 Direito (ANPD), com base em fontes públicas, sem revisão de professor. O `id` de uma questão nunca muda, porque o histórico depende dele.

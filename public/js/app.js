@@ -1,5 +1,5 @@
 import { BANK, PROVAS } from './questoes.js';
-import { mostrar } from './nocciola.js';
+import { mostrar, buscarPistache } from './nocciola.js';
 import * as N from './nucleo.js';
 import * as nuvem from './nuvem.js';
 import * as P from './plano.js';
@@ -8,6 +8,7 @@ import { materia, valeu } from './matriz.js';
 import { EDITAL } from './edital.js';
 import * as F from './tela-de-fora.js';
 import * as D from './datas.js';
+import * as X from './pistache.js';
 
 const CHAVE = 'passeio-v1', BLOCO = 5;
 const $ = (q, e = document) => e.querySelector(q);
@@ -86,6 +87,42 @@ function falaUrgente() {
   const x = D.abertas(datas(), hoje(), E.avisos)[0];
   return x && !x.inicio && P.entre(hoje(), x.ate) <= 7 ? `${x.titulo}, ${D.falta(x, hoje())}` : '';
 }
+
+// ---------- visita rara, em pistache.js ----------
+const FICA = 7000, SAI = 450;
+let dupla = null, pedido = 0, relogio, saudada = '';
+const quieta = () => aj().calm || matchMedia('(prefers-reduced-motion: reduce)').matches;
+const espera = ms => new Promise(ok => setTimeout(ok, ms));
+async function convidar(momento) {
+  const onde = vista();
+  if (dupla || !X.podeAparecer(onde)) return;
+  const cena = X.escolher(momento, { estado: E.pistache, agora: Date.now(), hoje: hoje(), provas: { ...P.ajustesPadrao(), ...E.plano?.cfg } });
+  if (!cena) return;
+  const meu = ++pedido;
+  let src;
+  try { [src] = await Promise.all([buscarPistache(X.CENAS[cena].pistache), momento.tipo !== 'segredo' && !quieta() && espera(700)]); } catch { return; }
+  if (dupla || meu !== pedido || vista() !== onde) return;
+  dupla = { cena, src, vista: onde, saindo: false };
+  E.pistache = X.registrar(E.pistache, cena, Date.now());
+  if (momento.tipo === 'inicio') saudada = hoje();
+  guardar();
+  pintar();
+  // Com menos movimento, ela fica parada até a tela mudar.
+  if (!quieta()) relogio = setTimeout(() => { dupla.saindo = true; pintar(); relogio = setTimeout(() => { dupla = null; pintar(); }, SAI); }, FICA);
+}
+// Na véspera e no dia da prova, uma vez a cada abertura do app.
+function saudar() { if (saudada !== hoje() && ['home', 'foraInicio'].includes(vista())) convidar({ tipo: 'inicio' }); }
+
+// O segredo: sete toques seguidos no pingente. Na tela de fora o palco fica atrás do resto, por isso vale a posição do toque.
+let toques = 0, ultimoToque = 0;
+document.addEventListener('click', ev => {
+  if (!X.podeAparecer(vista()) || ev.target.closest('button, a, input, label, summary') || !(fora() || ev.target.closest('.palco'))) return;
+  const r = $('.pingente').getBoundingClientRect();
+  if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) return;
+  toques = ev.timeStamp - ultimoToque < 1500 ? toques + 1 : 1;
+  ultimoToque = ev.timeStamp;
+  if (toques >= 7) { toques = 0; convidar({ tipo: 'segredo' }); }
+});
 
 let rodando = false, denovo = false;
 async function sincronizar() {
@@ -263,15 +300,27 @@ function encaixar() {
   }
 }
 
+// A parte de cima da tela: a Nocciola, a fala e, raramente, a visita. Separada para não refazer o resto.
+let cenario;
+function pintar() {
+  const { st, fala, on, classes } = cenario, duas = dupla && !dupla.saindo && X.CENAS[dupla.cena];
+  document.body.className = `${classes}${dupla ? dupla.saindo ? ' despede' : ' dupla' : ''}`;
+  $('#fala').textContent = duas ? duas.fala : fala;
+  mostrar($('#nocciola'), duas ? duas.nocciola : st, on);
+  const pis = $('#pistache');
+  if (dupla) { pis.src = dupla.src; pis.alt = X.descricao(dupla.cena); } else { pis.removeAttribute('src'); pis.alt = ''; }
+}
+
 function desenhar(focar) {
   const [st, fala, html, arranjo = ''] = TELAS[vista()]();
+  if (dupla && dupla.vista !== vista()) { clearTimeout(relogio); dupla = null; }
   document.documentElement.classList.toggle('fora', fora());
-  document.body.className = `${aj().calm ? 'calm ' : ''}${fora() ? arranjo : tela.v === 'questao' ? 's' : tela.v === 'caderno' ? 'c' : tela.v === 'plano' ? 'pl' : ''}`;
+  const classes = `${aj().calm ? 'calm ' : ''}${fora() ? arranjo : tela.v === 'questao' ? 's' : tela.v === 'caderno' ? 'c' : tela.v === 'plano' ? 'pl' : ''}`;
   const n = N.petiscos(E), on = aj().on.filter(k => E.comprados.includes(k)), d = emCurso()?.pick != null;
   $('#treats').innerHTML = `${n}<em> ${n === 1 ? 'petisco' : 'petiscos'}</em>`;
   const dica = fala || (!d ? 'Uma de cada vez. Estou aqui.' : st === 'happy' ? 'Boa! Petisco para nós duas.' : st === 'ops' ? 'Opa! Agora a gente sabe. Petisco igual.' : 'Tudo bem pular. Petisco igual.');
-  $('#fala').textContent = dica;
-  mostrar($('#nocciola'), st, on);
+  cenario = { st, fala: dica, on, classes };
+  pintar();
   $('#app').innerHTML = `${tela.erro ? `<p role="alert" class="fb n">${tela.erro}</p>` : ''}${html}`;
   document.querySelectorAll('nav [data-go]').forEach(b => b.setAttribute('aria-pressed', b.dataset.go === tela.v));
   encaixar();
@@ -301,6 +350,7 @@ const ACOES = {
   terminar() {
     const r = doPasseio(), n = k => r.filter(x => x.r === k).length;
     tela.fim = { c: E.passeio.c, n: r.length, a: n('a'), e: n('e') };
+    if (r.length) { E.pistache = X.contarPasseio(E.pistache); tela.momento = { tipo: 'fim', tamanho: total(), ...tela.fim }; }
     E.passeio = null; tela.v = 'fim';
     sincronizar();
   },
@@ -318,13 +368,14 @@ const ACOES = {
   pararCurto() {
     const r = E.respostas.filter(x => x.p === E.curto.inicio);
     tela.fimCurto = { n: r.length, a: r.filter(x => x.r === 'a').length };
+    if (r.length) { E.pistache = X.contarPasseio(E.pistache); tela.momento = { tipo: 'fim', tamanho: E.curto.qs.length, ...tela.fimCurto }; }
     E.curto = null; tela.fora = 'foraFim';
     sincronizar();
   },
   inteiro() { tela.inteiro = true; },
   voltar() { tela.v = 'questao'; },
   anotar() { tela.v = 'nota'; },
-  pausar() { tela.v = 'pausa'; sincronizar(); },
+  pausar() { tela.v = 'pausa'; tela.momento = { tipo: 'pausa' }; sincronizar(); },
   guardarNota() {
     const texto = tela.rascunho.trim();
     if (texto) E.notas.push({ id: novoId(), texto, t: Date.now() });
@@ -351,7 +402,7 @@ document.addEventListener('click', async ev => {
   if (!b || b.disabled) return;
   const d = b.dataset;
   if (b.type === 'submit' && b.form) return;
-  if (d.go) { tela.v = d.go; tela.mimo = ''; }
+  if (d.go) { if (d.go === 'casa' && tela.v !== 'casa') tela.momento = { tipo: 'casa' }; tela.v = d.go; tela.mimo = ''; }
   else if (d.plano) { tela.plano = { ...tela.plano, [d.plano]: d.val, ...d.plano === 'mc' ? { classe: '', mat: '' } : {} }; }
   else if (d.semana != null) tela.plano.sem = +d.semana && tela.plano.sem + +d.semana;
   else if (d.st) {
@@ -373,7 +424,7 @@ document.addEventListener('click', async ev => {
     E.respostas.push({ id: novoId(), q: p.qs[p.i], r: N.resultado(QUESTAO.get(p.qs[p.i]), p.pick), t: Date.now(), p: p.inicio });
   } else if (d.item) {
     const k = d.item, on = aj().on;
-    if (!E.comprados.includes(k)) { E.comprados.push(k); ajustar({ on: [...on, k] }); }
+    if (!E.comprados.includes(k)) { E.comprados.push(k); tela.momento = { tipo: 'mimo' }; ajustar({ on: [...on, k] }); }
     else ajustar({ on: on.includes(k) ? on.filter(x => x !== k) : [...on, k] });
     tela.mimo = aj().on.includes(k) ? k : '';
     // No celular ela fica no topo da tela: sobe para mostrar o mimo novo.
@@ -384,6 +435,9 @@ document.addEventListener('click', async ev => {
   desenhar(!!(d.go || d.pick || d.praticar || d.plano === 'aba' || d.feito || (d.do && !['calma', 'agenda'].includes(d.do))));
   const mesmo = d.set ? `[data-set="${d.set}"][data-val="${d.val}"]` : d.item ? `[data-item="${d.item}"]` : ['calma', 'agenda'].includes(d.do) ? `[data-do=${d.do}]` : d.plano ? `[data-plano="${d.plano}"][data-val="${d.val}"]` : d.semana ? `[data-semana="${d.semana}"]` : d.st ? `[data-st="${d.st}"][data-id="${CSS.escape(d.id)}"]` : '';
   if (mesmo) $(mesmo)?.focus({ preventScroll: true });
+  const { momento } = tela;
+  tela.momento = null;
+  if (momento) convidar(momento); else saudar();
 });
 document.addEventListener('input', ev => {
   const t = ev.target;
@@ -445,7 +499,7 @@ document.addEventListener('submit', async ev => {
   }
 });
 addEventListener('online', sincronizar);
-document.addEventListener('visibilitychange', () => { if (document.hidden) sincronizar(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) sincronizar(); else saudar(); });
 
 // Abrir ou fechar o celular troca de modo na hora, sem perder o lugar em nenhum dos dois.
 function medir() {
@@ -459,10 +513,11 @@ function medir() {
   tela.inteiro = false;
   return true;
 }
-addEventListener('resize', () => { if (medir()) { guardar(); desenhar(); } else encaixar(); });
+addEventListener('resize', () => { if (medir()) { guardar(); desenhar(); saudar(); } else encaixar(); });
 document.fonts?.addEventListener('loadingdone', encaixar);
 
 carregar();
 medir();
 desenhar();
+saudar();
 if (nuvem.ligada) nuvem.usuario().then(u => { tela.conta = u; return sincronizar(); }).catch(() => {});

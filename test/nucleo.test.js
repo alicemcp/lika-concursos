@@ -100,6 +100,20 @@ test('dois aparelhos chegam ao mesmo progresso', async () => {
   assert.ok(B.e.notas.every(n => n.fora));
 });
 
+test('sincronizar no meio do passeio não solta as respostas dele', async () => {
+  const db = bancoFalso(), A = aparelho();
+  A.e.respostas.push({ ...r('a', 'rf-001', 'a', T), p: 'passeio-1' });
+  await A.sync(db); await A.sync(db);
+  assert.equal(A.e.respostas[0].p, 'passeio-1');
+});
+
+test('a contagem da Pistache vai para a conta', async () => {
+  const db = bancoFalso(), A = aparelho(), B = aparelho();
+  A.e.pistache = { n: 10, estreia: T, ultima: T };
+  await A.sync(db); await B.sync(db);
+  assert.deepEqual(B.e.pistache, A.e.pistache);
+});
+
 test('falha de rede não perde respostas', async () => {
   const A = aparelho(); A.e.respostas.push(r('a', 'rf-001', 'a', T));
   await assert.rejects(A.sync({ from: () => ({ select() { return this; }, order() { return this; }, range: async () => ({ error: new Error('rede') }) }) }));
