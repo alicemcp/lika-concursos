@@ -1,7 +1,2125 @@
 // Questões autorais, conferidas em fontes públicas, sem revisão de professor.
 // O id nunca muda: o histórico de respostas depende dele.
-// receita: 5 alternativas. anpd: 0 = certo, 1 = errado.
+// enap e receita: 5 alternativas. anpd: 0 = certo, 1 = errado.
+// As da Receita saíram do treino, menos as de Constitucional e Administrativo, que servem ao ENAP (bancos, em nucleo.js).
 export const BANK = {
+  enap: [
+    {
+      "id": "en-001",
+      "disciplina": "Direito Processual Civil",
+      "enunciado": "Citada em ação pelo procedimento comum, sem prazo próprio em lei, a União tem para contestar:",
+      "alternativas": [
+        "30 dias úteis.",
+        "15 dias úteis.",
+        "15 dias corridos.",
+        "30 dias corridos.",
+        "60 dias úteis."
+      ],
+      "gabarito": 0,
+      "explicacao": "O prazo comum é de 15 dias, a Fazenda conta em dobro e os prazos processuais correm em dias úteis.",
+      "fonte": "CPC, arts. 183, 219 e 335"
+    },
+    {
+      "id": "en-002",
+      "disciplina": "Direito Processual Civil",
+      "enunciado": "O prazo em dobro da Fazenda Pública NÃO se aplica quando:",
+      "alternativas": [
+        "há litisconsórcio com particular.",
+        "o ato é um recurso.",
+        "o réu é uma autarquia.",
+        "a lei fixa prazo próprio para o ente.",
+        "o processo é eletrônico."
+      ],
+      "gabarito": 3,
+      "explicacao": "Autarquias também têm o benefício, e ele vale em autos eletrônicos. A exceção é o prazo que a lei já fixa de forma expressa para o ente público.",
+      "fonte": "CPC, art. 183, § 2º"
+    },
+    {
+      "id": "en-003",
+      "disciplina": "Direito Processual Civil",
+      "enunciado": "A remessa necessária é dispensada, para a União, quando o valor certo e líquido da condenação é inferior a:",
+      "alternativas": [
+        "500 salários mínimos.",
+        "1.000 salários mínimos.",
+        "200 salários mínimos.",
+        "60 salários mínimos.",
+        "100 salários mínimos."
+      ],
+      "gabarito": 1,
+      "explicacao": "São 1.000 para a União, 500 para estados e capitais e 100 para os demais municípios.",
+      "fonte": "CPC, art. 496, § 3º"
+    },
+    {
+      "id": "en-004",
+      "disciplina": "Direito Processual Civil",
+      "enunciado": "Um juiz condena a União em sentença fundada em súmula de tribunal superior. A União não apela. A remessa necessária:",
+      "alternativas": [
+        "só cabe se houver multa.",
+        "é obrigatória em qualquer valor.",
+        "depende de pedido do autor.",
+        "vai direto ao tribunal superior.",
+        "é dispensada."
+      ],
+      "gabarito": 4,
+      "explicacao": "A lei dispensa o reexame quando a sentença segue súmula de tribunal superior, repetitivo, IRDR, IAC ou orientação vinculante do próprio ente.",
+      "fonte": "CPC, art. 496, § 4º"
+    },
+    {
+      "id": "en-005",
+      "disciplina": "Direito Processual Civil",
+      "enunciado": "No cumprimento de sentença que a condena a pagar quantia, a Fazenda Pública é intimada para:",
+      "alternativas": [
+        "pagar em 15 dias, sob multa de 10%.",
+        "embargar em 15 dias.",
+        "impugnar em 30 dias.",
+        "indicar bens à penhora em 5 dias.",
+        "pagar em 3 dias."
+      ],
+      "gabarito": 2,
+      "explicacao": "A Fazenda não é intimada para pagar, porque seu pagamento segue precatório ou RPV. Por isso, a multa de 10% também não se aplica.",
+      "fonte": "CPC, arts. 534, § 2º, e 535"
+    },
+    {
+      "id": "en-006",
+      "disciplina": "Direito Processual Civil",
+      "enunciado": "Em regra, o teto da requisição de pequeno valor contra a União é de:",
+      "alternativas": [
+        "30 salários mínimos.",
+        "60 salários mínimos.",
+        "100 salários mínimos.",
+        "20 salários mínimos.",
+        "40 salários mínimos."
+      ],
+      "gabarito": 1,
+      "explicacao": "O teto federal é o mesmo valor que define a competência do Juizado Especial Federal.",
+      "fonte": "Lei 10.259/2001, arts. 3º e 17, § 1º"
+    },
+    {
+      "id": "en-007",
+      "disciplina": "Direito Processual Civil",
+      "enunciado": "Nas causas do Juizado Especial Federal, a União tem prazo:",
+      "alternativas": [
+        "em quádruplo para contestar.",
+        "fixado pelo juiz em cada caso.",
+        "em dobro para recorrer.",
+        "em dobro para tudo.",
+        "igual ao do particular."
+      ],
+      "gabarito": 4,
+      "explicacao": "No juizado não há prazo diferenciado para pessoa jurídica de direito público, nem remessa necessária.",
+      "fonte": "Lei 10.259/2001, arts. 9º e 13"
+    },
+    {
+      "id": "en-008",
+      "disciplina": "Direito Processual Civil",
+      "enunciado": "Mesmo com valor de até 60 salários mínimos, NÃO pode tramitar no Juizado Especial Federal:",
+      "alternativas": [
+        "revisão de benefício previdenciário.",
+        "pedido de aposentadoria ao INSS.",
+        "mandado de segurança.",
+        "indenização contra autarquia federal.",
+        "cobrança contra empresa pública federal."
+      ],
+      "gabarito": 2,
+      "explicacao": "A lei exclui, entre outras, mandado de segurança, desapropriação, ação popular, execução fiscal e improbidade.",
+      "fonte": "Lei 10.259/2001, art. 3º, § 1º, I"
+    },
+    {
+      "id": "en-009",
+      "disciplina": "Direito Processual Civil",
+      "enunciado": "O executado oferece embargos à execução fiscal. O prazo é de:",
+      "alternativas": [
+        "30 dias, depois de garantir a execução.",
+        "15 dias, mesmo sem garantir a execução.",
+        "10 dias, depois da citação.",
+        "30 dias, contados da citação.",
+        "5 dias, depois da penhora."
+      ],
+      "gabarito": 0,
+      "explicacao": "Na execução fiscal, a garantia do juízo ainda é exigida para embargar. O prazo conta do depósito, da juntada da prova da fiança ou do seguro, ou da intimação da penhora.",
+      "fonte": "Lei 6.830/1980, art. 16"
+    },
+    {
+      "id": "en-010",
+      "disciplina": "Direito Processual Civil",
+      "enunciado": "A tutela da evidência se distingue da tutela de urgência porque:",
+      "alternativas": [
+        "só cabe contra a Fazenda.",
+        "exige caução em todos os casos.",
+        "não pode ser revogada.",
+        "dispensa a prova de perigo de dano.",
+        "só cabe na sentença."
+      ],
+      "gabarito": 3,
+      "explicacao": "Na evidência, o direito é tão claro, ou a defesa tão frágil, que a demora não precisa ser demonstrada.",
+      "fonte": "CPC, art. 311"
+    },
+    {
+      "id": "en-011",
+      "disciplina": "Direito Processual Civil",
+      "enunciado": "Uma liminar suspende obra federal e causa grave lesão à ordem e à economia públicas. Além do recurso, a União pode pedir a suspensão da liminar:",
+      "alternativas": [
+        "ao Conselho Nacional de Justiça.",
+        "ao Advogado-Geral da União.",
+        "ao presidente do tribunal competente para o recurso.",
+        "ao próprio juiz da causa, em até 48 horas após a decisão.",
+        "ao relator sorteado do agravo, somente."
+      ],
+      "gabarito": 2,
+      "explicacao": "A suspensão é dirigida ao presidente do tribunal e não depende do agravo de instrumento, que pode correr ao mesmo tempo.",
+      "fonte": "Lei 8.437/1992, art. 4º"
+    },
+    {
+      "id": "en-012",
+      "disciplina": "Direito Processual Civil",
+      "enunciado": "O incidente de resolução de demandas repetitivas exige, ao mesmo tempo, risco à isonomia e à segurança jurídica e:",
+      "alternativas": [
+        "repetição efetiva de processos sobre a mesma questão de direito.",
+        "valor da causa acima de 1.000 salários mínimos.",
+        "repetição potencial de processos sobre o mesmo fato.",
+        "repetição potencial de processos sobre a mesma questão de fato.",
+        "repercussão geral já reconhecida."
+      ],
+      "gabarito": 0,
+      "explicacao": "A repetição precisa ser efetiva, e a controvérsia, unicamente de direito. Se não houver repetição, o caminho pode ser a assunção de competência.",
+      "fonte": "CPC, art. 976"
+    },
+    {
+      "id": "en-013",
+      "disciplina": "Direito Processual Civil",
+      "enunciado": "Uma questão de direito relevante, com grande repercussão social, aparece em um recurso, mas SEM repetição em múltiplos processos. O instrumento adequado é:",
+      "alternativas": [
+        "o incidente de resolução de demandas repetitivas.",
+        "a ação rescisória.",
+        "o recurso especial repetitivo.",
+        "o incidente de assunção de competência.",
+        "a remessa necessária."
+      ],
+      "gabarito": 3,
+      "explicacao": "A falta de repetição é o que separa a assunção de competência do IRDR. O acórdão dela também vincula juízes e órgãos fracionários.",
+      "fonte": "CPC, art. 947"
+    },
+    {
+      "id": "en-014",
+      "disciplina": "Direito Processual Civil",
+      "enunciado": "A reclamação é inadmissível quando proposta:",
+      "alternativas": [
+        "por quem é parte no processo.",
+        "depois do trânsito em julgado da decisão.",
+        "contra decisão de juiz de primeiro grau.",
+        "com prova documental.",
+        "antes do julgamento do recurso."
+      ],
+      "gabarito": 1,
+      "explicacao": "A reclamação não faz o papel da ação rescisória.",
+      "fonte": "CPC, art. 988, § 5º, I"
+    },
+    {
+      "id": "en-015",
+      "disciplina": "Direito Processual Civil",
+      "enunciado": "Em regra, o direito de propor ação rescisória se extingue em:",
+      "alternativas": [
+        "4 anos da descoberta do vício.",
+        "1 ano da última decisão de mérito.",
+        "2 anos da publicação da sentença de primeiro grau, com ou sem recurso.",
+        "5 anos do trânsito em julgado.",
+        "2 anos do trânsito em julgado da última decisão do processo."
+      ],
+      "gabarito": 4,
+      "explicacao": "O prazo é decadencial e corre da última decisão proferida no processo.",
+      "fonte": "CPC, art. 975"
+    },
+    {
+      "id": "en-016",
+      "disciplina": "Direito Processual Civil",
+      "enunciado": "Ao propor ação rescisória, a União:",
+      "alternativas": [
+        "precisa de caução em dinheiro.",
+        "deposita 5% do valor da causa.",
+        "deposita 10% do valor da causa.",
+        "está dispensada do depósito de 5%.",
+        "deposita só se perder."
+      ],
+      "gabarito": 3,
+      "explicacao": "O depósito não se aplica à União, aos estados, ao Distrito Federal, aos municípios, às suas autarquias e fundações públicas, ao Ministério Público, à Defensoria e a quem tem gratuidade.",
+      "fonte": "CPC, art. 968, § 1º"
+    },
+    {
+      "id": "en-017",
+      "disciplina": "Direito Processual Civil",
+      "enunciado": "A Fazenda perde uma causa com condenação de 150 salários mínimos. Os honorários devem ficar entre:",
+      "alternativas": [
+        "8% e 10%.",
+        "10% e 20%.",
+        "5% e 8%.",
+        "3% e 5%.",
+        "1% e 3%."
+      ],
+      "gabarito": 1,
+      "explicacao": "Até 200 salários mínimos, a faixa é de 10% a 20%. Os percentuais caem nas faixas seguintes.",
+      "fonte": "CPC, art. 85, § 3º, I"
+    },
+    {
+      "id": "en-018",
+      "disciplina": "Direito Processual Civil",
+      "enunciado": "O STF só pode recusar um recurso extraordinário por falta de repercussão geral com o voto de:",
+      "alternativas": [
+        "maioria absoluta do plenário.",
+        "três quintos dos seus membros.",
+        "unanimidade da turma.",
+        "maioria simples da turma.",
+        "dois terços dos seus membros."
+      ],
+      "gabarito": 4,
+      "explicacao": "São oito ministros. A exigência protege o acesso ao tribunal.",
+      "fonte": "Constituição, art. 102, § 3º"
+    },
+    {
+      "id": "en-019",
+      "disciplina": "Direito Processual Civil",
+      "enunciado": "A Emenda 125, de 2022, criou um novo requisito para o recurso especial, que é a demonstração:",
+      "alternativas": [
+        "do valor mínimo de 1.000 salários mínimos em toda causa.",
+        "da unanimidade do acórdão recorrido.",
+        "da relevância da questão federal infraconstitucional.",
+        "da repercussão geral da questão constitucional.",
+        "da transcendência da causa trabalhista."
+      ],
+      "gabarito": 2,
+      "explicacao": "A relevância está para o recurso especial como a repercussão geral está para o extraordinário. A própria Constituição a presume em alguns casos, como ações penais e de improbidade.",
+      "fonte": "Constituição, art. 105, §§ 2º e 3º"
+    },
+    {
+      "id": "en-020",
+      "disciplina": "Direito Processual Civil",
+      "enunciado": "A parte invoca um precedente, e o juiz decide de outro modo. Para a decisão ser considerada fundamentada, ele precisa:",
+      "alternativas": [
+        "mostrar a distinção do caso ou a superação do entendimento.",
+        "remeter o processo ao plenário.",
+        "citar a lei aplicável e declarar que não está vinculado.",
+        "pedir autorização ao tribunal.",
+        "afirmar que tem livre convencimento."
+      ],
+      "gabarito": 0,
+      "explicacao": "Sem apontar distinção ou superação, a decisão é tratada como não fundamentada.",
+      "fonte": "CPC, art. 489, § 1º, VI"
+    },
+    {
+      "id": "en-021",
+      "disciplina": "Direito Processual Civil",
+      "enunciado": "Tem legitimidade para propor ação popular:",
+      "alternativas": [
+        "a associação com um ano de existência.",
+        "o partido político.",
+        "a Defensoria Pública.",
+        "qualquer pessoa jurídica.",
+        "o cidadão."
+      ],
+      "gabarito": 4,
+      "explicacao": "A prova da cidadania se faz com o título de eleitor ou documento equivalente. Pessoa jurídica não pode propor.",
+      "fonte": "Lei 4.717/1965, art. 1º; STF, Súmula 365"
+    },
+    {
+      "id": "en-022",
+      "disciplina": "Direito Processual Civil",
+      "enunciado": "Uma ação civil pública sobre dano ambiental difuso é julgada improcedente por falta de provas. Nesse caso:",
+      "alternativas": [
+        "só cabe ação rescisória, no prazo de dois anos da sentença.",
+        "a decisão vincula só o Ministério Público.",
+        "outro legitimado pode propor nova ação, com prova nova.",
+        "a sentença é nula.",
+        "ninguém mais pode discutir o dano."
+      ],
+      "gabarito": 2,
+      "explicacao": "A coisa julgada não se forma para todos quando a improcedência vem de prova insuficiente.",
+      "fonte": "Lei 7.347/1985, art. 16; CDC, art. 103, I"
+    },
+    {
+      "id": "en-023",
+      "disciplina": "Direito Processual Civil",
+      "enunciado": "O prazo para impetrar mandado de segurança é de:",
+      "alternativas": [
+        "120 dias, contados da ciência do ato.",
+        "2 anos, contados do ato.",
+        "30 dias, contados da ciência do ato.",
+        "90 dias, contados do ato.",
+        "180 dias, contados da ciência do ato."
+      ],
+      "gabarito": 0,
+      "explicacao": "O prazo é decadencial. O STF considera constitucional que a lei o fixe.",
+      "fonte": "Lei 12.016/2009, art. 23; STF, Súmula 632"
+    },
+    {
+      "id": "en-024",
+      "disciplina": "Direito Processual Civil",
+      "enunciado": "Dois órgãos federais divergem sobre a interpretação de uma lei. Pela Lei de Mediação, a composição extrajudicial do conflito cabe:",
+      "alternativas": [
+        "ao Superior Tribunal de Justiça.",
+        "ao Tribunal de Contas da União.",
+        "ao Conselho Nacional de Justiça.",
+        "à Advocacia-Geral da União.",
+        "ao Ministério Público Federal."
+      ],
+      "gabarito": 3,
+      "explicacao": "Se não houver acordo sobre a controvérsia jurídica, cabe ao Advogado-Geral da União resolvê-la.",
+      "fonte": "Lei 13.140/2015, art. 36"
+    },
+    {
+      "id": "en-025",
+      "disciplina": "Direito Processual Civil",
+      "enunciado": "A arbitragem que envolve a administração pública:",
+      "alternativas": [
+        "pode ser por equidade e sigilosa.",
+        "é sempre de direito e respeita a publicidade.",
+        "é vedada em contratos administrativos.",
+        "só trata de direitos indisponíveis.",
+        "depende de lei específica para cada caso."
+      ],
+      "gabarito": 1,
+      "explicacao": "A administração pode usar arbitragem em direitos patrimoniais disponíveis, mas não por equidade nem em segredo como regra.",
+      "fonte": "Lei 9.307/1996, arts. 1º, § 1º, e 2º, § 3º"
+    },
+    {
+      "id": "en-026",
+      "disciplina": "Direito Processual Civil",
+      "enunciado": "A União não contesta uma ação que discute direito indisponível. A falta de contestação:",
+      "alternativas": [
+        "não faz presumir verdadeiros os fatos alegados.",
+        "obriga o juiz a julgar procedente.",
+        "extingue o processo.",
+        "impede a União de intervir depois no processo.",
+        "gera confissão imediata."
+      ],
+      "gabarito": 0,
+      "explicacao": "A revelia não produz esse efeito quando o litígio versa sobre direitos indisponíveis. O réu revel também pode intervir em qualquer fase, no estado em que o processo estiver.",
+      "fonte": "CPC, arts. 345, II, e 346, parágrafo único"
+    },
+    {
+      "id": "en-027",
+      "disciplina": "Direito Processual Civil",
+      "enunciado": "Uma empresa particular é ré em ação cuja decisão pode afetar a União de forma indireta, só no plano econômico. Pela Lei 9.469, a União:",
+      "alternativas": [
+        "substitui a empresa no polo passivo.",
+        "precisa propor ação autônoma.",
+        "não pode intervir, porque o interesse é econômico.",
+        "pode intervir sem demonstrar interesse jurídico.",
+        "só intervém se provar interesse jurídico."
+      ],
+      "gabarito": 3,
+      "explicacao": "É a chamada intervenção anômala. Serve para esclarecer questões de fato e de direito e juntar documentos.",
+      "fonte": "Lei 9.469/1997, art. 5º, parágrafo único"
+    },
+    {
+      "id": "en-028",
+      "disciplina": "Direito Processual Civil",
+      "enunciado": "Salvo exceção legal, NÃO cabe contra o poder público medida liminar que:",
+      "alternativas": [
+        "dependa de prova documental.",
+        "esgote, no todo ou em parte, o objeto da ação.",
+        "seja pedida por pessoa física ou por sindicato.",
+        "trate de direito à saúde.",
+        "seja concedida por tribunal."
+      ],
+      "gabarito": 1,
+      "explicacao": "A vedação vale para ações cautelares e preventivas. Os tribunais a interpretam de forma restritiva, sobretudo em saúde.",
+      "fonte": "Lei 8.437/1992, art. 1º, § 3º"
+    },
+    {
+      "id": "en-029",
+      "disciplina": "Direito Civil",
+      "enunciado": "Pelo Código Civil em vigor, é absolutamente incapaz:",
+      "alternativas": [
+        "a pessoa com deficiência mental.",
+        "o ébrio habitual.",
+        "o pródigo.",
+        "quem não pode exprimir sua vontade.",
+        "o menor de 16 anos."
+      ],
+      "gabarito": 4,
+      "explicacao": "Desde o Estatuto da Pessoa com Deficiência, só a idade gera incapacidade absoluta. Os demais exemplos, quando há incapacidade, são de incapacidade relativa.",
+      "fonte": "Código Civil, arts. 3º e 4º"
+    },
+    {
+      "id": "en-030",
+      "disciplina": "Direito Civil",
+      "enunciado": "A desconsideração da personalidade jurídica, no Código Civil, exige abuso caracterizado por:",
+      "alternativas": [
+        "encerramento irregular, por si só.",
+        "prejuízo da empresa em dois anos seguidos.",
+        "desvio de finalidade ou confusão patrimonial.",
+        "existência de grupo econômico.",
+        "simples falta de pagamento."
+      ],
+      "gabarito": 2,
+      "explicacao": "Insolvência e grupo econômico, sozinhos, não bastam. É a chamada teoria maior.",
+      "fonte": "Código Civil, art. 50"
+    },
+    {
+      "id": "en-031",
+      "disciplina": "Direito Civil",
+      "enunciado": "Uma família ocupa por 30 anos um terreno dominical da União, sem oposição. O terreno:",
+      "alternativas": [
+        "pode ser usucapido se tiver até 250 m².",
+        "não pode ser adquirido por usucapião.",
+        "foi adquirido por abandono.",
+        "pode ser usucapido em 15 anos.",
+        "pode ser usucapido em 10 anos."
+      ],
+      "gabarito": 1,
+      "explicacao": "Nenhum bem público se adquire por usucapião, nem os dominicais.",
+      "fonte": "Código Civil, art. 102; Constituição, art. 183, § 3º"
+    },
+    {
+      "id": "en-032",
+      "disciplina": "Direito Civil",
+      "enunciado": "Duas pessoas simulam uma venda para esconder uma doação. O negócio simulado é:",
+      "alternativas": [
+        "ineficaz só para credores.",
+        "anulável em 4 anos.",
+        "anulável em 2 anos.",
+        "válido entre as partes.",
+        "nulo."
+      ],
+      "gabarito": 4,
+      "explicacao": "A simulação gera nulidade. O negócio que se escondeu subsiste se for válido na substância e na forma.",
+      "fonte": "Código Civil, art. 167"
+    },
+    {
+      "id": "en-033",
+      "disciplina": "Direito Civil",
+      "enunciado": "O prazo para anular um negócio feito sob coação é de:",
+      "alternativas": [
+        "4 anos, contados do negócio.",
+        "2 anos, contados do negócio.",
+        "4 anos, contados do fim da coação.",
+        "3 anos, contados do fim da coação.",
+        "10 anos, contados do negócio."
+      ],
+      "gabarito": 2,
+      "explicacao": "O prazo é decadencial. Em erro, dolo, fraude contra credores, estado de perigo e lesão, conta do dia do negócio.",
+      "fonte": "Código Civil, art. 178"
+    },
+    {
+      "id": "en-034",
+      "disciplina": "Direito Civil",
+      "enunciado": "Segundo o STJ, sem prazo específico em lei, a pretensão de indenização por descumprimento de CONTRATO prescreve em:",
+      "alternativas": [
+        "10 anos.",
+        "5 anos.",
+        "2 anos.",
+        "1 ano.",
+        "3 anos."
+      ],
+      "gabarito": 0,
+      "explicacao": "Os 3 anos da reparação civil ficam para a responsabilidade extracontratual. A contratual segue a regra geral.",
+      "fonte": "Código Civil, arts. 205 e 206, § 3º, V; STJ, EREsp 1.281.594"
+    },
+    {
+      "id": "en-035",
+      "disciplina": "Direito Civil",
+      "enunciado": "Sobre a prescrição, é correto afirmar que:",
+      "alternativas": [
+        "só pode ser alegada na contestação.",
+        "não corre contra empresas.",
+        "as partes podem reduzir seus prazos.",
+        "as partes não podem alterar seus prazos.",
+        "a renúncia prévia é válida."
+      ],
+      "gabarito": 3,
+      "explicacao": "A renúncia só vale depois de consumada a prescrição, e a alegação cabe em qualquer grau de jurisdição.",
+      "fonte": "Código Civil, arts. 191 a 193"
+    },
+    {
+      "id": "en-036",
+      "disciplina": "Direito Civil",
+      "enunciado": "A solidariedade entre devedores:",
+      "alternativas": [
+        "depende de decisão judicial.",
+        "presume-se quando há mais de um devedor.",
+        "resulta da lei ou da vontade das partes.",
+        "exige escritura pública.",
+        "só existe em dívida tributária."
+      ],
+      "gabarito": 2,
+      "explicacao": "Solidariedade não se presume.",
+      "fonte": "Código Civil, art. 265"
+    },
+    {
+      "id": "en-037",
+      "disciplina": "Direito Civil",
+      "enunciado": "O credor cede seu crédito a um terceiro. Para valer contra o devedor, a cessão precisa:",
+      "alternativas": [
+        "ser notificada a ele.",
+        "ser autorizada por ele.",
+        "ser feita por escritura pública.",
+        "ser homologada em juízo.",
+        "ser registrada na junta comercial."
+      ],
+      "gabarito": 0,
+      "explicacao": "Basta a notificação, e o devedor não precisa concordar. Já a assunção de dívida exige o consentimento expresso do credor.",
+      "fonte": "Código Civil, arts. 290 e 299"
+    },
+    {
+      "id": "en-038",
+      "disciplina": "Direito Civil",
+      "enunciado": "Um terceiro quer assumir a dívida de outra pessoa. O credor recebe prazo para consentir e fica em silêncio. O silêncio vale como:",
+      "alternativas": [
+        "novação.",
+        "perdão da dívida.",
+        "aceitação com ressalva.",
+        "recusa.",
+        "aceitação."
+      ],
+      "gabarito": 3,
+      "explicacao": "A regra geral é a recusa. Há exceção para quem compra imóvel hipotecado: nesse caso, o silêncio do credor notificado por 30 dias vale como consentimento.",
+      "fonte": "Código Civil, arts. 299, parágrafo único, e 303"
+    },
+    {
+      "id": "en-039",
+      "disciplina": "Direito Civil",
+      "enunciado": "Por anos, uma parte deixa de exercer um direito do contrato e cria na outra a confiança de que não o exercerá. A perda desse direito chama-se:",
+      "alternativas": [
+        "novação.",
+        "supressio.",
+        "evicção.",
+        "exceptio doli.",
+        "duty to mitigate."
+      ],
+      "gabarito": 1,
+      "explicacao": "A supressio é aplicação da boa-fé objetiva. Seu reverso, o direito que nasce para a outra parte, é a surrectio.",
+      "fonte": "Código Civil, art. 422"
+    },
+    {
+      "id": "en-040",
+      "disciplina": "Direito Civil",
+      "enunciado": "O comprador perde o bem porque uma decisão judicial reconhece direito anterior de outra pessoa. Isso é:",
+      "alternativas": [
+        "confusão.",
+        "vício redibitório.",
+        "lesão.",
+        "novação.",
+        "evicção."
+      ],
+      "gabarito": 4,
+      "explicacao": "Nos contratos onerosos, o alienante responde pela evicção, mesmo em hasta pública.",
+      "fonte": "Código Civil, art. 447"
+    },
+    {
+      "id": "en-041",
+      "disciplina": "Direito Civil",
+      "enunciado": "Em contrato de execução continuada, um evento extraordinário e imprevisível torna a prestação excessivamente onerosa para um lado, com extrema vantagem para o outro. O devedor pode pedir:",
+      "alternativas": [
+        "a nulidade do contrato desde o início.",
+        "a prescrição da dívida.",
+        "a evicção.",
+        "a resolução do contrato.",
+        "a conversão em doação."
+      ],
+      "gabarito": 3,
+      "explicacao": "O réu pode evitar a resolução oferecendo mudar as condições de forma equitativa.",
+      "fonte": "Código Civil, arts. 478 e 479"
+    },
+    {
+      "id": "en-042",
+      "disciplina": "Direito Civil",
+      "enunciado": "Quem exerce um direito excedendo manifestamente os limites da boa-fé, dos bons costumes ou do seu fim econômico ou social:",
+      "alternativas": [
+        "comete só infração moral.",
+        "comete ato ilícito.",
+        "responde apenas se houver crime.",
+        "pratica ato nulo, sem dever de indenizar.",
+        "age em exercício regular de direito."
+      ],
+      "gabarito": 1,
+      "explicacao": "É o abuso de direito. A doutrina majoritária dispensa a prova de culpa.",
+      "fonte": "Código Civil, art. 187"
+    },
+    {
+      "id": "en-043",
+      "disciplina": "Direito Civil",
+      "enunciado": "O empregado causa dano a terceiro no exercício do trabalho. O empregador responde:",
+      "alternativas": [
+        "nunca, porque a culpa é pessoal.",
+        "somente se houver contrato escrito.",
+        "somente se escolheu mal o empregado.",
+        "somente se vigiou mal.",
+        "ainda que não tenha culpa."
+      ],
+      "gabarito": 4,
+      "explicacao": "A responsabilidade do empregador por ato do empregado é objetiva.",
+      "fonte": "Código Civil, arts. 932, III, e 933"
+    },
+    {
+      "id": "en-044",
+      "disciplina": "Direito Civil",
+      "enunciado": "O caseiro que cuida do sítio e segue as ordens do dono é:",
+      "alternativas": [
+        "comodatário.",
+        "possuidor direto.",
+        "detentor.",
+        "possuidor indireto.",
+        "usufrutuário."
+      ],
+      "gabarito": 2,
+      "explicacao": "Quem conserva a posse em nome de outro, em relação de dependência, tem apenas detenção.",
+      "fonte": "Código Civil, art. 1.198"
+    },
+    {
+      "id": "en-045",
+      "disciplina": "Direito Civil",
+      "enunciado": "O possuidor de má-fé fez benfeitorias no imóvel. Ele tem direito a:",
+      "alternativas": [
+        "ressarcimento das necessárias, sem retenção.",
+        "ressarcimento das úteis e necessárias, com retenção.",
+        "ressarcimento das úteis, com retenção.",
+        "retirar todas as úteis.",
+        "nenhum ressarcimento."
+      ],
+      "gabarito": 0,
+      "explicacao": "Para o possuidor de boa-fé a regra é outra: indenização das necessárias e úteis, com retenção.",
+      "fonte": "Código Civil, arts. 1.219 e 1.220"
+    },
+    {
+      "id": "en-046",
+      "disciplina": "Direito Civil",
+      "enunciado": "Entre vivos, a propriedade de um imóvel se transfere com:",
+      "alternativas": [
+        "o pagamento do preço.",
+        "a entrega das chaves.",
+        "o contrato de gaveta.",
+        "a assinatura da escritura no cartório de notas.",
+        "o registro do título no Registro de Imóveis."
+      ],
+      "gabarito": 4,
+      "explicacao": "Enquanto o título não é registrado, o alienante continua sendo o dono.",
+      "fonte": "Código Civil, art. 1.245"
+    },
+    {
+      "id": "en-047",
+      "disciplina": "Direito Civil",
+      "enunciado": "A garantia real em que o credor recebe os frutos e rendimentos do imóvel para abater a dívida é:",
+      "alternativas": [
+        "fiança.",
+        "aval.",
+        "anticrese.",
+        "hipoteca.",
+        "penhor."
+      ],
+      "gabarito": 2,
+      "explicacao": "Na hipoteca o devedor segue usando o imóvel. Fiança e aval são garantias pessoais.",
+      "fonte": "Código Civil, art. 1.506"
+    },
+    {
+      "id": "en-048",
+      "disciplina": "Direito Civil",
+      "enunciado": "A herança se transmite aos herdeiros:",
+      "alternativas": [
+        "no momento da morte.",
+        "no pagamento do imposto.",
+        "na abertura do inventário.",
+        "na partilha.",
+        "no registro do formal."
+      ],
+      "gabarito": 0,
+      "explicacao": "É o princípio da saisine. A partilha só individualiza o que já foi transmitido.",
+      "fonte": "Código Civil, art. 1.784"
+    },
+    {
+      "id": "en-049",
+      "disciplina": "Direito Civil",
+      "enunciado": "Quem tem herdeiros necessários pode dispor em testamento de:",
+      "alternativas": [
+        "toda a herança.",
+        "um terço da herança.",
+        "um quarto da herança.",
+        "metade da herança.",
+        "nenhuma parte da herança."
+      ],
+      "gabarito": 3,
+      "explicacao": "A outra metade é a legítima, reservada aos herdeiros necessários.",
+      "fonte": "Código Civil, arts. 1.789 e 1.846"
+    },
+    {
+      "id": "en-050",
+      "disciplina": "Direito Civil",
+      "enunciado": "A renúncia à herança deve ser feita por:",
+      "alternativas": [
+        "declaração verbal no inventário.",
+        "instrumento público ou termo judicial.",
+        "silêncio por 30 dias.",
+        "mensagem aos demais herdeiros.",
+        "documento particular com testemunhas."
+      ],
+      "gabarito": 1,
+      "explicacao": "A renúncia é expressa e não pode ser parcial.",
+      "fonte": "Código Civil, arts. 1.806 e 1.808"
+    },
+    {
+      "id": "en-051",
+      "disciplina": "Direito Civil",
+      "enunciado": "Em compra pela internet, o consumidor pode desistir do contrato em:",
+      "alternativas": [
+        "7 dias.",
+        "90 dias.",
+        "48 horas.",
+        "30 dias.",
+        "15 dias."
+      ],
+      "gabarito": 0,
+      "explicacao": "O prazo conta da assinatura ou do recebimento. Não é preciso justificar.",
+      "fonte": "CDC, art. 49"
+    },
+    {
+      "id": "en-052",
+      "disciplina": "Direito Civil",
+      "enunciado": "O direito de reclamar de vício aparente em produto durável caduca em:",
+      "alternativas": [
+        "5 anos.",
+        "30 dias.",
+        "7 dias.",
+        "90 dias.",
+        "1 ano."
+      ],
+      "gabarito": 3,
+      "explicacao": "São 30 dias para não duráveis. Cinco anos é o prazo de prescrição para reparar danos de acidente de consumo.",
+      "fonte": "CDC, arts. 26 e 27"
+    },
+    {
+      "id": "en-053",
+      "disciplina": "Direito Civil",
+      "enunciado": "No CDC, a responsabilidade pessoal do profissional liberal por falha no serviço é apurada:",
+      "alternativas": [
+        "sem culpa, sempre.",
+        "mediante verificação de culpa.",
+        "só em caso de dolo.",
+        "só se houver contrato escrito.",
+        "só na esfera penal."
+      ],
+      "gabarito": 1,
+      "explicacao": "É a exceção à regra da responsabilidade objetiva do fornecedor.",
+      "fonte": "CDC, art. 14, § 4º"
+    },
+    {
+      "id": "en-054",
+      "disciplina": "Direito Civil",
+      "enunciado": "Depois da Lei 14.905, de 2024, a taxa legal de juros do Código Civil corresponde à:",
+      "alternativas": [
+        "taxa fixa de 0,5% ao mês.",
+        "Selic, somada ao índice de correção monetária.",
+        "TR somada a 6% ao ano.",
+        "taxa fixa de 1% ao mês.",
+        "Selic, descontado o índice de correção monetária."
+      ],
+      "gabarito": 4,
+      "explicacao": "Se o resultado for negativo, a taxa do período é zero. O índice de correção, na falta de outro, é o IPCA.",
+      "fonte": "Código Civil, arts. 389 e 406"
+    },
+    {
+      "id": "en-055",
+      "disciplina": "Direitos Humanos",
+      "enunciado": "Um tratado de direitos humanos equivale a emenda constitucional quando é aprovado:",
+      "alternativas": [
+        "só pelo Senado, por três quintos.",
+        "por decreto do Presidente da República.",
+        "em cada Casa, em dois turnos, por três quintos.",
+        "em sessão conjunta, por maioria absoluta.",
+        "em cada Casa, em turno único, por dois terços."
+      ],
+      "gabarito": 2,
+      "explicacao": "É o mesmo quórum das emendas. Sem esse rito, o tratado de direitos humanos tem outra posição na hierarquia.",
+      "fonte": "Constituição, art. 5º, § 3º"
+    },
+    {
+      "id": "en-056",
+      "disciplina": "Direitos Humanos",
+      "enunciado": "A Convenção Americana sobre Direitos Humanos não passou pelo rito das emendas. Para o STF, ela tem força:",
+      "alternativas": [
+        "apenas moral.",
+        "supralegal.",
+        "de emenda constitucional.",
+        "de lei ordinária.",
+        "de lei complementar."
+      ],
+      "gabarito": 1,
+      "explicacao": "Fica abaixo da Constituição e acima das leis. Foi o que afastou a prisão civil do depositário infiel.",
+      "fonte": "STF, RE 466.343; Súmula Vinculante 25"
+    },
+    {
+      "id": "en-057",
+      "disciplina": "Direitos Humanos",
+      "enunciado": "Foi aprovada no Brasil com equivalência de emenda constitucional:",
+      "alternativas": [
+        "a Convenção Americana sobre Direitos Humanos, de 1969.",
+        "o Pacto de Direitos Civis e Políticos.",
+        "a Convenção 169 da OIT.",
+        "a Convenção sobre os Direitos da Criança.",
+        "a Convenção sobre os Direitos das Pessoas com Deficiência."
+      ],
+      "gabarito": 4,
+      "explicacao": "Também seguiram esse rito o Protocolo Facultativo dela, o Tratado de Marraqueche e a Convenção Interamericana contra o Racismo.",
+      "fonte": "Decreto 6.949/2009; Constituição, art. 5º, § 3º"
+    },
+    {
+      "id": "en-058",
+      "disciplina": "Direitos Humanos",
+      "enunciado": "A Declaração Universal dos Direitos Humanos foi adotada, em 1948, como:",
+      "alternativas": [
+        "sentença da Corte Internacional de Justiça.",
+        "resolução do Conselho de Segurança.",
+        "resolução da Assembleia Geral da ONU.",
+        "convenção da OEA.",
+        "tratado sujeito a ratificação."
+      ],
+      "gabarito": 2,
+      "explicacao": "Ela não nasceu como tratado. Os dois pactos de 1966 deram forma convencional a seus direitos.",
+      "fonte": "Resolução 217 A (III) da Assembleia Geral da ONU"
+    },
+    {
+      "id": "en-059",
+      "disciplina": "Direitos Humanos",
+      "enunciado": "O órgão de peritos que monitora o Pacto Internacional de Direitos Civis e Políticos é:",
+      "alternativas": [
+        "o Comitê de Direitos Humanos.",
+        "o Conselho de Segurança.",
+        "o Tribunal Penal Internacional.",
+        "o Conselho de Direitos Humanos.",
+        "a Comissão Interamericana."
+      ],
+      "gabarito": 0,
+      "explicacao": "Não confunda: o Comitê nasce do Pacto e reúne peritos. O Conselho é formado por Estados e criado pela Assembleia Geral.",
+      "fonte": "Pacto Internacional de Direitos Civis e Políticos, art. 28"
+    },
+    {
+      "id": "en-060",
+      "disciplina": "Direitos Humanos",
+      "enunciado": "A Revisão Periódica Universal, que examina todos os Estados da ONU, é conduzida:",
+      "alternativas": [
+        "pela Organização dos Estados Americanos.",
+        "pelo Comitê de Direitos Humanos.",
+        "pela Corte Internacional de Justiça.",
+        "pelo Conselho de Direitos Humanos.",
+        "pelo Conselho de Segurança."
+      ],
+      "gabarito": 3,
+      "explicacao": "Ela alcança todos os membros da ONU, tenham ou não ratificado cada tratado.",
+      "fonte": "Resolução 60/251 da Assembleia Geral da ONU"
+    },
+    {
+      "id": "en-061",
+      "disciplina": "Direitos Humanos",
+      "enunciado": "Podem submeter um caso à Corte Interamericana de Direitos Humanos:",
+      "alternativas": [
+        "qualquer pessoa ou grupo.",
+        "as organizações não governamentais.",
+        "os Estados partes e a Comissão.",
+        "os tribunais nacionais.",
+        "somente a vítima."
+      ],
+      "gabarito": 2,
+      "explicacao": "Pessoas, grupos e ONGs apresentam petição à Comissão, não à Corte.",
+      "fonte": "Convenção Americana, arts. 44 e 61"
+    },
+    {
+      "id": "en-062",
+      "disciplina": "Direitos Humanos",
+      "enunciado": "Esgotados os recursos internos, a petição à Comissão Interamericana deve ser apresentada em:",
+      "alternativas": [
+        "6 meses da notificação da decisão definitiva.",
+        "1 ano da publicação da decisão definitiva.",
+        "30 dias da decisão definitiva.",
+        "5 anos da violação.",
+        "2 anos da violação."
+      ],
+      "gabarito": 0,
+      "explicacao": "O prazo conta da data em que a pessoa foi notificada da decisão definitiva.",
+      "fonte": "Convenção Americana, art. 46.1.b"
+    },
+    {
+      "id": "en-063",
+      "disciplina": "Direitos Humanos",
+      "enunciado": "O processo interno demora muito, sem justificativa. Para a Comissão Interamericana, o esgotamento dos recursos internos:",
+      "alternativas": [
+        "é substituído por caução.",
+        "depende da concordância do Estado.",
+        "continua obrigatório sempre.",
+        "pode ser dispensado.",
+        "só é dispensado pelo STF."
+      ],
+      "gabarito": 3,
+      "explicacao": "A Convenção dispensa o requisito quando há demora injustificada, falta de devido processo ou impedimento de acesso aos recursos.",
+      "fonte": "Convenção Americana, art. 46.2"
+    },
+    {
+      "id": "en-064",
+      "disciplina": "Direitos Humanos",
+      "enunciado": "A sentença da Corte Interamericana é:",
+      "alternativas": [
+        "válida só depois de homologada pelo STJ.",
+        "definitiva e inapelável.",
+        "sujeita a recurso à Assembleia da OEA.",
+        "sujeita a recurso ao STF.",
+        "apenas uma recomendação."
+      ],
+      "gabarito": 1,
+      "explicacao": "Cabe só pedido de interpretação, em 90 dias. Não é sentença estrangeira, por isso não passa por homologação.",
+      "fonte": "Convenção Americana, arts. 67 e 68"
+    },
+    {
+      "id": "en-065",
+      "disciplina": "Direitos Humanos",
+      "enunciado": "Policiais estaduais praticam violação grave de direitos humanos. Perante o Sistema Interamericano, responde:",
+      "alternativas": [
+        "o estado da Federação.",
+        "o município onde ocorreu.",
+        "cada policial, pessoalmente.",
+        "só o estado da Federação, por sua autonomia.",
+        "o Estado brasileiro, representado pela União."
+      ],
+      "gabarito": 4,
+      "explicacao": "A divisão interna de competências não afasta a responsabilidade internacional do país.",
+      "fonte": "Convenção Americana, arts. 1º e 28"
+    },
+    {
+      "id": "en-066",
+      "disciplina": "Direitos Humanos",
+      "enunciado": "No caso Gomes Lund (Guerrilha do Araguaia), a Corte Interamericana decidiu que a Lei de Anistia:",
+      "alternativas": [
+        "foi revogada pela Constituição.",
+        "só vale para crimes comuns.",
+        "depende de referendo.",
+        "não pode impedir a investigação de graves violações.",
+        "é compatível com a Convenção, por ser um acordo político."
+      ],
+      "gabarito": 3,
+      "explicacao": "O STF, na ADPF 153, tinha considerado a lei recepcionada. Daí a tensão entre os dois tribunais.",
+      "fonte": "Corte IDH, Gomes Lund e outros vs. Brasil (2010)"
+    },
+    {
+      "id": "en-067",
+      "disciplina": "Direitos Humanos",
+      "enunciado": "A primeira condenação do Brasil na Corte Interamericana tratou da morte de um paciente em instituição psiquiátrica. É o caso:",
+      "alternativas": [
+        "Povo Xucuru.",
+        "Ximenes Lopes.",
+        "Herzog.",
+        "Favela Nova Brasília.",
+        "Fazenda Brasil Verde."
+      ],
+      "gabarito": 1,
+      "explicacao": "Favela Nova Brasília trata de violência policial; Fazenda Brasil Verde, de trabalho escravo; Povo Xucuru, de terra indígena; Herzog, da ditadura.",
+      "fonte": "Corte IDH, Ximenes Lopes vs. Brasil (2006)"
+    },
+    {
+      "id": "en-068",
+      "disciplina": "Direitos Humanos",
+      "enunciado": "Uma medida administrativa pode afetar diretamente um povo indígena. Pela Convenção 169 da OIT, o governo deve:",
+      "alternativas": [
+        "indenizá-lo antes de qualquer conversa.",
+        "apenas publicar a medida.",
+        "ouvir só o órgão indigenista.",
+        "pedir autorização à OIT.",
+        "consultá-lo de boa-fé, por meios adequados."
+      ],
+      "gabarito": 4,
+      "explicacao": "A consulta deve ser feita por meio das instituições representativas do povo, buscando acordo ou consentimento.",
+      "fonte": "Convenção 169 da OIT, art. 6º"
+    },
+    {
+      "id": "en-069",
+      "disciplina": "Direitos Humanos",
+      "enunciado": "Nos Princípios Orientadores da ONU sobre Empresas e Direitos Humanos, cabe às empresas:",
+      "alternativas": [
+        "legislar sobre direitos humanos.",
+        "substituir o Estado na proteção.",
+        "respeitar os direitos humanos.",
+        "cumprir só a lei do país de origem.",
+        "responder apenas por seus empregados."
+      ],
+      "gabarito": 2,
+      "explicacao": "Os três pilares são: o Estado protege, a empresa respeita e as vítimas têm acesso à reparação.",
+      "fonte": "Princípios Orientadores da ONU, 2011"
+    },
+    {
+      "id": "en-070",
+      "disciplina": "Direitos Humanos",
+      "enunciado": "Enquanto não houver lei própria, o STF decidiu que a homofobia e a transfobia se enquadram:",
+      "alternativas": [
+        "na Lei do Racismo.",
+        "na Lei Maria da Penha, somente.",
+        "como fato atípico.",
+        "só como ilícito civil.",
+        "na Lei de Tortura."
+      ],
+      "gabarito": 0,
+      "explicacao": "O Tribunal reconheceu a omissão do Congresso e deu interpretação conforme à Lei 7.716.",
+      "fonte": "STF, ADO 26 e MI 4.733"
+    },
+    {
+      "id": "en-071",
+      "disciplina": "Direitos Humanos",
+      "enunciado": "Em grave violação de direitos humanos, o pedido de deslocamento do caso para a Justiça Federal é feito:",
+      "alternativas": [
+        "pelo governador, ao STF.",
+        "pelo Ministro da Justiça, ao CNJ.",
+        "pelo Advogado-Geral da União, diretamente ao STF.",
+        "pela vítima, ao STJ.",
+        "pelo Procurador-Geral da República, ao STJ."
+      ],
+      "gabarito": 4,
+      "explicacao": "A finalidade é assegurar o cumprimento de obrigações de tratados de direitos humanos.",
+      "fonte": "Constituição, art. 109, § 5º"
+    },
+    {
+      "id": "en-072",
+      "disciplina": "Direitos Humanos",
+      "enunciado": "Uma regra aparentemente neutra causa desvantagem particular a um grupo racial, sem justificativa razoável. Isso é:",
+      "alternativas": [
+        "tratamento igualitário.",
+        "discriminação racial direta.",
+        "discriminação racial indireta.",
+        "ação afirmativa.",
+        "discriminação múltipla."
+      ],
+      "gabarito": 2,
+      "explicacao": "Na forma indireta, o que pesa é o efeito da regra, não a intenção de quem a criou.",
+      "fonte": "Convenção Interamericana contra o Racismo, art. 1.2 (Decreto 10.932/2022)"
+    },
+    {
+      "id": "en-073",
+      "disciplina": "Direitos Humanos",
+      "enunciado": "Um migrante em situação irregular procura um posto de saúde público. Pela Lei de Migração, o atendimento:",
+      "alternativas": [
+        "é garantido, sem discriminação pela condição migratória.",
+        "depende de visto válido.",
+        "é pago pelo país de origem.",
+        "exige regularização prévia perante a Polícia Federal.",
+        "só cabe em risco de morte."
+      ],
+      "gabarito": 0,
+      "explicacao": "O acesso a serviços públicos de saúde, assistência e previdência é direito do migrante, nos termos da lei.",
+      "fonte": "Lei 13.445/2017, art. 4º, VIII e § 1º"
+    },
+    {
+      "id": "en-074",
+      "disciplina": "Direito Digital",
+      "enunciado": "A assinatura eletrônica que usa certificado digital da ICP-Brasil é chamada de:",
+      "alternativas": [
+        "avançada.",
+        "digitalizada.",
+        "biométrica.",
+        "qualificada.",
+        "simples."
+      ],
+      "gabarito": 3,
+      "explicacao": "A lei prevê três níveis: simples, avançada e qualificada. A qualificada é a de maior confiabilidade.",
+      "fonte": "Lei 14.063/2020, art. 4º"
+    },
+    {
+      "id": "en-075",
+      "disciplina": "Direito Digital",
+      "enunciado": "O provedor de conexão à internet deve guardar os registros de conexão por:",
+      "alternativas": [
+        "30 dias.",
+        "1 ano.",
+        "2 anos.",
+        "6 meses.",
+        "5 anos."
+      ],
+      "gabarito": 1,
+      "explicacao": "Não confunda com os registros de acesso a aplicações, que o provedor de aplicações guarda por 6 meses.",
+      "fonte": "Lei 12.965/2014, arts. 13 e 15"
+    },
+    {
+      "id": "en-076",
+      "disciplina": "Direito Digital",
+      "enunciado": "Uma vítima quer identificar o autor de uma ofensa e pede ao provedor os registros de acesso. A entrega desses registros:",
+      "alternativas": [
+        "depende de ordem judicial.",
+        "é feita pela ANPD.",
+        "pode ser feita por simples e-mail.",
+        "é sempre proibida.",
+        "depende só de boletim de ocorrência."
+      ],
+      "gabarito": 0,
+      "explicacao": "O pedido precisa trazer indícios do ilícito, a utilidade dos registros e o período a que se referem.",
+      "fonte": "Lei 12.965/2014, arts. 10, § 1º, e 22"
+    },
+    {
+      "id": "en-077",
+      "disciplina": "Direito Digital",
+      "enunciado": "Imagens íntimas são divulgadas sem consentimento em uma plataforma. Para gerar o dever de retirada, basta:",
+      "alternativas": [
+        "ordem judicial específica, com a indicação do endereço.",
+        "pedido de qualquer usuário.",
+        "decisão da ANPD.",
+        "notificação da pessoa exposta ou de seu representante.",
+        "inquérito policial concluído."
+      ],
+      "gabarito": 3,
+      "explicacao": "A notificação deve permitir identificar o material. Se o provedor não agir com diligência, responde de forma subsidiária.",
+      "fonte": "Lei 12.965/2014, art. 21"
+    },
+    {
+      "id": "en-078",
+      "disciplina": "Direito Digital",
+      "enunciado": "Em prova digital, comparar o código hash do arquivo original com o da cópia serve para:",
+      "alternativas": [
+        "recuperar arquivos apagados.",
+        "verificar se o conteúdo foi alterado.",
+        "provar que o fato narrado é verdadeiro.",
+        "traduzir o arquivo para texto.",
+        "descobrir quem é o autor."
+      ],
+      "gabarito": 1,
+      "explicacao": "O hash indica integridade: qualquer mudança no arquivo gera outro código. Ele não prova a autoria nem a veracidade do que foi dito.",
+      "fonte": "Cadeia de custódia, CPP, arts. 158-A e 158-B"
+    },
+    {
+      "id": "en-079",
+      "disciplina": "Direito Digital",
+      "enunciado": "Para documentar o conteúdo de uma página da internet antes que mude, a parte pode pedir ao tabelião:",
+      "alternativas": [
+        "reconhecimento de firma.",
+        "carta rogatória.",
+        "escritura de doação.",
+        "protesto de título.",
+        "ata notarial."
+      ],
+      "gabarito": 4,
+      "explicacao": "A ata atesta a existência e o modo de existir de um fato, inclusive imagem e som em arquivo eletrônico.",
+      "fonte": "CPC, art. 384"
+    },
+    {
+      "id": "en-080",
+      "disciplina": "Direito Digital",
+      "enunciado": "Um contrato é título executivo e foi assinado eletronicamente, com a integridade conferida pelo provedor de assinatura. As duas testemunhas:",
+      "alternativas": [
+        "são exigidas só contra a Fazenda.",
+        "continuam obrigatórias.",
+        "são dispensadas.",
+        "precisam assinar em papel.",
+        "são trocadas por fiador."
+      ],
+      "gabarito": 2,
+      "explicacao": "A regra, de 2023, admite qualquer modalidade de assinatura eletrônica prevista em lei.",
+      "fonte": "CPC, art. 784, § 4º"
+    },
+    {
+      "id": "en-081",
+      "disciplina": "Direito Digital",
+      "enunciado": "No Brasil, autorizar e supervisionar as prestadoras de serviços de ativos virtuais cabe:",
+      "alternativas": [
+        "à ANPD.",
+        "ao Banco Central.",
+        "à Receita Federal.",
+        "ao Cade.",
+        "à Anatel."
+      ],
+      "gabarito": 1,
+      "explicacao": "Se o ativo for valor mobiliário, a competência da CVM continua preservada.",
+      "fonte": "Lei 14.478/2022; Decreto 11.563/2023"
+    },
+    {
+      "id": "en-082",
+      "disciplina": "Direito Digital",
+      "enunciado": "Pelas regras do CNJ, um juiz pode usar inteligência artificial generativa para apoiar a redação de uma decisão, desde que:",
+      "alternativas": [
+        "a parte pague pela ferramenta.",
+        "a parte contrária autorize o uso da ferramenta.",
+        "o tribunal abra mão do controle.",
+        "a ferramenta assine a decisão.",
+        "revise o texto e continue responsável por ele."
+      ],
+      "gabarito": 4,
+      "explicacao": "A ferramenta auxilia. A supervisão humana e a responsabilidade do magistrado permanecem.",
+      "fonte": "Resolução CNJ 615/2025"
+    },
+    {
+      "id": "en-083",
+      "disciplina": "Direito Digital",
+      "enunciado": "Uma empresa nega crédito com base apenas em tratamento automatizado de dados. Pela LGPD, o titular pode:",
+      "alternativas": [
+        "apagar o histórico de outros clientes.",
+        "aplicar multa à empresa.",
+        "pedir a revisão da decisão.",
+        "exigir a aprovação do crédito.",
+        "exigir o código-fonte do sistema."
+      ],
+      "gabarito": 2,
+      "explicacao": "O controlador também deve informar os critérios usados, respeitados os segredos comercial e industrial.",
+      "fonte": "Lei 13.709/2018, art. 20"
+    },
+    {
+      "id": "en-084",
+      "disciplina": "Direito Digital",
+      "enunciado": "Uma petição eletrônica é tempestiva quando enviada no último dia do prazo até:",
+      "alternativas": [
+        "as 24 horas.",
+        "o meio-dia.",
+        "o fim do expediente do fórum.",
+        "as 18 horas.",
+        "as 20 horas."
+      ],
+      "gabarito": 0,
+      "explicacao": "Vale o horário do juízo onde o ato deve ser praticado.",
+      "fonte": "Lei 11.419/2006, art. 3º; CPC, art. 213"
+    },
+    {
+      "id": "en-085",
+      "disciplina": "Direito Digital",
+      "enunciado": "Um documento eletrônico assinado com certificado da ICP-Brasil:",
+      "alternativas": [
+        "não serve como prova.",
+        "vale só com cópia em papel.",
+        "só vale se duas testemunhas também assinarem.",
+        "presume-se verdadeiro em relação a quem assinou.",
+        "só vale entre empresas."
+      ],
+      "gabarito": 3,
+      "explicacao": "Outros meios de comprovar autoria e integridade também valem, se as partes os admitirem.",
+      "fonte": "Medida Provisória 2.200-2/2001, art. 10"
+    },
+    {
+      "id": "en-086",
+      "disciplina": "Políticas Públicas",
+      "enunciado": "No ciclo das políticas públicas, a fase em que um problema passa a receber a atenção do governo é:",
+      "alternativas": [
+        "a implementação.",
+        "a avaliação.",
+        "a formação da agenda.",
+        "a extinção.",
+        "a formulação."
+      ],
+      "gabarito": 2,
+      "explicacao": "Na formulação, criam-se alternativas; na implementação, a decisão vira ação; na avaliação, medem-se os resultados.",
+      "fonte": "Teoria do ciclo de políticas públicas"
+    },
+    {
+      "id": "en-087",
+      "disciplina": "Políticas Públicas",
+      "enunciado": "Antes de criar um programa, o governo estuda o problema, as alternativas, os custos e os efeitos esperados. Essa avaliação é:",
+      "alternativas": [
+        "ex ante.",
+        "somatória.",
+        "de auditoria.",
+        "ex post.",
+        "de impacto realizado."
+      ],
+      "gabarito": 0,
+      "explicacao": "A avaliação ex post examina o que já foi executado.",
+      "fonte": "Guias federais de avaliação de políticas públicas"
+    },
+    {
+      "id": "en-088",
+      "disciplina": "Políticas Públicas",
+      "enunciado": "A lei que fixa, de forma regionalizada, diretrizes, objetivos e metas para despesas de capital e programas de duração continuada é:",
+      "alternativas": [
+        "o plano diretor.",
+        "a lei orçamentária anual.",
+        "a lei de diretrizes orçamentárias.",
+        "o plano plurianual.",
+        "a lei de responsabilidade fiscal."
+      ],
+      "gabarito": 3,
+      "explicacao": "A LDO traz metas e prioridades e orienta a LOA. A LOA estima a receita e fixa a despesa.",
+      "fonte": "Constituição, art. 165, § 1º"
+    },
+    {
+      "id": "en-089",
+      "disciplina": "Políticas Públicas",
+      "enunciado": "Desde a Emenda 109, de 2021, a Constituição determina que os órgãos da administração:",
+      "alternativas": [
+        "submetam toda política a plebiscito.",
+        "avaliem as políticas públicas e divulguem os resultados.",
+        "peçam autorização do Judiciário para cada novo programa.",
+        "terceirizem a avaliação.",
+        "mantenham a avaliação em sigilo."
+      ],
+      "gabarito": 1,
+      "explicacao": "A avaliação pode ser individual ou conjunta e deve informar o objeto avaliado e os resultados alcançados.",
+      "fonte": "Constituição, art. 37, § 16"
+    },
+    {
+      "id": "en-090",
+      "disciplina": "Políticas Públicas",
+      "enunciado": "Falta pessoal em um hospital público, de forma grave. Segundo o STF, ao intervir na política pública, o juiz deve, em regra:",
+      "alternativas": [
+        "assumir a gestão do hospital.",
+        "negar o pedido, por separação de Poderes.",
+        "fixar cada medida e cada prazo, sem ouvir o gestor.",
+        "nomear ele mesmo os servidores.",
+        "apontar os resultados e pedir um plano à administração."
+      ],
+      "gabarito": 4,
+      "explicacao": "A intervenção é possível quando o serviço falha de forma grave, mas a escolha dos meios fica com o gestor.",
+      "fonte": "STF, Tema 698 (RE 684.612)"
+    },
+    {
+      "id": "en-091",
+      "disciplina": "Políticas Públicas",
+      "enunciado": "O STF reconheceu o “estado de coisas inconstitucional” ao tratar:",
+      "alternativas": [
+        "do transporte escolar.",
+        "da previdência rural.",
+        "da falta de creches.",
+        "do sistema prisional.",
+        "da reforma agrária."
+      ],
+      "gabarito": 3,
+      "explicacao": "O conceito descreve violação massiva e persistente de direitos, causada por falhas estruturais de vários órgãos.",
+      "fonte": "STF, ADPF 347"
+    },
+    {
+      "id": "en-092",
+      "disciplina": "Políticas Públicas",
+      "enunciado": "Pela política de governança da administração federal, os mecanismos da governança pública são:",
+      "alternativas": [
+        "eleição, mandato e consulta.",
+        "liderança, estratégia e controle.",
+        "planejamento, licitação e pagamento.",
+        "hierarquia, disciplina e sigilo.",
+        "arrecadação, gasto e auditoria."
+      ],
+      "gabarito": 1,
+      "explicacao": "Governança não é gestão: ela avalia, direciona e monitora a gestão.",
+      "fonte": "Decreto 9.203/2017, arts. 2º, I, e 5º"
+    },
+    {
+      "id": "en-093",
+      "disciplina": "Políticas Públicas",
+      "enunciado": "Ao analisar a minuta de um programa social, o advogado público discorda da escolha política, mas não vê ilegalidade. Ele deve:",
+      "alternativas": [
+        "vetar o programa.",
+        "refazer a minuta com a política que prefere.",
+        "recusar-se a emitir parecer.",
+        "pedir ao juiz que decida.",
+        "afirmar a viabilidade jurídica e apontar riscos."
+      ],
+      "gabarito": 4,
+      "explicacao": "O parecer examina a juridicidade. Conveniência e oportunidade são do gestor eleito ou nomeado para isso.",
+      "fonte": "Constituição, art. 131; LC 73/1993, art. 11"
+    },
+    {
+      "id": "en-094",
+      "disciplina": "Políticas Públicas",
+      "enunciado": "Na tipologia de Theodore Lowi, a política que tira recursos de um grupo para transferir a outro é:",
+      "alternativas": [
+        "regulatória.",
+        "constitutiva.",
+        "redistributiva.",
+        "simbólica.",
+        "distributiva."
+      ],
+      "gabarito": 2,
+      "explicacao": "A distributiva entrega benefícios a grupos específicos, com custo diluído em toda a sociedade, e por isso gera menos conflito.",
+      "fonte": "Teoria das políticas públicas, Theodore Lowi"
+    },
+    {
+      "id": "en-095",
+      "disciplina": "Políticas Públicas",
+      "enunciado": "O conselho de saúde, previsto na Lei 8.142, é um órgão:",
+      "alternativas": [
+        "permanente e deliberativo.",
+        "formado só por gestores.",
+        "do Poder Legislativo.",
+        "temporário e consultivo.",
+        "privado e fiscalizador."
+      ],
+      "gabarito": 0,
+      "explicacao": "Ele reúne governo, prestadores, profissionais e usuários. A representação dos usuários é paritária em relação aos demais.",
+      "fonte": "Lei 8.142/1990, art. 1º, §§ 2º e 4º"
+    },
+    {
+      "id": "en-096",
+      "disciplina": "Políticas Públicas",
+      "enunciado": "Um município alega que criar vagas em creche é só uma escolha do gestor. Para o STF, a educação infantil:",
+      "alternativas": [
+        "pode ser cobrada das famílias.",
+        "é norma sem nenhum efeito.",
+        "depende de lei de cada município.",
+        "é dever só da União.",
+        "é direito exigível individualmente."
+      ],
+      "gabarito": 4,
+      "explicacao": "A creche e a pré-escola podem ser exigidas em juízo. O Poder Público tem o dever jurídico de garanti-las.",
+      "fonte": "STF, Tema 548 (RE 1.008.166)"
+    },
+    {
+      "id": "en-097",
+      "disciplina": "Políticas Públicas",
+      "enunciado": "A Agenda 2030 da ONU se organiza em:",
+      "alternativas": [
+        "8 Objetivos do Milênio.",
+        "10 tratados obrigatórios.",
+        "17 Objetivos de Desenvolvimento Sustentável.",
+        "10 tratados de cumprimento obrigatório por todos.",
+        "5 convenções climáticas."
+      ],
+      "gabarito": 2,
+      "explicacao": "Os 8 Objetivos do Milênio vieram antes, com prazo até 2015.",
+      "fonte": "Resolução 70/1 da Assembleia Geral da ONU"
+    },
+    {
+      "id": "en-098",
+      "disciplina": "Teoria Geral do Direito",
+      "enunciado": "Uma lei é publicada sem dizer quando começa a valer. No Brasil, ela entra em vigor em:",
+      "alternativas": [
+        "45 dias.",
+        "90 dias.",
+        "3 meses.",
+        "no mesmo dia.",
+        "30 dias."
+      ],
+      "gabarito": 0,
+      "explicacao": "Três meses é o prazo nos Estados estrangeiros, quando a lei brasileira é admitida ali.",
+      "fonte": "LINDB, art. 1º"
+    },
+    {
+      "id": "en-099",
+      "disciplina": "Teoria Geral do Direito",
+      "enunciado": "A Lei B revoga a Lei A. Depois, a Lei C revoga a Lei B e nada diz sobre a Lei A. A Lei A:",
+      "alternativas": [
+        "volta a valer por decreto.",
+        "vale só para casos antigos.",
+        "volta a valer na hora.",
+        "continua revogada.",
+        "volta a valer em 45 dias."
+      ],
+      "gabarito": 3,
+      "explicacao": "No Brasil, a repristinação não é automática: precisa estar expressa.",
+      "fonte": "LINDB, art. 2º, § 3º"
+    },
+    {
+      "id": "en-100",
+      "disciplina": "Teoria Geral do Direito",
+      "enunciado": "Quando a lei é omissa, a LINDB manda o juiz decidir de acordo com:",
+      "alternativas": [
+        "o parecer da administração.",
+        "a analogia, os costumes e os princípios gerais.",
+        "a própria convicção moral.",
+        "a opinião do Ministério Público.",
+        "a lei estrangeira mais recente sobre o tema."
+      ],
+      "gabarito": 1,
+      "explicacao": "O juiz não pode deixar de decidir alegando lacuna.",
+      "fonte": "LINDB, art. 4º; CPC, art. 140"
+    },
+    {
+      "id": "en-101",
+      "disciplina": "Teoria Geral do Direito",
+      "enunciado": "Uma decisão de controle se apoia só no “interesse público”, sem examinar os efeitos concretos. Ela contraria a LINDB porque:",
+      "alternativas": [
+        "valor abstrato exige considerar as consequências práticas.",
+        "princípios não têm força normativa.",
+        "só a lei pode ser citada.",
+        "interesse público é conceito sem validade no direito atual.",
+        "o controlador não pode decidir."
+      ],
+      "gabarito": 0,
+      "explicacao": "A motivação também deve mostrar a necessidade e a adequação da medida, diante das alternativas possíveis.",
+      "fonte": "LINDB, art. 20"
+    },
+    {
+      "id": "en-102",
+      "disciplina": "Teoria Geral do Direito",
+      "enunciado": "Pela LINDB, o agente público responde pessoalmente por suas decisões ou opiniões técnicas em caso de:",
+      "alternativas": [
+        "culpa leve.",
+        "divergência com o controlador.",
+        "mudança de jurisprudência.",
+        "dolo ou erro grosseiro.",
+        "qualquer erro."
+      ],
+      "gabarito": 3,
+      "explicacao": "A regra busca proteger o gestor honesto que precisa decidir em situação de incerteza.",
+      "fonte": "LINDB, art. 28"
+    },
+    {
+      "id": "en-103",
+      "disciplina": "Teoria Geral do Direito",
+      "enunciado": "Um órgão muda a interpretação de norma de conteúdo indeterminado e cria novo dever. Pela LINDB, a decisão deve prever:",
+      "alternativas": [
+        "consulta prévia ao STF.",
+        "regime de transição, quando indispensável.",
+        "anulação dos atos anteriores.",
+        "aplicação retroativa imediata.",
+        "multa para quem seguia a regra antiga."
+      ],
+      "gabarito": 1,
+      "explicacao": "A transição serve para que o novo dever seja cumprido de modo proporcional, equânime e eficiente.",
+      "fonte": "LINDB, art. 23"
+    },
+    {
+      "id": "en-104",
+      "disciplina": "Teoria Geral do Direito",
+      "enunciado": "Ao julgar as contas de um gestor, o controlador deve considerar, pela LINDB:",
+      "alternativas": [
+        "a filiação política do gestor.",
+        "só o texto literal da lei, sem olhar o contexto.",
+        "só o resultado financeiro.",
+        "a opinião pública.",
+        "os obstáculos e as dificuldades reais do gestor."
+      ],
+      "gabarito": 4,
+      "explicacao": "Entram na conta também as exigências das políticas públicas a cargo dele, sem prejuízo dos direitos dos administrados.",
+      "fonte": "LINDB, art. 22"
+    },
+    {
+      "id": "en-105",
+      "disciplina": "Teoria Geral do Direito",
+      "enunciado": "Para Hans Kelsen, uma norma jurídica é válida porque:",
+      "alternativas": [
+        "é justa.",
+        "é obedecida pela maioria das pessoas.",
+        "foi produzida conforme uma norma superior.",
+        "vem da vontade divina.",
+        "gera bons resultados."
+      ],
+      "gabarito": 2,
+      "explicacao": "A cadeia de validade termina na norma fundamental, que é pressuposta. Justiça e validade são questões distintas.",
+      "fonte": "Hans Kelsen, Teoria Pura do Direito"
+    },
+    {
+      "id": "en-106",
+      "disciplina": "Teoria Geral do Direito",
+      "enunciado": "Para H. L. A. Hart, a regra que permite identificar quais normas pertencem ao sistema jurídico é:",
+      "alternativas": [
+        "a regra de ouro.",
+        "a regra de reconhecimento.",
+        "o imperativo categórico.",
+        "a regra de alteração.",
+        "a norma fundamental."
+      ],
+      "gabarito": 1,
+      "explicacao": "Ela é uma prática social aceita pelas autoridades, enquanto a norma fundamental de Kelsen é pressuposta.",
+      "fonte": "H. L. A. Hart, O Conceito de Direito"
+    },
+    {
+      "id": "en-107",
+      "disciplina": "Teoria Geral do Direito",
+      "enunciado": "Para Ronald Dworkin, diante de um conflito, os princípios se distinguem das regras porque:",
+      "alternativas": [
+        "precisam estar escritos.",
+        "só existem na moral.",
+        "valem no tudo ou nada.",
+        "não obrigam o juiz.",
+        "têm dimensão de peso."
+      ],
+      "gabarito": 4,
+      "explicacao": "A regra válida se aplica ou não se aplica. O princípio pode ceder em um caso sem perder a validade.",
+      "fonte": "Ronald Dworkin, Levando os Direitos a Sério"
+    },
+    {
+      "id": "en-108",
+      "disciplina": "Teoria Geral do Direito",
+      "enunciado": "Para Robert Alexy, os princípios são:",
+      "alternativas": [
+        "normas inválidas.",
+        "regras sem sanção.",
+        "mandamentos de otimização.",
+        "comandos definitivos.",
+        "conselhos ao legislador."
+      ],
+      "gabarito": 2,
+      "explicacao": "Devem ser realizados na maior medida possível, dentro das possibilidades fáticas e jurídicas. Por isso a colisão se resolve por ponderação.",
+      "fonte": "Robert Alexy, Teoria dos Direitos Fundamentais"
+    },
+    {
+      "id": "en-109",
+      "disciplina": "Teoria Geral do Direito",
+      "enunciado": "Uma lei geral nova trata do mesmo tema de uma lei especial antiga, sem revogá-la nem ser incompatível. Em regra:",
+      "alternativas": [
+        "a lei especial continua em vigor.",
+        "a lei geral revoga a especial.",
+        "as duas perdem a validade.",
+        "vale a mais favorável ao Estado.",
+        "o juiz escolhe livremente."
+      ],
+      "gabarito": 0,
+      "explicacao": "Lei nova com disposições gerais ou especiais, a par das existentes, não revoga nem modifica a anterior.",
+      "fonte": "LINDB, art. 2º, § 2º"
+    },
+    {
+      "id": "en-110",
+      "disciplina": "Teoria Geral do Direito",
+      "enunciado": "O “véu da ignorância”, usado para escolher princípios de justiça sem saber a própria posição social, é ideia de:",
+      "alternativas": [
+        "Karl Marx.",
+        "Jeremy Bentham.",
+        "Thomas Hobbes.",
+        "John Rawls.",
+        "Robert Nozick."
+      ],
+      "gabarito": 3,
+      "explicacao": "Na posição original, ninguém sabe se será rico ou pobre, e por isso todos buscam regras imparciais.",
+      "fonte": "John Rawls, Uma Teoria da Justiça"
+    },
+    {
+      "id": "en-111",
+      "disciplina": "Teoria Geral do Direito",
+      "enunciado": "Em Aristóteles, a justiça que reparte bens e honras conforme o mérito de cada um é a:",
+      "alternativas": [
+        "retributiva.",
+        "procedimental.",
+        "distributiva.",
+        "corretiva.",
+        "comutativa."
+      ],
+      "gabarito": 2,
+      "explicacao": "A distributiva segue a proporção. A corretiva restabelece a igualdade entre as partes de uma relação.",
+      "fonte": "Aristóteles, Ética a Nicômaco, livro V"
+    },
+    {
+      "id": "en-112",
+      "disciplina": "Teoria Geral do Direito",
+      "enunciado": "Para Max Weber, a obediência a regras impessoais e a cargos com competência definida caracteriza a dominação:",
+      "alternativas": [
+        "legal-racional.",
+        "patrimonial.",
+        "tradicional.",
+        "carismática.",
+        "patriarcal."
+      ],
+      "gabarito": 0,
+      "explicacao": "A burocracia é o tipo mais puro dessa forma. A tradicional se apoia no costume; a carismática, na pessoa do líder.",
+      "fonte": "Max Weber, Economia e Sociedade"
+    },
+    {
+      "id": "en-113",
+      "disciplina": "Teoria Geral do Direito",
+      "enunciado": "Para Émile Durkheim, a coesão das sociedades modernas, baseada na divisão do trabalho, é a solidariedade:",
+      "alternativas": [
+        "mecânica.",
+        "carismática.",
+        "tradicional.",
+        "orgânica.",
+        "contratual pura."
+      ],
+      "gabarito": 3,
+      "explicacao": "A mecânica é típica de sociedades em que as pessoas são muito parecidas, com forte direito repressivo.",
+      "fonte": "Émile Durkheim, Da Divisão do Trabalho Social"
+    },
+    {
+      "id": "en-114",
+      "disciplina": "Teoria Geral do Direito",
+      "enunciado": "Uma sentença judicial estrangeira, em regra, só produz efeitos no Brasil depois de homologada:",
+      "alternativas": [
+        "pelo Ministério da Justiça.",
+        "pelo STJ.",
+        "pelo Senado.",
+        "pela Justiça Federal de primeiro grau.",
+        "pelo STF."
+      ],
+      "gabarito": 1,
+      "explicacao": "A competência passou do STF para o STJ em 2004. O divórcio consensual simples dispensa a homologação.",
+      "fonte": "Constituição, art. 105, I, i; CPC, art. 961"
+    },
+    {
+      "id": "en-115",
+      "disciplina": "Teoria Geral do Direito",
+      "enunciado": "Um Advogado da União quer manter escritório particular para causas entre empresas privadas. Pela Lei Orgânica da AGU, ele:",
+      "alternativas": [
+        "pode, se avisar a OAB.",
+        "pode, se não cobrar honorários.",
+        "pode, se nenhuma das causas for contra a União.",
+        "pode, com horário compatível.",
+        "não pode advogar fora das atribuições do cargo."
+      ],
+      "gabarito": 4,
+      "explicacao": "Membros efetivos da AGU não podem exercer a advocacia fora das atribuições institucionais.",
+      "fonte": "LC 73/1993, art. 28, I"
+    },
+    {
+      "id": "en-116",
+      "disciplina": "Direito Constitucional",
+      "enunciado": "A instituição que representa a União judicial e extrajudicialmente é:",
+      "alternativas": [
+        "a Controladoria-Geral da União.",
+        "o Ministério Público Federal.",
+        "a Defensoria Pública da União.",
+        "a Advocacia-Geral da União.",
+        "o Ministério da Justiça."
+      ],
+      "gabarito": 3,
+      "explicacao": "Além de representar a União, a AGU presta consultoria e assessoramento jurídico ao Poder Executivo.",
+      "fonte": "Constituição, art. 131"
+    },
+    {
+      "id": "en-117",
+      "disciplina": "Direito Constitucional",
+      "enunciado": "Na execução da dívida ativa de natureza TRIBUTÁRIA, a União é representada:",
+      "alternativas": [
+        "pela Receita Federal.",
+        "pela Procuradoria-Geral da Fazenda Nacional.",
+        "pela Procuradoria-Geral Federal, como autarquia.",
+        "pelo Ministério Público Federal.",
+        "pelo Tribunal de Contas da União."
+      ],
+      "gabarito": 1,
+      "explicacao": "A Procuradoria-Geral Federal representa autarquias e fundações públicas federais.",
+      "fonte": "Constituição, art. 131, § 3º"
+    },
+    {
+      "id": "en-118",
+      "disciplina": "Direito Constitucional",
+      "enunciado": "O Advogado-Geral da União é escolhido pelo Presidente da República entre:",
+      "alternativas": [
+        "nomes aprovados antes pelo Senado.",
+        "ministros do STJ.",
+        "advogados indicados pela OAB.",
+        "membros da carreira, em lista tríplice votada por seus pares.",
+        "cidadãos maiores de 35 anos, com notável saber jurídico."
+      ],
+      "gabarito": 4,
+      "explicacao": "O cargo é de livre nomeação. A Constituição não exige que seja da carreira nem sabatina do Senado.",
+      "fonte": "Constituição, art. 131, § 1º"
+    },
+    {
+      "id": "en-119",
+      "disciplina": "Direito Constitucional",
+      "enunciado": "Na ação direta de inconstitucionalidade, a Constituição atribui ao Advogado-Geral da União o papel de:",
+      "alternativas": [
+        "relatar o processo.",
+        "modular os efeitos.",
+        "defender o ato impugnado.",
+        "propor a ação.",
+        "dar parecer imparcial."
+      ],
+      "gabarito": 2,
+      "explicacao": "O STF admite que ele deixe de defender o ato em situações específicas, como quando já há decisão do Tribunal pela inconstitucionalidade.",
+      "fonte": "Constituição, art. 103, § 3º"
+    },
+    {
+      "id": "en-120",
+      "disciplina": "Direito Constitucional",
+      "enunciado": "O Código Tributário Nacional nasceu como lei ordinária e hoje só muda por lei complementar. Isso se explica:",
+      "alternativas": [
+        "pela recepção.",
+        "pelo poder constituinte difuso.",
+        "pela repristinação.",
+        "pela desconstitucionalização.",
+        "pela mutação constitucional."
+      ],
+      "gabarito": 0,
+      "explicacao": "Na recepção, importa a compatibilidade de conteúdo. A norma antiga ganha a forma que a nova Constituição exige para a matéria.",
+      "fonte": "Teoria da recepção; Constituição, art. 146"
+    },
+    {
+      "id": "en-121",
+      "disciplina": "Direito Constitucional",
+      "enunciado": "Para questionar no STF, em controle concentrado, uma lei federal de 1970 que contraria preceito fundamental da Constituição de 1988, cabe:",
+      "alternativas": [
+        "ação direta de inconstitucionalidade.",
+        "ação declaratória de constitucionalidade.",
+        "ação direta por omissão.",
+        "mandado de injunção.",
+        "ADPF."
+      ],
+      "gabarito": 4,
+      "explicacao": "Direito anterior à Constituição não é objeto de ADI: a questão é de recepção. A ADPF alcança os atos anteriores.",
+      "fonte": "Lei 9.882/1999, art. 1º, parágrafo único, I"
+    },
+    {
+      "id": "en-122",
+      "disciplina": "Direito Constitucional",
+      "enunciado": "Para aprovar súmula vinculante, o STF precisa do voto de:",
+      "alternativas": [
+        "maioria simples.",
+        "três quintos dos seus membros.",
+        "dois terços dos seus membros.",
+        "todos os seus membros.",
+        "maioria absoluta dos seus membros."
+      ],
+      "gabarito": 2,
+      "explicacao": "São oito ministros, depois de reiteradas decisões sobre matéria constitucional.",
+      "fonte": "Constituição, art. 103-A"
+    },
+    {
+      "id": "en-123",
+      "disciplina": "Direito Constitucional",
+      "enunciado": "O texto da Constituição não muda, mas seu sentido passa a ser outro pela interpretação. Esse fenômeno é:",
+      "alternativas": [
+        "mutação constitucional.",
+        "recepção.",
+        "repristinação.",
+        "emenda constitucional.",
+        "revisão constitucional."
+      ],
+      "gabarito": 0,
+      "explicacao": "É a mudança informal. A emenda e a revisão alteram o texto por procedimento formal.",
+      "fonte": "Teoria da Constituição"
+    },
+    {
+      "id": "en-124",
+      "disciplina": "Direito Constitucional",
+      "enunciado": "Os estados podem legislar sobre questões específicas de matéria privativa da União quando autorizados por:",
+      "alternativas": [
+        "resolução do Senado.",
+        "lei ordinária.",
+        "decreto do Presidente.",
+        "lei complementar.",
+        "medida provisória."
+      ],
+      "gabarito": 3,
+      "explicacao": "Já na competência concorrente, os estados suplementam as normas gerais sem precisar dessa autorização.",
+      "fonte": "Constituição, art. 22, parágrafo único"
+    },
+    {
+      "id": "en-125",
+      "disciplina": "Direito Constitucional",
+      "enunciado": "Um aumento de IPI é publicado em março. Ele pode ser cobrado:",
+      "alternativas": [
+        "no mesmo dia.",
+        "depois de 90 dias.",
+        "só no ano seguinte.",
+        "depois de 30 dias.",
+        "depois de 180 dias."
+      ],
+      "gabarito": 1,
+      "explicacao": "O IPI não segue a anterioridade anual, mas segue a nonagesimal.",
+      "fonte": "Constituição, art. 150, III, c, e § 1º"
+    },
+    {
+      "id": "en-126",
+      "disciplina": "Direito Constitucional",
+      "enunciado": "Salvo os casos previstos na Constituição, o Estado só explora diretamente atividade econômica quando necessário:",
+      "alternativas": [
+        "à segurança nacional ou a relevante interesse coletivo.",
+        "à criação de empregos públicos.",
+        "à concorrência com empresas privadas do mesmo setor.",
+        "ao equilíbrio da previdência.",
+        "ao aumento da arrecadação."
+      ],
+      "gabarito": 0,
+      "explicacao": "A necessidade precisa ser definida em lei. A regra é a livre iniciativa.",
+      "fonte": "Constituição, art. 173"
+    },
+    {
+      "id": "en-127",
+      "disciplina": "Direito Constitucional",
+      "enunciado": "As terras tradicionalmente ocupadas pelos indígenas são:",
+      "alternativas": [
+        "bens dos estados.",
+        "sujeitas a usucapião.",
+        "alienáveis com licitação.",
+        "inalienáveis e indisponíveis.",
+        "de propriedade privada dos indígenas."
+      ],
+      "gabarito": 3,
+      "explicacao": "Elas são bens da União. Aos indígenas cabem a posse permanente e o usufruto exclusivo das riquezas do solo, dos rios e dos lagos. Os direitos sobre elas são imprescritíveis.",
+      "fonte": "Constituição, arts. 20, XI, e 231, §§ 2º e 4º"
+    },
+    {
+      "id": "en-128",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "Para licitar bens e serviços COMUNS, a Lei 14.133 torna obrigatória a modalidade:",
+      "alternativas": [
+        "diálogo competitivo.",
+        "pregão.",
+        "concorrência.",
+        "concurso.",
+        "leilão."
+      ],
+      "gabarito": 1,
+      "explicacao": "Comum é o bem ou serviço cujo padrão pode ser definido de forma objetiva no edital, por especificações usuais de mercado.",
+      "fonte": "Lei 14.133/2021, art. 6º, XLI"
+    },
+    {
+      "id": "en-129",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "Contratar artista consagrado pela crítica ou pelo público é hipótese de:",
+      "alternativas": [
+        "dispensa de licitação.",
+        "licitação por concurso.",
+        "licitação deserta.",
+        "credenciamento obrigatório.",
+        "inexigibilidade de licitação."
+      ],
+      "gabarito": 4,
+      "explicacao": "Na inexigibilidade, a competição é inviável. Na dispensa, ela seria possível, mas a lei permite contratar diretamente.",
+      "fonte": "Lei 14.133/2021, art. 74, II"
+    },
+    {
+      "id": "en-130",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "Segundo o STF, o poder de polícia pode ser delegado, por lei, a entidade de direito privado da administração indireta que:",
+      "alternativas": [
+        "atue em concorrência com empresas privadas.",
+        "seja contratada por licitação para fiscalizar.",
+        "tenha capital majoritariamente público e preste só serviço público, sem concorrência.",
+        "seja uma associação civil sem vínculo com o Estado.",
+        "tenha capital majoritariamente privado, desde que contratada por licitação e com fins lucrativos."
+      ],
+      "gabarito": 2,
+      "explicacao": "O caso tratava de multas de trânsito aplicadas por sociedade de economia mista. A ordem de polícia, que é a fase legislativa, não se delega.",
+      "fonte": "STF, Tema 532 (RE 633.782)"
+    },
+    {
+      "id": "en-131",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "Durante uma enchente, a autoridade usa o galpão de um particular para abrigar pessoas. Trata-se de:",
+      "alternativas": [
+        "tombamento.",
+        "requisição administrativa.",
+        "confisco.",
+        "desapropriação.",
+        "servidão administrativa."
+      ],
+      "gabarito": 1,
+      "explicacao": "Exige iminente perigo público. A indenização é posterior e só cabe se houver dano.",
+      "fonte": "Constituição, art. 5º, XXV"
+    },
+    {
+      "id": "en-132",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "Na concessão patrocinada, o parceiro privado recebe:",
+      "alternativas": [
+        "salário pago pelo Estado.",
+        "só tarifa do usuário.",
+        "só contraprestação pública, como usuária direta.",
+        "só receita de publicidade.",
+        "tarifa do usuário e contraprestação pública."
+      ],
+      "gabarito": 4,
+      "explicacao": "Quando a administração é a usuária direta ou indireta do serviço, a concessão é administrativa.",
+      "fonte": "Lei 11.079/2004, art. 2º"
+    },
+    {
+      "id": "en-133",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "O prazo máximo de um contrato de parceria público-privada, já com prorrogação, é de:",
+      "alternativas": [
+        "20 anos.",
+        "25 anos.",
+        "35 anos.",
+        "50 anos.",
+        "10 anos."
+      ],
+      "gabarito": 2,
+      "explicacao": "O mínimo é de 5 anos, e o contrato deve ter valor de pelo menos 10 milhões de reais.",
+      "fonte": "Lei 11.079/2004, arts. 2º, § 4º, e 5º, I"
+    },
+    {
+      "id": "en-134",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "Um servidor causa dano a um particular no exercício da função. Segundo o STF, a ação de indenização deve ser proposta contra:",
+      "alternativas": [
+        "o ente público.",
+        "o ente e o servidor, sempre juntos.",
+        "o chefe do servidor.",
+        "qualquer um, à escolha da vítima.",
+        "o servidor, somente."
+      ],
+      "gabarito": 0,
+      "explicacao": "O servidor não é parte legítima. O Estado pode cobrá-lo depois, em ação de regresso, se houver dolo ou culpa.",
+      "fonte": "STF, Tema 940 (RE 1.027.633); Constituição, art. 37, § 6º"
+    },
+    {
+      "id": "en-135",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "Segundo o STF, é imprescritível a ação de ressarcimento ao erário fundada em:",
+      "alternativas": [
+        "acidente de trânsito.",
+        "decisão condenatória de tribunal de contas.",
+        "qualquer ilícito civil.",
+        "ato doloso de improbidade administrativa.",
+        "ato culposo de servidor."
+      ],
+      "gabarito": 3,
+      "explicacao": "Ilícito civil comum prescreve, e a cobrança baseada em decisão de tribunal de contas também.",
+      "fonte": "STF, Temas 666, 897 e 899"
+    },
+    {
+      "id": "en-136",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "Em regra, a pretensão de um particular contra a Fazenda Pública prescreve em:",
+      "alternativas": [
+        "20 anos.",
+        "3 anos.",
+        "5 anos.",
+        "10 anos.",
+        "2 anos."
+      ],
+      "gabarito": 2,
+      "explicacao": "Para o STJ, a regra especial prevalece sobre os 3 anos do Código Civil.",
+      "fonte": "Decreto 20.910/1932, art. 1º; STJ, Tema 553"
+    },
+    {
+      "id": "en-137",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "Um servidor em cargo em comissão é exonerado, e o ato alega falta de verba. Prova-se que a verba existia. O ato é:",
+      "alternativas": [
+        "inválido, pela teoria dos motivos determinantes.",
+        "válido, porque o cargo é de livre exoneração.",
+        "válido, porque motivo não se controla.",
+        "inexistente.",
+        "revogado automaticamente."
+      ],
+      "gabarito": 0,
+      "explicacao": "O motivo nem precisava ser dado. Uma vez declarado, a validade do ato passa a depender de ele ser verdadeiro.",
+      "fonte": "Teoria dos motivos determinantes"
+    },
+    {
+      "id": "en-138",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "Entre os bens públicos, podem ser alienados, observada a lei, os:",
+      "alternativas": [
+        "de uso especial.",
+        "afetados a serviço público.",
+        "tombados como de uso comum.",
+        "dominicais.",
+        "de uso comum do povo."
+      ],
+      "gabarito": 3,
+      "explicacao": "Os de uso comum e os de uso especial são inalienáveis enquanto conservarem essa qualificação.",
+      "fonte": "Código Civil, arts. 99 a 101"
+    },
+    {
+      "id": "en-139",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "O Presidente da República pode, por decreto e sem lei, extinguir:",
+      "alternativas": [
+        "autarquias.",
+        "cargos públicos vagos.",
+        "empresas públicas.",
+        "ministérios.",
+        "cargos ocupados."
+      ],
+      "gabarito": 1,
+      "explicacao": "O decreto autônomo também organiza a administração federal, se não aumentar despesa nem criar ou extinguir órgãos.",
+      "fonte": "Constituição, art. 84, VI"
+    },
+    {
+      "id": "en-140",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "A concessionária descumpre o contrato de forma grave, e o poder concedente extingue a concessão. Trata-se de:",
+      "alternativas": [
+        "anulação.",
+        "encampação.",
+        "rescisão pela concessionária.",
+        "reversão antecipada.",
+        "caducidade."
+      ],
+      "gabarito": 4,
+      "explicacao": "A encampação ocorre por interesse público, com lei autorizativa e indenização prévia, sem culpa da concessionária.",
+      "fonte": "Lei 8.987/1995, arts. 37 e 38"
+    },
+    {
+      "id": "en-141",
+      "disciplina": "Direito Administrativo",
+      "enunciado": "Em contrato de REFORMA de edifício, a administração pode impor acréscimos unilaterais de até:",
+      "alternativas": [
+        "25% do valor inicial atualizado.",
+        "30% do valor inicial atualizado.",
+        "75% do valor inicial atualizado.",
+        "50% do valor inicial atualizado.",
+        "100% do valor inicial atualizado."
+      ],
+      "gabarito": 3,
+      "explicacao": "A regra geral é 25%. O limite de 50% vale só para acréscimos em reforma de edifício ou de equipamento.",
+      "fonte": "Lei 14.133/2021, art. 125"
+    },
+  ],
   receita: [
     {
       "id": "rf-001",
@@ -4215,46 +6333,10 @@ export const BANK = {
   ],
 };
 
-// Percentual dos 220 pontos da prova objetiva da Receita, pelo edital de 2026.
-export const PESOS = {
-  "Analista": [
-    [
-      "Legislação Tributária",
-      20
-    ],
-    [
-      "Legislação Aduaneira",
-      20
-    ],
-    [
-      "Direito Tributário e Previdenciário",
-      18.2
-    ],
-    [
-      "Contabilidade Geral",
-      14.5
-    ],
-    [
-      "Língua Portuguesa",
-      4.5
-    ],
-    [
-      "Fluência em Dados",
-      4.5
-    ],
-    [
-      "Outras cinco matérias",
-      18.2
-    ]
-  ]
-};
-
 // Provas no site das bancas. Os enunciados delas não são copiados para cá.
 export const PROVAS = {
-  receita: [
-    ['Analista 2023, manhã, tipo 1', 'https://conhecimento.fgv.br/sites/default/files/concursos/cns102-analista-tributario-da-receita-federal-do-brasil-atrfbcns102-tipo-1.pdf'],
-    ['Analista 2023, tarde, tipo 1', 'https://conhecimento.fgv.br/sites/default/files/concursos/cns202-analista-tributario-da-receita-federal-do-brasil-atrfbcns202-tipo-1.pdf'],
-    ['Gabarito definitivo de 2023', 'https://conhecimento.fgv.br/sites/default/files/concursos/gabarito-definitivo-rfb_analista-_0.pdf'],
+  enap: [
+    ['Inscrição e edital no Cebraspe', 'https://www.cebraspe.org.br/concursos/AGU_26_ENAP'],
   ],
   anpd: [
     ['Anatel 2024, conhecimentos básicos', 'https://cdn.cebraspe.org.br/concursos/ANATEL_24/arquivos/961_ANATEL_CB1_01.PDF'],

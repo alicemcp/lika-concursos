@@ -1,6 +1,6 @@
 # Passeio com a Nocciola
 
-App de estudo para os concursos da Receita Federal (FGV) e da ANPD (Cebraspe). São passeios de 5, 10 ou 20 questões, com parada a cada 5, caderno de respostas por disciplina e revisão em 3, 7, 16 e 35 dias. Questão errada volta depois de 10 minutos.
+App de estudo para o ENAP, Exame Nacional da Advocacia Pública, e o concurso da ANPD, os dois do Cebraspe. São passeios de 5, 10 ou 20 questões, com parada a cada 5, caderno de respostas por disciplina e revisão em 3, 7, 16 e 35 dias. Questão errada volta depois de 10 minutos.
 
 Não há etapa de compilação. A pasta `public/` é o site.
 
@@ -20,13 +20,13 @@ Sem o passo 4, o app funciona e guarda o progresso só no navegador.
 
 ## Cronograma
 
-- `edital.js`: os programas dos dois editais, item por item.
+- `edital.js`: os programas dos dois editais. O da ANPD está item por item; o do ENAP, por eixo, com os tópicos resumidos.
 - `matriz.js`: os assuntos de estudo e a quais itens de cada edital eles correspondem. O peso e a parte coincidente são estimativas.
-- `pesos.js`: pontos de cada assunto. Os da Receita vêm do edital e da prova FGV de 2023. Na ANPD, o edital só dá o total de cada bloco: a repartição por matéria é estimada, e a contagem vem de provas do Cebraspe para outros órgãos.
+- `pesos.js`: pontos de cada assunto. O ENAP não diz quantas questões caem por matéria: a divisão dos 80 pontos é estimada. Na ANPD, o edital só dá o total de cada bloco: a repartição por matéria é estimada, e a contagem vem de provas do Cebraspe para outros órgãos.
 - `plano.js`: gera as sessões de 28/12/2026 até as provas, seis dias por semana, e refaz o que ficou para trás. O progresso fica na coluna `progresso.dados`, sem tabela nova.
 - `telas-plano.js`: as telas Hoje, Agenda, Painel e Matriz.
 
-As horas seguem os pontos de cada matéria nas duas provas. Dentro da matéria, o que mais caiu na banca leva mais tempo. Raciocínio Lógico e Fluência em Dados têm reforço: o dobro das horas, tiradas das matérias com mais tempo. Português e Inglês começam fora do estudo. Dá para religar em Plano, Agenda, Ajustar o cronograma, onde também mudam a folga e a divisão das horas.
+As horas seguem os pontos de cada matéria nas duas provas. Dentro da matéria, o que mais caiu na banca leva mais tempo. Uma matéria pode ter reforço: o dobro das horas, tiradas das que têm mais tempo. Português começa fora do estudo. Dá para religar em Plano, Agenda, Ajustar o cronograma, onde também mudam a folga e a divisão das horas.
 
 As datas das provas são as prováveis e mudam em Plano, Agenda, Ajustar o cronograma.
 
@@ -36,7 +36,9 @@ No celular que dobra, fechado, o app troca sozinho para um modo curto: 5 questõ
 
 ## Questões
 
-Ficam em `public/js/questoes.js`. São autorais, feitas para os cargos de Analista-Tributário (Receita) e Especialista, Cargo 2 Direito (ANPD), com base em fontes públicas, sem revisão de professor. O `id` de uma questão nunca muda, porque o histórico depende dele.
+Ficam em `public/js/questoes.js`. São autorais, feitas para o ENAP e para o cargo de Especialista, Cargo 2 Direito (ANPD), com base em fontes públicas, sem revisão de professor. O `id` de uma questão nunca muda, porque o histórico depende dele.
+
+O app já foi preparado para a Receita Federal. As questões dela continuam no arquivo, e as de Constitucional e Administrativo entram no treino do ENAP. O que já foi estudado continua no histórico do plano.
 
 
 A tabela `questoes_privadas` guarda questões que só a dona da conta lê, depois do login. Elas entram por um arquivo JSON, em Casinha, Conta. O texto delas não entra neste repositório, nem em migração nem em teste.

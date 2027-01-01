@@ -8,7 +8,7 @@ export const INTERVALOS = [3, 7, 16, 35];
 export function estadoInicial() {
   return {
     respostas: [], // { id, q, r: 'a' acerto | 'e' erro | 'b' em branco, t, s: já enviada }
-    ajustes: { c: 'receita', en: 0, calm: false, on: [], t: 0 },
+    ajustes: { c: 'enap', en: 0, calm: false, on: [], t: 0 },
     comprados: [],
     notas: [], // { id, texto, t, fora }
     plano: null, // cronograma, em plano.js
@@ -18,6 +18,14 @@ export function estadoInicial() {
 }
 
 export const resultado = (questao, escolha) => escolha < 0 ? 'b' : escolha === questao.gabarito ? 'a' : 'e';
+
+// O ENAP usa as questões próprias e as da Receita que cobram a mesma matéria, também com cinco alternativas.
+// As outras da Receita saem do treino, mas continuam existindo para o histórico.
+const SERVE_AO_ENAP = ['Direito Constitucional', 'Direito Administrativo'];
+export function bancos(todas) {
+  const de = c => todas[c] ?? [];
+  return { enap: [...de('enap'), ...de('receita').filter(q => SERVE_AO_ENAP.includes(q.disciplina))], anpd: de('anpd') };
+}
 
 // Petiscos vêm das respostas menos as compras, para dois aparelhos nunca discordarem.
 export function petiscos(e) {
@@ -115,7 +123,7 @@ export function lerArquivo(texto) {
   if (!Array.isArray(qs) || !qs.length) throw new Error('vazio');
   return qs.map(({ id, concurso, ...dados }, ordem) => {
     const n = concurso === 'anpd' ? 2 : 5;
-    const ok = typeof id === 'string' && /^[a-z0-9]+-\d+$/.test(id) && id.length <= 40 && !ids.has(id) && ['receita', 'anpd'].includes(concurso)
+    const ok = typeof id === 'string' && /^[a-z0-9]+-\d+$/.test(id) && id.length <= 40 && !ids.has(id) && ['enap', 'receita', 'anpd'].includes(concurso)
       && ['disciplina', 'enunciado', 'explicacao', 'fonte'].every(k => typeof dados[k] === 'string' && dados[k].trim())
       && (concurso === 'anpd' ? !dados.alternativas : dados.alternativas?.length === 5 && dados.alternativas.every(a => typeof a === 'string'))
       && Number.isInteger(dados.gabarito) && dados.gabarito >= 0 && dados.gabarito < n;

@@ -6,17 +6,17 @@ export const INICIO = '2026-12-28', HORAS_DIA = 4;
 export const DIVISOES = {
   pesos: { nome: 'Pelos pontos e pelo que mais cai' },
   igual: { nome: 'Horas iguais para cada matéria' },
-  pedida: { nome: '65% comuns, 20% ATRFB, 15% ANPD', h: { comum: 0.65, receita: 0.20, anpd: 0.15 } },
-  pontos: { nome: '35% comuns, 55% ATRFB, 10% ANPD', h: { comum: 0.35, receita: 0.55, anpd: 0.10 } },
+  pedida: { nome: '65% comuns, 20% ENAP, 15% ANPD', h: { comum: 0.65, enap: 0.20, anpd: 0.15 } },
+  pontos: { nome: '35% comuns, 55% ENAP, 10% ANPD', h: { comum: 0.35, enap: 0.55, anpd: 0.10 } },
 };
 export const TIPOS = { t: 'Teoria', q: 'Questões', r: 'Revisão' };
 export const STATUS = { c: 'Concluída', p: 'Parcial', n: 'Não realizada' };
 const META = { t: 10, q: 20, r: 10 }; // questões por hora
 export const meta = s => META[s.k] * s.h;
 // Matérias com mais pontos entram antes quando o resto empata.
-const ANTES = ['Legislação Tributária', 'Legislação Aduaneira', 'Contabilidade Geral', 'Direito Tributário', 'Direito Previdenciário', 'Proteção de Dados Pessoais'];
+const ANTES = ['Direito Constitucional', 'Direito Administrativo', 'Direito Processual Civil', 'Direito Civil', 'Proteção de Dados Pessoais'];
 
-export const ajustesPadrao = () => ({ folga: 0, divisao: 'pesos', receita: '2027-03-21', anpd: '2027-04-18', fora: false, sem: ['Língua Portuguesa', 'Língua Inglesa'], reforco: ['Raciocínio Lógico-Matemático e Estatística', 'Fluência em Dados'] });
+export const ajustesPadrao = () => ({ folga: 0, divisao: 'pesos', enap: '2027-03-21', anpd: '2027-04-18', fora: false, sem: ['Língua Portuguesa'], reforco: [] });
 export const MATERIAS = [...new Set(ASSUNTOS.map(a => a.d))];
 // Matérias que a pessoa já domina ficam fora do cronograma, das porcentagens e das questões novas do passeio.
 export const estuda = (cfg, d) => !cfg.sem.includes(d);
@@ -31,19 +31,19 @@ export function diaLocal(t) {
   const x = new Date(t), z = n => String(n).padStart(2, '0');
   return `${x.getFullYear()}-${z(x.getMonth() + 1)}-${z(x.getDate())}`;
 }
-export const fim = cfg => cfg.receita > cfg.anpd ? cfg.receita : cfg.anpd;
-export const util = (d, cfg) => d >= INICIO && d < fim(cfg) && diaSemana(d) !== cfg.folga && d !== cfg.receita && d !== cfg.anpd;
+export const fim = cfg => cfg.enap > cfg.anpd ? cfg.enap : cfg.anpd;
+export const util = (d, cfg) => d >= INICIO && d < fim(cfg) && diaSemana(d) !== cfg.folga && d !== cfg.enap && d !== cfg.anpd;
 
 export const FASES = {
   dez: ['Construção da base', 0], jan: ['Ampliação do conteúdo', 0.25], fev: ['Consolidação', 0.5], mar: ['Revisões e reta final', 1], so: ['Reta final de uma prova só', 0.4],
 };
 export function fase(d, cfg) {
-  if (d > cfg.receita || d > cfg.anpd) return 'so';
+  if (d > cfg.enap || d > cfg.anpd) return 'so';
   return d < '2027-01-01' ? 'dez' : d < '2027-02-01' ? 'jan' : d < '2027-03-01' ? 'fev' : 'mar';
 }
 // Depois de uma prova, as horas dela passam para a que falta.
 // Depois de uma prova, um assunto que só ela cobrava sai do cronograma.
-export const serve = (a, d, cfg) => !(d > cfg.receita && a.classe === 'receita') && !(d > cfg.anpd && a.classe === 'anpd');
+export const serve = (a, d, cfg) => !(d > cfg.enap && a.classe === 'enap') && !(d > cfg.anpd && a.classe === 'anpd');
 export function divisao(d, cfg, us) {
   if (cfg.divisao === 'igual') {
     const ms = new Set(us.filter(a => serve(a, d, cfg)).map(a => a.d));
@@ -54,8 +54,8 @@ export function divisao(d, cfg, us) {
     for (const a of vs) m[a.d] = (m[a.d] ?? 0) + valor(a, d, cfg) / tudo;
     return m;
   }
-  if (d > cfg.receita) return { comum: 0.3, receita: 0, anpd: 0.7 };
-  if (d > cfg.anpd) return { comum: 0.3, receita: 0.7, anpd: 0 };
+  if (d > cfg.enap) return { comum: 0.3, enap: 0, anpd: 0.7 };
+  if (d > cfg.anpd) return { comum: 0.3, enap: 0.7, anpd: 0 };
   return DIVISOES[cfg.divisao].h;
 }
 // Parte das horas que vai para questões e revisão. depois: grupo que só cai na última prova.
@@ -65,7 +65,7 @@ function pratica(d, depois, cfg) {
   return f === 'mar' && depois ? 0.3 : FASES[f][1];
 }
 
-export const grupoDe = a => ['receita', 'anpd'].includes(a.classe) ? a.classe : 'comum';
+export const grupoDe = a => ['enap', 'anpd'].includes(a.classe) ? a.classe : 'comum';
 const tamanho = a => a.peso * Math.sqrt(Math.max(1, a.itens));
 export const idDe = s => `${s.d}|${s.u}|${s.k}`;
 // Horas que contam como conteúdo visto: concluída vale o planejado; parcial, só o que foi feito.
@@ -101,7 +101,7 @@ export function gerar(cfg, desde, antes = [], reg = {}, criticas = new Set()) {
   for (const a of [...ASSUNTOS.filter(a => estuda(cfg, a.d)), ...cfg.fora ? FORA : []]) est.set(a.id, { a, feita: 0, vezes: 0, ultimo: null, perdida: false, resta: 0 });
   const us = [...est.values()].map(e => e.a), porMateria = !DIVISOES[cfg.divisao].h, grupo = a => porMateria ? a.d : grupoDe(a);
   const peso = cfg.divisao === 'pesos' ? a => valor(a, INICIO, cfg) : tamanho;
-  const primeira = cfg.receita < cfg.anpd ? cfg.receita : cfg.anpd, ultima = cfg.receita > cfg.anpd ? 'receita' : 'anpd';
+  const primeira = cfg.enap < cfg.anpd ? cfg.enap : cfg.anpd, ultima = cfg.enap > cfg.anpd ? 'enap' : 'anpd';
   const partes = [somar(primeira, -1), somar(primeira, 1)].map(d => divisao(d, cfg, us)), parte = (d, g) => partes[d > primeira ? 1 : 0][g] ?? 0;
   const total = Object.fromEntries(us.map(a => [grupo(a), 0])), etapa = fase(dias[0], cfg) === 'so';
   // O que já foi feito conta; uma sessão de hoje ainda sem registro conta como se fosse acontecer.
@@ -189,7 +189,7 @@ const abrir = p => p.s.map(([d, u, k, h]) => ({ d, u, k, h }));
 const fechar = ss => ss.map(s => [s.d, s.u, s.k, s.h]);
 // f: quantas sessões passadas estavam sem registro quando o cronograma foi refeito.
 // base muda quando algo pede um cronograma novo: ajuste trocado ou sessão que não foi concluída.
-const base = (cfg, r) => JSON.stringify([cfg.folga, cfg.divisao, cfg.receita, cfg.anpd, !!cfg.fora, [...cfg.sem].sort(), [...cfg.reforco].sort(), ...Object.values(r).filter(x => x.st && x.st !== 'c').map(x => `${idDe(x)}${x.st}${x.min}`).sort()]);
+const base = (cfg, r) => JSON.stringify([cfg.folga, cfg.divisao, `enap ${cfg.enap}`, cfg.anpd, !!cfg.fora, [...cfg.sem].sort(), [...cfg.reforco].sort(), ...Object.values(r).filter(x => x.st && x.st !== 'c').map(x => `${idDe(x)}${x.st}${x.min}`).sort()]);
 
 export function novoPlano(hoje, cfg = ajustesPadrao()) {
   return { t: 1, cfg, rev: hoje, base: base(cfg, {}), f: 0, s: fechar(gerar(cfg, hoje)), r: {} };
@@ -201,11 +201,19 @@ export function sessoes(p) {
   for (const x of Object.values(p.r)) if (x.st && !m.has(idDe(x))) m.set(idDe(x), { d: x.d, u: x.u, k: x.k, h: x.h });
   return [...m].filter(([, s]) => ASSUNTO.has(s.u)).map(([id, s]) => ({ ...s, id, a: ASSUNTO.get(s.u), r: p.r[id]?.st ? p.r[id] : null })).sort((x, y) => x.d < y.d ? -1 : x.d > y.d ? 1 : 0);
 }
-export const pendentes = (ss, hoje) => ss.filter(s => s.r ? s.r.st !== 'c' : s.d < hoje);
+export const pendentes = (ss, hoje) => ss.filter(s => s.a.classe !== 'receita' && (s.r ? s.r.st !== 'c' : s.d < hoje));
+
+// Plano guardado por uma versão anterior. O da época da Receita perde as sessões dela que não foram registradas.
+function migrar(p) {
+  if (p.cfg.enap && p.cfg.sem && p.cfg.reforco) return p;
+  const { receita, ...cfg } = { ...ajustesPadrao(), ...p.cfg }, existe = m => MATERIAS.includes(m);
+  const s = p.s.filter(([d, u, k]) => p.r[idDe({ d, u, k })]?.st || (ASSUNTO.has(u) && ASSUNTO.get(u).classe !== 'receita'));
+  return { ...p, s, cfg: { ...cfg, sem: cfg.sem.filter(existe), reforco: cfg.reforco.filter(existe) } };
+}
 
 // Refaz do dia seguinte em diante. Quando os ajustes mudam ou o dia virou, refaz também o que falta de hoje.
 export function atualizar(p, hoje, criticas, agora) {
-  if (!p.cfg.sem || !p.cfg.reforco) p = { ...p, cfg: { ...ajustesPadrao(), ...p.cfg } };
+  p = migrar(p);
   const b = base(p.cfg, p.r), virou = hoje > p.rev, ss = sessoes(p);
   const f = ss.filter(s => s.d < hoje && !s.r).length, perdeu = f !== p.f;
   if (b === p.base && !perdeu) return virou ? { ...p, rev: hoje } : p;
@@ -237,7 +245,7 @@ export function juntarPlanos(a, b) {
 
 // ---------- painel ----------
 const soma = (xs, f) => xs.reduce((s, x) => s + f(x), 0);
-// c: 'receita', 'anpd' ou null para os dois. respostas: [{ c, d: matéria no banco, r }].
+// c: 'enap', 'anpd' ou null para os dois. respostas: [{ c, d: matéria no banco, r }].
 export function painel(p, hoje, c, respostas) {
   const todas = sessoes(p), v = s => c ? valeu(s.a, c) : 1, ss = todas.filter(s => v(s) > 0);
   const real = s => (s.r?.min ?? 0) / 60 * v(s);
@@ -265,7 +273,7 @@ export function painel(p, hoje, c, respostas) {
   const marcados = new Set(todas.filter(s => s.k === 't' && (vistas(s, s.r) || (!s.r && s.d >= hoje))).map(s => s.u));
   return {
     ate: soma(ss.filter(s => s.d <= hoje), s => s.h * v(s)), prevista: soma(ss, s => s.h * v(s)), real: soma(ss, real),
-    receita: pct(folhas.filter(i => i.c === 'receita')), anpd: pct(folhas.filter(i => i.c === 'anpd')),
+    enap: pct(folhas.filter(i => i.c === 'enap')), anpd: pct(folhas.filter(i => i.c === 'anpd')),
     comuns: pct(daClasse(comum)), exclusivos: pct(daClasse(k => !comum(k))),
     questoes: q, acerto: q ? Math.round(100 * a / q) : null, materias, semanas: [...semanas.values()].sort((x, y) => x.d < y.d ? -1 : 1),
     criticos: materias.filter(l => l.q >= 5 && l.acerto < 60).sort((x, y) => x.acerto - y.acerto),

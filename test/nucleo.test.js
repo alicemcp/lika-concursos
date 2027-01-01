@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BANK, PESOS } from '../public/js/questoes.js';
+import { BANK } from '../public/js/questoes.js';
+import { EDITAL } from '../public/js/edital.js';
+import { materia } from '../public/js/matriz.js';
 import * as N from '../public/js/nucleo.js';
 import { sincronizar } from '../public/js/nuvem.js';
 
@@ -22,7 +24,13 @@ test('banco de questões é válido', () => {
       for (const x of [q.enunciado, q.explicacao, ...(q.alternativas ?? [])]) assert.ok(!x.includes('<'), `${q.id} <`);
     }
   }
-  for (const p of Object.values(PESOS)) assert.ok(Math.abs(p.reduce((s, x) => s + x[1], 0) - 100) < 0.5);
+});
+
+test('ENAP treina com as próprias questões e com as da Receita que servem', () => {
+  const b = N.bancos(BANK), ds = new Set(b.enap.map(q => q.disciplina));
+  for (const d of EDITAL.enap) assert.ok(b.enap.filter(q => materia(q.disciplina) === d.nome).length >= 10, d.nome);
+  assert.ok(!ds.has('Legislação Aduaneira'));
+  assert.ok(b.enap.every(q => q.alternativas.length === 5));
 });
 
 test('revisão volta em 3, 7, 16 e 35 dias e erro volta em 10 minutos', () => {

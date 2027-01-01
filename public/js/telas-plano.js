@@ -12,9 +12,10 @@ const pc = x => `${Math.round(x)}%`;
 const selo = k => `<span class="selo ${k}">${CLASSES[k]}</span>`;
 const pilula = (k, v, atual, t) => `<button data-plano="${k}" data-val="${v}" aria-pressed="${v === atual}">${t}</button>`;
 const filtro = (k, atual, xs, rotulo) => `<div class="row filtro" role="group" aria-label="${rotulo}">${xs.map(([v, t]) => pilula(k, v, atual, t)).join('')}</div>`;
-const CONCURSOS = [['todos', 'Os dois'], ['receita', 'ATRFB'], ['anpd', 'ANPD']];
+const CONCURSOS = [['todos', 'Os dois'], ['enap', 'ENAP'], ['anpd', 'ANPD']];
 
-const paraQual = a => a.classe === 'integral' ? 'ATRFB e ANPD' : a.classe === 'parcial' ? `Vale inteiro para a ${NOMES[a.resto]} e ${pc(a.junto * 100)} para a ${NOMES[a.resto === 'anpd' ? 'receita' : 'anpd']}` : a.classe === 'fora' ? 'Fora dos dois editais' : NOMES[a.classe];
+const PARA = { enap: 'para o ENAP', anpd: 'para a ANPD' }, DE = { enap: 'do ENAP', anpd: 'da ANPD' };
+const paraQual = a => a.classe === 'integral' ? 'ENAP e ANPD' : a.classe === 'parcial' ? `Vale inteiro ${PARA[a.resto]} e ${pc(a.junto * 100)} ${PARA[a.resto === 'anpd' ? 'enap' : 'anpd']}` : a.classe === 'fora' ? 'Fora dos dois editais' : NOMES[a.classe] ?? CLASSES[a.classe];
 
 function sessao(s, x, principal) {
   const r = s.r, b = (st, t, c = '') => `<button class="${c}" data-st="${st}" data-id="${s.id}" aria-pressed="${r?.st === st}">${t}</button>`;
@@ -30,7 +31,7 @@ ${r ? `<details><summary>Anotar tempo, questões e observações</summary><form 
 }
 
 const faltam = (d, hoje) => { const n = P.entre(hoje, d); return n > 0 ? plu(n, 'dia', 'dias') : n === 0 ? 'é hoje' : 'já foi'; };
-const contagem = (p, hoje) => `<div class="numeros dois">${['receita', 'anpd'].map(c => `<div><b>${faltam(p.cfg[c], hoje)}</b><small>${NOMES[c]}, prova em ${data(p.cfg[c])}</small></div>`).join('')}</div>`;
+const contagem = (p, hoje) => `<div class="numeros dois">${['enap', 'anpd'].map(c => `<div><b>${faltam(p.cfg[c], hoje)}</b><small>${NOMES[c]}, prova em ${data(p.cfg[c])}</small></div>`).join('')}</div>`;
 
 function hojeTela(p, x) {
   const ss = P.sessoes(p), H = ss.filter(s => s.d === x.hoje), i = H.findIndex(s => !s.r), prox = ss.find(s => s.d > x.hoje && !s.r);
@@ -49,12 +50,12 @@ function agenda(p, x) {
   const c = p.cfg;
   return `<h2>Semana de ${data(seg)} a ${data(dias[6])}</h2><p class="soft">${P.FASES[P.fase(S[0]?.d ?? seg, c)][0]}. ${hora(S.reduce((n, s) => n + s.h, 0))} planejadas.</p>
 <div class="row"><button data-semana="-1" ${seg <= ini ? 'disabled' : ''}>Anterior</button><button data-semana="0">Esta semana</button><button data-semana="1" ${seg >= ult ? 'disabled' : ''}>Próxima</button></div>
-<div class="qs">${dias.map(d => { const D = S.filter(s => s.d === d), prova = ['receita', 'anpd'].filter(k => c[k] === d); return `<details ${d === x.hoje ? 'open' : ''}><summary><b>${dia(d)}</b><span class="soft">${prova.length ? `Prova da ${prova.map(k => NOMES[k]).join(' e da ')}` : D.length ? D.map(s => `${s.a.d}, ${P.TIPOS[s.k].toLowerCase()}, ${hora(s.h)}${s.r ? ` (${P.STATUS[s.r.st].toLowerCase()})` : ''}`).join('<br>') : 'Folga'}</span></summary>${D.map(s => sessao(s, x)).join('')}</details>`; }).join('')}</div>
+<div class="qs">${dias.map(d => { const D = S.filter(s => s.d === d), prova = ['enap', 'anpd'].filter(k => c[k] === d); return `<details ${d === x.hoje ? 'open' : ''}><summary><b>${dia(d)}</b><span class="soft">${prova.length ? `Prova ${prova.map(k => DE[k]).join(' e ')}` : D.length ? D.map(s => `${s.a.d}, ${P.TIPOS[s.k].toLowerCase()}, ${hora(s.h)}${s.r ? ` (${P.STATUS[s.r.st].toLowerCase()})` : ''}`).join('<br>') : 'Folga'}</span></summary>${D.map(s => sessao(s, x)).join('')}</details>`; }).join('')}</div>
 <details class="ajustes"><summary>Ajustar o cronograma</summary><form id="ajustes-plano">
 <label>Dia de folga<select name="folga">${DIAS.map((n, i) => `<option value="${i}" ${i === c.folga ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
 <label>Divisão das horas até a primeira prova<select name="divisao">${Object.entries(P.DIVISOES).map(([k, v]) => `<option value="${k}" ${k === c.divisao ? 'selected' : ''}>${v.nome}</option>`).join('')}</select></label>
-<div class="dois"><label>Prova da ATRFB<input type="date" name="receita" required min="2027-01-04" max="2027-12-31" value="${c.receita}"></label><label>Prova da ANPD<input type="date" name="anpd" required min="2027-01-04" max="2027-12-31" value="${c.anpd}"></label></div>
-<label class="caixa"><input type="checkbox" name="fora" ${c.fora ? 'checked' : ''}><span>Incluir Civil, Empresarial, Processo Civil e Trabalho, que não têm programa próprio nos dois editais</span></label>
+<div class="dois"><label>Prova do ENAP<input type="date" name="enap" required min="2027-01-04" max="2027-12-31" value="${c.enap}"></label><label>Prova da ANPD<input type="date" name="anpd" required min="2027-01-04" max="2027-12-31" value="${c.anpd}"></label></div>
+<label class="caixa"><input type="checkbox" name="fora" ${c.fora ? 'checked' : ''}><span>Incluir Empresarial e Trabalho, que não têm programa próprio nos dois editais</span></label>
 <fieldset><legend>Matérias para estudar</legend>${P.MATERIAS.map(m => `<label class="caixa"><input type="checkbox" name="materia" value="${m}" ${P.estuda(c, m) ? 'checked' : ''}><span>${m}</span></label>`).join('')}</fieldset>
 <details><summary>Matérias com reforço</summary><fieldset><small>Dobra as horas da matéria e tira das que têm mais. Vale nas divisões por matéria.</small>${P.MATERIAS.map(m => `<label class="caixa"><input type="checkbox" name="reforco" value="${m}" ${c.reforco?.includes(m) ? 'checked' : ''}><span>${m}</span></label>`).join('')}</fieldset></details>
 <button class="go">Refazer o cronograma</button><small>O que já foi registrado continua guardado.</small></form></details>`;
@@ -84,7 +85,7 @@ function painelTela(p, x) {
 <div><b>${d.questoes}</b><small>${d.questoes === 1 ? 'questão resolvida' : 'questões resolvidas'}</small></div><div><b>${d.acerto == null ? '–' : pc(d.acerto)}</b><small>de acertos</small></div></div>
 ${contagem(p, x.hoje)}
 <h3>Quanto do edital já foi visto</h3>
-${c !== 'anpd' ? meta('Edital ATRFB', d.receita, 100, pc(d.receita)) : ''}${c !== 'receita' ? meta('Edital ANPD', d.anpd, 100, pc(d.anpd)) : ''}
+${c !== 'anpd' ? meta('Edital ENAP', d.enap, 100, pc(d.enap)) : ''}${c !== 'enap' ? meta('Edital ANPD', d.anpd, 100, pc(d.anpd)) : ''}
 ${meta('Conteúdos comuns', d.comuns, 100, pc(d.comuns))}${meta('Conteúdos exclusivos', d.exclusivos, 100, pc(d.exclusivos))}
 ${p.cfg.sem.length ? `<small>Fora da conta, porque não precisam de estudo: ${p.cfg.sem.join(', ')}.</small>` : ''}<small>Conta os itens do edital cuja teoria foi estudada. ${c ? 'Comuns e exclusivos somam os dois editais.' : 'As horas comuns entram uma vez só. No filtro de cada concurso, aparece a parte que vale para ele.'}</small>
 ${semanas(d.semanas, x.hoje)}
@@ -100,7 +101,7 @@ ${d.semEspaco.length ? `<p class="item"><b>Não couberam no prazo:</b> ${d.semEs
 function matriz(p, x) {
   const c = x.estado.mc, k = x.estado.classe, porChave = new Map(ITENS.map(i => [i.chave, i]));
   const passa = i => !k || classeDoItem(i) === k;
-  const outro = i => { const xs = i.assuntos.map(u => ASSUNTO.get(u)).filter(a => ['integral', 'parcial'].includes(a.classe)); if (!xs.length) return ''; const cc = c === 'receita' ? 'anpd' : 'receita'; const refs = ITENS.filter(j => j.c === cc && j.folha && xs.some(a => j.assuntos.includes(a.id))); return `<small>Na ${NOMES[cc]}: ${refs.slice(0, 4).map(j => `${EDITAL[cc].find(d => d.id === j.d).nome} ${j.n}`).join('; ')}${refs.length > 4 ? ` e mais ${refs.length - 4}` : ''}.</small>`; };
+  const outro = i => { const xs = i.assuntos.map(u => ASSUNTO.get(u)).filter(a => ['integral', 'parcial'].includes(a.classe)); if (!xs.length) return ''; const cc = c === 'enap' ? 'anpd' : 'enap'; const refs = ITENS.filter(j => j.c === cc && j.folha && xs.some(a => j.assuntos.includes(a.id))); return `<small>${cc === 'enap' ? 'No ENAP' : 'Na ANPD'}: ${refs.slice(0, 4).map(j => `${EDITAL[cc].find(d => d.id === j.d).nome} ${j.n}`).join('; ')}${refs.length > 4 ? ` e mais ${refs.length - 4}` : ''}.</small>`; };
   const ramo = (d, itens, nivel) => {
     const topo = itens.filter(i => i.n.split('.').length === nivel);
     return topo.map(i => {
@@ -118,7 +119,7 @@ function matriz(p, x) {
 }
 
 const ABAS = { hoje: ['Hoje', hojeTela], agenda: ['Agenda', agenda], painel: ['Painel', painelTela], matriz: ['Matriz', matriz] };
-export const estadoTela = () => ({ aba: 'hoje', sem: 0, c: 'todos', mc: 'receita', classe: '', mat: '' });
+export const estadoTela = () => ({ aba: 'hoje', sem: 0, c: 'todos', mc: 'enap', classe: '', mat: '' });
 export function tela(p, x) {
   const [, f] = ABAS[x.estado.aba];
   return `${filtro('aba', x.estado.aba, Object.entries(ABAS).map(([k, [n]]) => [k, n]), 'Partes do plano')}${f(p, x)}`;
