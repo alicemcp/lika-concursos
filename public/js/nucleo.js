@@ -44,6 +44,7 @@ export function historico(respostas) {
     h[x.r]++;
     h.ultimo = x.r;
     h.t = x.t;
+    if (x.r === 'e') h.erro = x.t;
     if (x.r === 'a') {
       h.nivel = Math.min(h.nivel + 1, INTERVALOS.length);
       h.volta = x.t + INTERVALOS[h.nivel - 1] * DIA;
@@ -81,10 +82,19 @@ export function vencidas(banco, respostas, agora) {
   return banco.filter(q => h.has(q.id) && h.get(q.id).volta <= agora).length;
 }
 
-export function erradas(banco, respostas) {
+// Erros que ainda não viraram acerto, do mais recente para o mais antigo. Deixar em branco depois não resolve o erro.
+export function erros(banco, respostas) {
   const h = historico(respostas);
-  return banco.filter(q => h.get(q.id)?.ultimo === 'e')
-    .sort((a, b) => h.get(b.id).e - h.get(a.id).e).map(q => q.id);
+  return banco.filter(q => h.get(q.id)?.erro && h.get(q.id).ultimo !== 'a')
+    .map(q => ({ q, t: h.get(q.id).erro })).sort((a, b) => b.t - a.t);
+}
+
+// Cada período inclui os menores. Sem escolha, ou se o escolhido esvaziou, vale o menor que tem erro.
+export const PERIODOS = [['24 h', 1], ['7 dias', 7], ['30 dias', 30], ['Todos', Infinity]];
+export function errosPorPeriodo(lista, escolhido, agora) {
+  const grupos = PERIODOS.map(([, dias]) => lista.filter(x => agora - x.t <= dias * DIA));
+  const i = grupos[escolhido]?.length ? escolhido : grupos.findIndex(g => g.length);
+  return { i, grupos, lista: grupos[i] ?? [] };
 }
 
 export const SITUACAO = ['Focar mais', 'Quase lá', 'Indo bem', 'Poucas respostas'];

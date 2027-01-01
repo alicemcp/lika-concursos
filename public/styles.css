@@ -115,6 +115,15 @@ nav button[aria-pressed=true] { color: var(--tinta); font-weight: 600; backgroun
 .qs .soft { font-size: 15px; }
 .qs .fb { margin-bottom: 16px; }
 .cnt { font-weight: 600; font-size: 15px; }
+.certa { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: 16px; line-height: 1.45; color: var(--certo); }
+.qs details[open] > summary > :is(.resumo, .certa) { display: none; }
+.alts { display: grid; gap: 6px; margin: 4px 0 14px; padding: 0; list-style: none; }
+.alts li { display: flex; gap: 12px; padding: 8px 12px; border: 1px solid var(--linha); border-radius: 10px; line-height: 1.4; overflow-wrap: anywhere; }
+.alts .right { background: var(--certo-fundo); border-color: var(--certo); }
+.row > [data-periodo] { line-height: 1.35; font-size: 16px; padding-inline: 2px; white-space: nowrap; }
+@media (max-width: 330px) { .row:has(> [data-periodo]) { grid: auto / 1fr 1fr; } }
+[data-periodo]:disabled { opacity: .5; }
+[data-periodo][aria-pressed=true] { border-color: var(--tinta); box-shadow: inset 0 0 0 1px var(--tinta); background: var(--papel); font-weight: 600; }
 .shop { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .shop button { display: grid; gap: 2px; justify-items: start; text-align: start; padding: 14px 16px; }
 .shop button:disabled { opacity: .6; }

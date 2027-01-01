@@ -137,3 +137,16 @@ test('comando da prova vira um item só e sai de baixo da afirmação', () => {
   assert.equal(s('Sobre preços, julgue o seguinte item.').comando, 'Sobre preços, julgue o seguinte item.');
   assert.deepEqual(N.separarComando('Sem comando.'), { item: 'Sem comando.', comando: '' });
 });
+
+test('erros ficam por período até virarem acerto', () => {
+  const b = ['hoje', 'semana', 'mes', 'velho', 'acertou', 'branco'].map(id => ({ id, disciplina: 'D' }));
+  const rs = [r('1', 'hoje', 'e', T - DIA), r('2', 'semana', 'e', T - DIA - 1), r('3', 'mes', 'e', T - 30 * DIA), r('4', 'velho', 'e', T - 90 * DIA),
+    r('5', 'acertou', 'e', T - 5), r('6', 'acertou', 'a', T - 4), r('7', 'branco', 'e', T - 40 * DIA), r('8', 'branco', 'b', T)];
+  const x = N.erros(b, rs), ids = l => l.map(y => y.q.id), p = (i, l = x) => N.errosPorPeriodo(l, i, T);
+  assert.deepEqual(ids(x), ['hoje', 'semana', 'mes', 'branco', 'velho'], 'em branco não resolve e a data é a do erro');
+  assert.deepEqual(p().grupos.map(g => g.length), [1, 2, 3, 5]);
+  assert.deepEqual(ids(p(1).lista), ['hoje', 'semana']);
+  assert.equal(p(undefined).i, 0);
+  assert.equal(p(0, x.slice(3)).i, 3, 'período vazio cai no menor que tem erro');
+  assert.deepEqual(p(0, []).lista, []);
+});
