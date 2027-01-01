@@ -17,16 +17,29 @@ const CONCURSOS = [['todos', 'Os dois'], ['enap', 'ENAP'], ['anpd', 'ANPD']];
 const PARA = { enap: 'para o ENAP', anpd: 'para a ANPD' }, DE = { enap: 'do ENAP', anpd: 'da ANPD' };
 const paraQual = a => a.classe === 'integral' ? 'ENAP e ANPD' : a.classe === 'parcial' ? `Vale inteiro ${PARA[a.resto]} e ${pc(a.junto * 100)} ${PARA[a.resto === 'anpd' ? 'enap' : 'anpd']}` : a.classe === 'fora' ? 'Fora dos dois editais' : NOMES[a.classe] ?? CLASSES[a.classe];
 
+// O que o passeio registrou sozinho nesta sessão.
+export function praticado(s, r) {
+  const b = r.pq - r.pa - r.pe;
+  return `${r.pq} de ${plu(P.meta(s), 'questão', 'questões')}: ${plu(r.pa, 'certa', 'certas')}, ${plu(r.pe, 'errada', 'erradas')}${b ? `, ${b} em branco` : ''}. Tempo: ${r.seg < 60 ? 'menos de 1 min' : hora(r.seg / 3600)}.`;
+}
+function praticar(s, x) {
+  const n = x.questoes(s), falta = P.faltamNaMeta(s, s.pratica);
+  if (!n) return '';
+  if (x.emCurso === s.id) return '<button data-do="voltar">Continuar o passeio desta matéria</button>';
+  return `<button data-praticar="${s.id}">Praticar ${falta ? '' : 'mais '}${plu(n, 'questão', 'questões')} no passeio</button>${n < falta ? `<small>Faltam ${falta} para a meta, e o banco tem ${n} desta matéria.</small>` : ''}`;
+}
+
 function sessao(s, x, principal) {
   const r = s.r, b = (st, t, c = '') => `<button class="${c}" data-st="${st}" data-id="${s.id}" aria-pressed="${r?.st === st}">${t}</button>`;
   return `<article class="sessao ${r ? 'feita' : ''}"><p class="soft">${s.a.d}</p><h3>${s.a.nome}</h3>
 <p>${P.TIPOS[s.k]}, ${hora(s.h)}. Meta: ${P.meta(s)} questões.</p><small>${paraQual(s.a)}</small>
-${r ? `<p class="feito"><b>${P.STATUS[r.st]}</b>${r.min ? `, ${hora(r.min / 60)}` : ''}${r.q ? `, ${r.a} de ${r.q} questões certas` : ''}</p>` : `${b('c', 'Concluí', principal ? 'go' : '')}`}
+${s.pratica ? `<p class="feito">No passeio, ${praticado(s, s.pratica)}</p>` : ''}
+${r ? `<p class="feito"><b>${P.STATUS[r.st]}</b>${r.min ? `, ${hora(r.min / 60)}` : ''}${r.q ? `. Fora do app: ${r.a} de ${r.q} certas` : ''}</p>` : `${b('c', 'Concluí', principal ? 'go' : '')}`}
 <div class="row">${r ? b('c', 'Concluí') : ''}${b('p', 'Fiz uma parte')}${b('n', 'Não deu')}</div>
-${x.temQuestoes(s) ? `<button class="link" data-praticar="${s.id}">Praticar esta matéria no passeio</button>` : ''}
-${r ? `<details><summary>Anotar tempo, questões e observações</summary><form class="registro" data-id="${s.id}">
+${praticar(s, x)}
+${r ? `<details><summary>Anotar o que fiz fora do app</summary><form class="registro" data-id="${s.id}">
 <div class="tres"><label>Minutos<input name="min" type="number" inputmode="numeric" min="0" max="600" value="${r.min}"></label><label>Questões<input name="q" type="number" inputmode="numeric" min="0" max="500" value="${r.q}"></label><label>Acertos<input name="a" type="number" inputmode="numeric" min="0" max="500" value="${r.a}"></label></div>
-<small>Conte só as questões feitas fora deste app. As do passeio já entram sozinhas.</small>
+<small>As questões do passeio já entram sozinhas. Aqui vão só as de fora do app. Os minutos são o tempo total do bloco.</small>
 <label>Observações<textarea name="obs" rows="2" maxlength="300">${x.esc(r.obs)}</textarea></label><button>Salvar anotação</button></form></details>` : ''}</article>`;
 }
 

@@ -4,7 +4,7 @@ import * as N from './nucleo.js';
 import * as nuvem from './nuvem.js';
 import * as P from './plano.js';
 import * as TP from './telas-plano.js';
-import { materia, valeu } from './matriz.js';
+import { ASSUNTO, materia, valeu } from './matriz.js';
 import { EDITAL } from './edital.js';
 import * as F from './tela-de-fora.js';
 import * as D from './datas.js';
@@ -69,7 +69,19 @@ function bancoDoPasseio() {
 }
 const doBanco = s => ['enap', 'anpd'].filter(c => valeu(s.a, c)).sort((a, b) => valeu(s.a, b) - valeu(s.a, a))
   .map(c => [c, TODAS[c].filter(q => materia(q.disciplina) === s.a.d)]).find(x => x[1].length);
-const ctxPlano = () => ({ hoje: hoje(), estado: tela.plano, esc, respostas: respondidas(), temQuestoes: s => !!doBanco(s) });
+const ctxPlano = () => ({ hoje: hoje(), estado: tela.plano, esc, respostas: respondidas(), questoes: paraPraticar, emCurso: E.passeio?.s && P.idDe(E.passeio.s) });
+// O passeio aberto do plano tem o tamanho do que falta para a meta. Meta cumprida: vale a energia escolhida.
+const paraPraticar = s => Math.min(P.faltamNaMeta(s, s.pratica) || N.TAMANHOS[aj().en][1], doBanco(s)?.[1].length ?? 0);
+// Tempo na tela de questão, somado à sessão do plano. Pausa, parada e app escondido não contam; cada toque soma no máximo cinco minutos.
+const TETO = 300;
+let marco = null;
+function cronometrar() {
+  const agora = Date.now(), s = E.passeio?.s;
+  const contou = !!(s && marco);
+  if (contou) E.plano = P.praticar(E.plano, s, { seg: Math.min(TETO, (agora - marco) / 1000) }, agora);
+  marco = s && vista() === 'questao' && !document.hidden ? agora : null;
+  return contou;
+}
 function ajustar(o) { E.ajustes = { ...E.ajustes, ...o, t: Date.now() }; }
 
 // ---------- datas importantes ----------
@@ -236,10 +248,13 @@ ${d ? `<div class="fb ${ok ? '' : 'n'}" role="status"><b>${ok ? 'Você acertou.'
   },
 
   fim() {
-    const { c, n, a, e } = tela.fim;
+    const { c, n, a, e, s } = tela.fim, r = s && E.plano?.r[P.idDe(s)];
     return ['happy', 'Que passeio bom.', `<h1>Passeio completo</h1>
 <p style="font-size:19px">Você ganhou <b>${plu(n, 'petisco', 'petiscos')}</b>, um por questão enfrentada, certa ou errada.</p>
 <p>Acertos: <b>${a} de ${n}</b>${c === 'anpd' ? `. Saldo no estilo Cebraspe: <b>${a - e}</b>` : ''}</p>
+${r?.pq ? `<section class="sessao" aria-label="Registro no plano"><p><b>Já anotei no plano</b></p><p>${ASSUNTO.get(s.u).d}, ${TP.praticado(s, r)}</p>
+${r.st === 'c' ? `<p>${P.TIPOS[s.k]}: bloco concluído.</p>` : s.k === 't' ? `<p>Se você também estudou a teoria, feche o bloco.</p><button class="go" data-st="c" data-id="${P.idDe(s)}">Concluí a teoria</button>` : `<p>${P.faltamNaMeta(s, r) === 1 ? 'Falta 1' : `Faltam ${P.faltamNaMeta(s, r)}`} para a meta.</p>`}
+<button data-go="plano">Voltar ao plano</button></section>` : ''}
 <div class="row"><button data-go="home">Parar por hoje</button><button data-do="comecar">Mais uma volta</button></div>
 <button class="link" data-go="caderno">Ver no caderno</button><button class="link" data-go="casa">Gastar petiscos na casinha</button>`];
   },
@@ -357,8 +372,9 @@ function desenhar(focar) {
 }
 
 // ---------- ações ----------
-function abrir(qs) {
-  E.passeio = { c: aj().c, qs, i: 0, pick: null, inicio: novoId() };
+// s: sessão do plano que este passeio cumpre, se houver.
+function abrir(qs, s) {
+  E.passeio = { c: aj().c, qs, i: 0, pick: null, inicio: novoId(), ...s && { s: { d: s.d, u: s.u, k: s.k, h: s.h } } };
   tela.v = 'questao';
 }
 const ACOES = {
@@ -374,7 +390,7 @@ const ACOES = {
   },
   terminar() {
     const r = doPasseio(), n = k => r.filter(x => x.r === k).length;
-    tela.fim = { c: E.passeio.c, n: r.length, a: n('a'), e: n('e') };
+    tela.fim = { c: E.passeio.c, n: r.length, a: n('a'), e: n('e'), s: E.passeio.s };
     if (r.length) { E.pistache = X.contarPasseio(E.pistache); tela.momento = { tipo: 'fim', tamanho: total(), ...tela.fim }; }
     E.passeio = null; tela.v = 'fim';
     sincronizar();
@@ -427,18 +443,19 @@ document.addEventListener('click', async ev => {
   if (!b || b.disabled) return;
   const d = b.dataset;
   if (b.type === 'submit' && b.form) return;
+  cronometrar();
   if (d.go) { if (d.go === 'casa' && tela.v !== 'casa') tela.momento = { tipo: 'casa' }; tela.v = d.go; tela.mimo = ''; tela.todosErros = false; }
   else if (d.plano) { tela.plano = { ...tela.plano, [d.plano]: d.val, ...d.plano === 'mc' ? { classe: '', mat: '' } : {} }; }
   else if (d.periodo) { tela.periodo = +d.periodo; tela.todosErros = false; }
   else if (d.semana != null) tela.plano.sem = +d.semana && tela.plano.sem + +d.semana;
   else if (d.st) {
-    const s = P.sessoes(E.plano).find(x => x.id === d.id);
+    const s = P.sessoes(E.plano).find(x => x.id === d.id) ?? tela.fim.s;
     E.plano = P.registrar(E.plano, s, { st: s.r?.st === d.st ? null : d.st }, Date.now());
     sincronizar();
   } else if (d.praticar) {
-    const [c, qs] = doBanco(P.sessoes(E.plano).find(x => x.id === d.praticar));
+    const s = P.sessoes(E.plano).find(x => x.id === d.praticar), [c, qs] = doBanco(s);
     ajustar({ c });
-    abrir(N.montarPasseio(qs, E.respostas, N.TAMANHOS[aj().en][1], Date.now()));
+    abrir(N.montarPasseio(qs, E.respostas, paraPraticar(s), Date.now()), s);
   }
   else if (d.feito) { E.avisos = { ...E.avisos, [d.feito]: { f: !E.avisos[d.feito]?.f, t: Date.now() } }; sincronizar(); }
   else if (d.set) ajustar({ [d.set]: d.set === 'en' ? +d.val : d.val });
@@ -447,7 +464,9 @@ document.addEventListener('click', async ev => {
     const p = emCurso();
     if (p.pick != null) return;
     p.pick = +d.pick;
-    E.respostas.push({ id: novoId(), q: p.qs[p.i], r: N.resultado(QUESTAO.get(p.qs[p.i]), p.pick), t: Date.now(), p: p.inicio });
+    const r = N.resultado(QUESTAO.get(p.qs[p.i]), p.pick);
+    E.respostas.push({ id: novoId(), q: p.qs[p.i], r, t: Date.now(), p: p.inicio });
+    if (p.s) E.plano = P.praticar(E.plano, p.s, { r }, Date.now());
   } else if (d.item) {
     const k = d.item, on = aj().on;
     if (!E.comprados.includes(k)) { E.comprados.push(k); tela.momento = { tipo: 'mimo' }; ajustar({ on: [...on, k] }); }
@@ -457,6 +476,7 @@ document.addEventListener('click', async ev => {
     if (tela.mimo) scrollTo({ top: 0, behavior: aj().calm || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     sincronizar();
   } else return;
+  cronometrar();
   guardar();
   desenhar(!!(d.go || d.pick || d.praticar || d.plano === 'aba' || d.feito || (d.do && !['calma', 'agenda', 'maisErros'].includes(d.do))));
   const mesmo = d.periodo ? `[data-periodo="${d.periodo}"]` : d.do === 'maisErros' ? `.qs details:nth-child(${MOSTRA + 1}) > summary` : d.set ? `[data-set="${d.set}"][data-val="${d.val}"]` : d.item ? `[data-item="${d.item}"]` : ['calma', 'agenda'].includes(d.do) ? `[data-do=${d.do}]` : d.plano ? `[data-plano="${d.plano}"][data-val="${d.val}"]` : d.semana ? `[data-semana="${d.semana}"]` : d.st ? `[data-st="${d.st}"][data-id="${CSS.escape(d.id)}"]` : '';
@@ -525,7 +545,7 @@ document.addEventListener('submit', async ev => {
   }
 });
 addEventListener('online', sincronizar);
-document.addEventListener('visibilitychange', () => { if (document.hidden) sincronizar(); else saudar(); });
+document.addEventListener('visibilitychange', () => { if (cronometrar()) guardar(); if (document.hidden) sincronizar(); else saudar(); });
 
 // Abrir ou fechar o celular troca de modo na hora, sem perder o lugar em nenhum dos dois.
 function medir() {
@@ -537,6 +557,7 @@ function medir() {
   raiz.classList.toggle('estreita', util <= 340);
   if (tela.pequena === antes) return;
   tela.inteiro = false;
+  cronometrar();
   return true;
 }
 addEventListener('resize', () => { if (medir()) { guardar(); desenhar(); saudar(); } else encaixar(); });
