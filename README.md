@@ -30,6 +30,10 @@ As horas seguem os pontos de cada matéria nas duas provas. Dentro da matéria, 
 
 As datas das provas são as prováveis e mudam em Plano, Agenda, Ajustar o cronograma.
 
+## Datas importantes
+
+`datas.js` tem os prazos do ENAP, da ANPD e das carreiras que pedem o ENAP. A tela inicial mostra o prazo aberto mais próximo até ser marcado como feito; a marca fica em `progresso.dados`. Com o app fechado, quem avisa é a agenda do celular: a tela de datas gera um arquivo `.ics` e um link do Google Agenda para cada data. Mudou uma data no edital, muda em `datas.js`, e quem já pôs na agenda precisa pôr de novo.
+
 ## Tela de fora
 
 No celular que dobra, fechado, o app troca sozinho para um modo curto: 5 questões sem texto de apoio, tabela ou enunciado longo. As regras estão em `tela-de-fora.js`. A letra cresce até a questão ocupar o espaço. As respostas são as mesmas do app; só o passeio em andamento é separado, para não perder o que ficou aberto dentro.

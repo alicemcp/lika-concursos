@@ -37,6 +37,7 @@ function hojeTela(p, x) {
   const ss = P.sessoes(p), H = ss.filter(s => s.d === x.hoje), i = H.findIndex(s => !s.r), prox = ss.find(s => s.d > x.hoje && !s.r);
   const f = P.FASES[P.fase(x.hoje, p.cfg)][0], feitas = H.filter(s => s.r).length;
   return `<h1>${dia(x.hoje)}</h1>${x.hoje < P.fim(p.cfg) ? `<p class="soft">Fase: ${f}.</p>` : ''}${contagem(p, x.hoje)}
+<button class="link" data-go="datas">Ver prazos e datas importantes</button>
 ${H.length ? `<p>${feitas ? `${feitas} de ${plu(H.length, 'bloco registrado', 'blocos registrados')}.` : `${plu(H.length, 'bloco', 'blocos')}, ${hora(H.reduce((n, s) => n + s.h, 0))} no total. Comece por um.`}</p>${H.map((s, j) => sessao(s, x, j === i)).join('')}`
     : `<p>${x.hoje >= P.fim(p.cfg) ? 'As provas já passaram. O cronograma terminou.' : 'Hoje não tem bloco marcado. Descanso também faz parte.'}</p>`}
 ${prox ? `<p class="soft">Depois: ${dia(prox.d)}, ${prox.a.d}.</p>` : ''}`;
